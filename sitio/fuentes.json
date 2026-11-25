@@ -1,6 +1,5 @@
 {
   "_comentario": "Manifiesto del sitio estático. Fuente de verdad del temario: los nombres de módulo son verbatim de curriculo/diseno-curricular.md §2; 'files' son rutas relativas al repo awesome-ai-architect-es/. Regla de idioma (S15): si existe la versión en es-EC/ se usa esa; si no, el original.",
-  "repo": "../awesome-ai-architect-es",
   "audio_por_leccion": {
     "modulos/00-panorama/README.md": {
       "archivo": "notebooklm/audio/m00-panorama.m4a",
