@@ -103,7 +103,7 @@ def foot(prefix, base_js="", total=0, claves_leccion=()):
 
 
 def home(contenido, prefix, extra="", base_js="", total=0, claves_leccion=()):
-    return head(f"{SITE_NAME} — Curso completo en español",
+    return head(f"{SITE_NAME} — Ruta introductoria en español",
                 "Academia personalizada de arquitectura de software e IA en español (es-EC): 12 módulos, laboratorios y evaluaciones.",
                 prefix, extra=extra, base_js=base_js) + contenido + foot(prefix, base_js, total, claves_leccion)
 
