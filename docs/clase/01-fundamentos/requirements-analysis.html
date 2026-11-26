@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análisis de requisitos · M01 Fundamentos de arquitectura de software</title>
+<meta name="description" content="&gt; Nota de traducción: traducción de solution-architecture/requirements-analysis.md del repositorio fuente, commit 298c732ee303f7b215ab34daa07b9bf686b37eed.">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Análisis de requisitos · M01 Fundamentos de arquitectura de software">
+<meta property="og:description" content="&gt; Nota de traducción: traducción de solution-architecture/requirements-analysis.md del repositorio fuente, commit 298c732ee303f7b215ab34daa07b9bf686b37eed.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+<script src="../../assets/mermaid.min.js" defer></script>
+</head>
+<body data-pagina="clase/01-fundamentos/requirements-analysis.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#en-resumen">En resumen</a></li><li class="h2"><a href="#descripción-general">Descripción general</a></li><li class="h2"><a href="#tipos-de-requisitos">Tipos de requisitos</a></li><li class="h3"><a href="#requisitos-funcionales">Requisitos funcionales</a></li><li class="h3"><a href="#requisitos-no-funcionales-atributos-de-calidad">Requisitos no funcionales (atributos de calidad)</a></li><li class="h2"><a href="#requisitos-arquitectónicamente-significativos-architecturally-significant-requirements-asr">Requisitos arquitectónicamente significativos (Architecturally Significant Requirements, ASR)</a></li><li class="h3"><a href="#qué-hace-que-un-requisito-sea-arquitectónicamente-significativo">¿Qué hace que un requisito sea arquitectónicamente significativo?</a></li><li class="h3"><a href="#identificación-de-asr">Identificación de ASR</a></li><li class="h3"><a href="#plantilla-de-documentación-de-asr">Plantilla de documentación de ASR</a></li><li class="h2"><a href="#escenarios-de-atributos-de-calidad">Escenarios de atributos de calidad</a></li><li class="h3"><a href="#formato-de-escenario-de-atributos-de-calidad-de-sei">Formato de escenario de atributos de calidad de SEI</a></li><li class="h3"><a href="#plantilla-de-escenario">Plantilla de escenario</a></li><li class="h3"><a href="#escenarios-comunes-de-atributos-de-calidad">Escenarios comunes de atributos de calidad</a></li><li class="h2"><a href="#trazabilidad-de-requisitos">Trazabilidad de requisitos</a></li><li class="h3"><a href="#matriz-de-trazabilidad">Matriz de trazabilidad</a></li><li class="h3"><a href="#beneficios-de-la-trazabilidad">Beneficios de la trazabilidad</a></li><li class="h2"><a href="#priorización-de-requisitos">Priorización de requisitos</a></li><li class="h3"><a href="#técnicas-de-priorización">Técnicas de priorización</a></li><li class="h2"><a href="#problemas-comunes-en-el-análisis-de-requisitos">Problemas comunes en el análisis de requisitos</a></li><li class="h3"><a href="#centrarse-solo-en-los-requisitos-funcionales">1. Centrarse solo en los requisitos funcionales</a></li><li class="h3"><a href="#requisitos-vagos-y-no-medibles">2. Requisitos vagos y no medibles</a></li><li class="h3"><a href="#falta-de-aportes-de-las-partes-interesadas">3. Falta de aportes de las partes interesadas</a></li><li class="h3"><a href="#crecimiento-descontrolado-de-requisitos">4. Crecimiento descontrolado de requisitos</a></li><li class="h3"><a href="#trazabilidad-deficiente">5. Trazabilidad deficiente</a></li><li class="h2"><a href="#proceso-de-análisis-de-requisitos">Proceso de análisis de requisitos</a></li><li class="h3"><a href="#obtención-de-requisitos">1. Obtención de requisitos</a></li><li class="h3"><a href="#documentación-de-requisitos">2. Documentación de requisitos</a></li><li class="h3"><a href="#análisis-de-requisitos-1">3. Análisis de requisitos</a></li><li class="h3"><a href="#validación-de-requisitos">4. Validación de requisitos</a></li><li class="h2"><a href="#herramientas-y-técnicas">Herramientas y técnicas</a></li><li class="h3"><a href="#herramientas-de-gestión-de-requisitos">Herramientas de gestión de requisitos</a></li><li class="h3"><a href="#técnicas-de-modelado">Técnicas de modelado</a></li><li class="h3"><a href="#técnicas-de-análisis">Técnicas de análisis</a></li><li class="h2"><a href="#buenas-prácticas">Buenas prácticas</a></li><li class="h3"><a href="#comience-con-los-objetivos-de-negocio">1. Comience con los objetivos de negocio</a></li><li class="h3"><a href="#involucre-a-todas-las-partes-interesadas">2. Involucre a todas las partes interesadas</a></li><li class="h3"><a href="#use-múltiples-técnicas-de-obtención">3. Use múltiples técnicas de obtención</a></li><li class="h3"><a href="#haga-comprobables-los-requisitos">4. Haga comprobables los requisitos</a></li><li class="h3"><a href="#mantenga-la-trazabilidad">5. Mantenga la trazabilidad</a></li><li class="h3"><a href="#gestione-los-cambios-sistemáticamente">6. Gestione los cambios sistemáticamente</a></li><li class="h3"><a href="#céntrese-en-los-asr">7. Céntrese en los ASR</a></li><li class="h3"><a href="#use-escenarios-de-atributos-de-calidad">8. Use escenarios de atributos de calidad</a></li><li class="h2"><a href="#conclusión">Conclusión</a></li><li class="h2"><a href="#referencias">Referencias</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M01 Fundamentos de arquitectura de software</a><span>/</span><span>Análisis de requisitos</span></div><p class="tipo-contenido">lectura original</p><h1 id="análisis-de-requisitos">Análisis de requisitos</h1>
+<blockquote>
+<p><strong>Nota de traducción</strong>: traducción de <code>solution-architecture/requirements-analysis.md</code> del repositorio fuente, commit <code>298c732ee303f7b215ab34daa07b9bf686b37eed</code>.</p>
+</blockquote>
+<blockquote>
+<p><strong>📚 Parte de la base de conocimientos <a href="../00-panorama/indice--raiz.html">Awesome AI Architect</a></strong>: domine el análisis de requisitos y los requisitos arquitectónicamente significativos para la arquitectura de soluciones.</p>
+</blockquote>
+<figure>
+<img src="../../img/sa/requirements-analysis.png" alt="Análisis de requisitos" />
+<figcaption aria-hidden="true">Análisis de requisitos</figcaption>
+</figure>
+<h2 id="en-resumen">En resumen</h2>
+<p><strong>El análisis de requisitos (Requirements Analysis) es la base de una arquitectura de soluciones exitosa.</strong> Cierra la brecha entre las necesidades de negocio y la implementación técnica al identificar, documentar y priorizar requisitos funcionales y no funcionales. La clave es distinguir entre requisitos ordinarios y requisitos arquitectónicamente significativos (Architecturally Significant Requirements, ASR) que moldean fundamentalmente el diseño del sistema.</p>
+<p><strong>Idea clave:</strong> no todos los requisitos son iguales; concéntrese en los ASR que impulsan decisiones arquitectónicas y use escenarios de atributos de calidad para que los requisitos sean comprobables y medibles.</p>
+<h2 id="descripción-general">Descripción general</h2>
+<p>El análisis de requisitos es una disciplina crítica de la arquitectura de soluciones que implica identificar, documentar, analizar y priorizar sistemáticamente los requisitos para asegurar una entrega exitosa de la solución. Sirve como puente entre las necesidades de las partes interesadas del negocio y la implementación técnica, y proporciona una hoja de ruta clara para arquitectos y equipos de desarrollo.</p>
+<h2 id="tipos-de-requisitos">Tipos de requisitos</h2>
+<h3 id="requisitos-funcionales">Requisitos funcionales</h3>
+<p>Los requisitos funcionales definen <strong>qué</strong> debe hacer el sistema: los comportamientos, características y capacidades específicas que este debe proporcionar para cumplir los objetivos de negocio.</p>
+<p><strong>Características:</strong> - Describen el comportamiento y la funcionalidad del sistema. - Definen las interacciones de usuario y las respuestas del sistema. - Especifican reglas y lógica de negocio. - Detallan el procesamiento y las transformaciones de datos.</p>
+<p><strong>Ejemplo:</strong></p>
+<pre><code>The system shall allow users to create, edit, and delete customer profiles.
+The system shall validate email addresses using RFC 5322 standards.
+The system shall generate monthly sales reports automatically.</code></pre>
+<h3 id="requisitos-no-funcionales-atributos-de-calidad">Requisitos no funcionales (atributos de calidad)</h3>
+<p>Los requisitos no funcionales definen <strong>qué tan bien</strong> debe realizar el sistema sus funciones: las características de calidad que determinan el éxito del sistema.</p>
+<p><strong>Categorías clave:</strong> - <strong>Rendimiento</strong>: tiempos de respuesta, throughput, utilización de recursos. - <strong>Confiabilidad</strong>: disponibilidad, tolerancia a fallos, recuperabilidad. - <strong>Seguridad</strong>: autenticación, autorización y protección de datos. - <strong>Usabilidad</strong>: experiencia de usuario, accesibilidad y facilidad de aprendizaje. - <strong>Mantenibilidad</strong>: modularidad, capacidad de prueba y modificabilidad. - <strong>Escalabilidad</strong>: capacidad para manejar una carga creciente. - <strong>Compatibilidad</strong>: integración con sistemas existentes.</p>
+<h2 id="requisitos-arquitectónicamente-significativos-architecturally-significant-requirements-asr">Requisitos arquitectónicamente significativos (Architecturally Significant Requirements, ASR)</h2>
+<h3 id="qué-hace-que-un-requisito-sea-arquitectónicamente-significativo">¿Qué hace que un requisito sea arquitectónicamente significativo?</h3>
+<p>Los ASR son requisitos que tienen un impacto significativo en la arquitectura del sistema. Impulsan decisiones de diseño importantes e influyen en la estructura general del sistema.</p>
+<p><strong>Criterios para ASR:</strong> 1. <strong>Alto impacto de negocio</strong>: crítico para el éxito del negocio. 2. <strong>Complejidad técnica</strong>: requiere una consideración arquitectónica significativa. 3. <strong>Preocupaciones transversales</strong>: afecta a varios componentes del sistema. 4. <strong>Enfoque en atributos de calidad</strong>: principalmente requisitos no funcionales. 5. <strong>Prioridad de las partes interesadas</strong>: alta importancia para las partes interesadas clave.</p>
+<h3 id="identificación-de-asr">Identificación de ASR</h3>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Proceso de identificación de ASR&quot;
+        A[Recopilar todos los requisitos]
+        B[Analizar el impacto de negocio]
+        C[Evaluar la complejidad técnica]
+        D[Evaluar los efectos transversales]
+        E[Priorizar según el valor para las partes interesadas]
+        F[Clasificar como ASR o requisito regular]
+    end
+
+    A --&gt; B
+    B --&gt; C
+    C --&gt; D
+    D --&gt; E
+    E --&gt; F
+
+    subgraph &quot;Características de los ASR&quot;
+        G[Alto valor de negocio]
+        H[Impacto arquitectónico]
+        I[Enfoque en atributos de calidad]
+        J[Efectos entre sistemas]
+    end
+
+    F --&gt; G
+    F --&gt; H
+    F --&gt; I
+    F --&gt; J</code></pre>
+<h3 id="plantilla-de-documentación-de-asr">Plantilla de documentación de ASR</h3>
+<p><strong>ID de ASR</strong>: ASR-001 <strong>Título</strong>: requisitos de tiempo de respuesta del sistema <strong>Descripción</strong>: el sistema debe responder a las solicitudes de usuario en un plazo de 2 segundos para el 95 % de las transacciones. <strong>Justificación de negocio</strong>: satisfacción del cliente y ventaja competitiva. <strong>Atributo de calidad</strong>: rendimiento. <strong>Partes interesadas</strong>: usuarios finales, propietarios de negocio. <strong>Prioridad</strong>: alta. <strong>Criterios de aceptación</strong>: - Tiempo de respuesta ≤ 2 segundos para el 95 % de las solicitudes. - Medido en condiciones de carga normales. - Incluye la latencia de red.</p>
+<h2 id="escenarios-de-atributos-de-calidad">Escenarios de atributos de calidad</h2>
+<h3 id="formato-de-escenario-de-atributos-de-calidad-de-sei">Formato de escenario de atributos de calidad de SEI</h3>
+<p>Los escenarios de atributos de calidad proporcionan una forma estructurada de especificar requisitos no funcionales mediante un formato consistente.</p>
+<p><strong>Componentes del escenario:</strong> 1. <strong>Fuente</strong>: quién o qué genera el estímulo. 2. <strong>Estímulo</strong>: qué activa el escenario. 3. <strong>Entorno</strong>: condiciones del sistema cuando ocurre el estímulo. 4. <strong>Artefacto</strong>: qué parte del sistema se ve afectada. 5. <strong>Respuesta</strong>: cómo debe responder el sistema. 6. <strong>Medida de respuesta</strong>: cómo medir el éxito.</p>
+<h3 id="plantilla-de-escenario">Plantilla de escenario</h3>
+<pre><code>When &lt;source&gt; &lt;stimulus&gt; under &lt;environment&gt;,
+the &lt;artifact&gt; shall &lt;response&gt; within &lt;response measure&gt;</code></pre>
+<p><strong>Ejemplo de escenario de rendimiento:</strong></p>
+<pre><code>When a user submits a search request under normal load conditions,
+the search system shall return results within 2 seconds
+for 95% of requests with 1000 concurrent users.</code></pre>
+<h3 id="escenarios-comunes-de-atributos-de-calidad">Escenarios comunes de atributos de calidad</h3>
+<h4 id="escenarios-de-rendimiento">Escenarios de rendimiento</h4>
+<ul>
+<li><strong>Tiempo de respuesta</strong>: «el sistema responde a las solicitudes de usuario en X segundos».</li>
+<li><strong>Throughput</strong>: «el sistema procesa X transacciones por segundo».</li>
+<li><strong>Utilización de recursos</strong>: «el sistema no utiliza más de X % de la memoria disponible».</li>
+</ul>
+<h4 id="escenarios-de-disponibilidad">Escenarios de disponibilidad</h4>
+<ul>
+<li><strong>Tiempo de actividad</strong>: «el sistema está disponible el 99,9 % del tiempo».</li>
+<li><strong>Tiempo de recuperación</strong>: «el sistema se recupera de un fallo en X minutos».</li>
+<li><strong>Tolerancia a fallos</strong>: «el sistema continúa funcionando con fallos de X % de los componentes».</li>
+</ul>
+<h4 id="escenarios-de-seguridad">Escenarios de seguridad</h4>
+<ul>
+<li><strong>Autenticación</strong>: «el sistema verifica la identidad del usuario antes de conceder acceso».</li>
+<li><strong>Autorización</strong>: «el sistema restringe el acceso según los roles de usuario».</li>
+<li><strong>Protección de datos</strong>: «el sistema cifra los datos confidenciales en tránsito y en reposo».</li>
+</ul>
+<h2 id="trazabilidad-de-requisitos">Trazabilidad de requisitos</h2>
+<h3 id="matriz-de-trazabilidad">Matriz de trazabilidad</h3>
+<p>La trazabilidad de requisitos asegura que todos los requisitos se aborden durante el ciclo de vida de desarrollo y puedan rastrearse hasta su justificación de negocio.</p>
+<pre class="mermaid"><code>graph LR
+    subgraph &quot;Flujo de trazabilidad&quot;
+        A[Objetivos de negocio]
+        B[Requisitos de negocio]
+        C[Requisitos funcionales]
+        D[Requisitos técnicos]
+        E[Casos de prueba]
+        F[Implementación]
+    end
+
+    A --&gt; B
+    B --&gt; C
+    C --&gt; D
+    D --&gt; E
+    E --&gt; F
+
+    B -.-&gt; A
+    C -.-&gt; B
+    D -.-&gt; C
+    E -.-&gt; D
+    F -.-&gt; E</code></pre>
+<h3 id="beneficios-de-la-trazabilidad">Beneficios de la trazabilidad</h3>
+<ul>
+<li><strong>Análisis de impacto</strong>: comprenda el efecto de los cambios de requisitos.</li>
+<li><strong>Análisis de cobertura</strong>: asegure que se implementen todos los requisitos.</li>
+<li><strong>Cumplimiento</strong>: cumpla los requisitos normativos y de auditoría.</li>
+<li><strong>Gestión de cambios</strong>: haga seguimiento de la evolución de los requisitos.</li>
+</ul>
+<h2 id="priorización-de-requisitos">Priorización de requisitos</h2>
+<h3 id="técnicas-de-priorización">Técnicas de priorización</h3>
+<h4 id="método-moscow">Método MoSCoW</h4>
+<ul>
+<li><strong>Debe tener (Must Have)</strong>: crítico para el éxito del sistema.</li>
+<li><strong>Debería tener (Should Have)</strong>: importante, pero no crítico.</li>
+<li><strong>Podría tener (Could Have)</strong>: deseable si los recursos lo permiten.</li>
+<li><strong>No tendrá (Won’t Have)</strong>: no se incluye en la versión actual.</li>
+</ul>
+<h4 id="modelo-kano">Modelo Kano</h4>
+<ul>
+<li><strong>Básico</strong>: características esperadas (factores de higiene).</li>
+<li><strong>Rendimiento</strong>: relación lineal de satisfacción.</li>
+<li><strong>Entusiasmo</strong>: características inesperadas que deleitan a los usuarios.</li>
+</ul>
+<h4 id="matriz-valor-frente-a-esfuerzo">Matriz valor frente a esfuerzo</h4>
+<pre class="mermaid"><code>quadrantChart
+    title Matriz de valor frente a esfuerzo
+    x-axis Bajo esfuerzo --&gt; Alto esfuerzo
+    y-axis Bajo valor --&gt; Alto valor
+    quadrant-1 Alto valor, bajo esfuerzo
+    quadrant-2 Alto valor, alto esfuerzo
+    quadrant-3 Bajo valor, bajo esfuerzo
+    quadrant-4 Bajo valor, alto esfuerzo
+
+    Ganancias rápidas: [0.2, 0.8]
+    Proyectos principales: [0.8, 0.8]
+    Complementos: [0.2, 0.2]
+    Cuestionables: [0.8, 0.2]</code></pre>
+<h2 id="problemas-comunes-en-el-análisis-de-requisitos">Problemas comunes en el análisis de requisitos</h2>
+<h3 id="centrarse-solo-en-los-requisitos-funcionales">1. Centrarse solo en los requisitos funcionales</h3>
+<p><strong>Problema</strong>: ignorar los requisitos no funcionales lleva a sistemas que funcionan, pero no satisfacen las expectativas de calidad.</p>
+<p><strong>Solución</strong>: use escenarios de atributos de calidad para hacer explícitos y medibles los requisitos no funcionales.</p>
+<h3 id="requisitos-vagos-y-no-medibles">2. Requisitos vagos y no medibles</h3>
+<p><strong>Problema</strong>: requisitos como «el sistema debe ser rápido» no son accionables.</p>
+<p><strong>Solución</strong>: use criterios específicos y medibles, con criterios de aceptación claros.</p>
+<h3 id="falta-de-aportes-de-las-partes-interesadas">3. Falta de aportes de las partes interesadas</h3>
+<p><strong>Problema</strong>: los requisitos no reflejan las necesidades reales de los usuarios.</p>
+<p><strong>Solución</strong>: involucre a todas las partes interesadas pertinentes durante todo el proceso de requisitos.</p>
+<h3 id="crecimiento-descontrolado-de-requisitos">4. Crecimiento descontrolado de requisitos</h3>
+<p><strong>Problema</strong>: agregar continuamente requisitos nuevos sin una evaluación adecuada.</p>
+<p><strong>Solución</strong>: establezca un proceso formal de control de cambios y análisis de impacto.</p>
+<h3 id="trazabilidad-deficiente">5. Trazabilidad deficiente</h3>
+<p><strong>Problema</strong>: no se pueden rastrear los requisitos durante la implementación.</p>
+<p><strong>Solución</strong>: mantenga una matriz de trazabilidad y utilice herramientas de gestión de requisitos.</p>
+<h2 id="proceso-de-análisis-de-requisitos">Proceso de análisis de requisitos</h2>
+<h3 id="obtención-de-requisitos">1. Obtención de requisitos</h3>
+<ul>
+<li><strong>Entrevistas a partes interesadas</strong>: conversaciones directas con partes interesadas clave.</li>
+<li><strong>Talleres</strong>: sesiones colaborativas con varias partes interesadas.</li>
+<li><strong>Observación</strong>: observar a los usuarios realizar sus tareas.</li>
+<li><strong>Análisis de documentos</strong>: revisar documentación y sistemas existentes.</li>
+<li><strong>Creación de prototipos</strong>: crear maquetas para validar requisitos.</li>
+</ul>
+<h3 id="documentación-de-requisitos">2. Documentación de requisitos</h3>
+<ul>
+<li><strong>Casos de uso</strong>: describen las interacciones de usuario.</li>
+<li><strong>Historias de usuario</strong>: formato ágil para requisitos.</li>
+<li><strong>Especificaciones de requisitos</strong>: requisitos escritos detallados.</li>
+<li><strong>Escenarios de atributos de calidad</strong>: requisitos no funcionales estructurados.</li>
+</ul>
+<h3 id="análisis-de-requisitos-1">3. Análisis de requisitos</h3>
+<ul>
+<li><strong>Análisis de factibilidad</strong>: ¿puede implementarse el requisito?</li>
+<li><strong>Análisis de impacto</strong>: ¿cuáles son las consecuencias de este requisito?</li>
+<li><strong>Resolución de conflictos</strong>: ¿cómo manejar requisitos conflictivos?</li>
+<li><strong>Priorización</strong>: ¿qué requisitos son los más importantes?</li>
+</ul>
+<h3 id="validación-de-requisitos">4. Validación de requisitos</h3>
+<ul>
+<li><strong>Revisión de las partes interesadas</strong>: confirmar requisitos con las partes interesadas.</li>
+<li><strong>Creación de prototipos</strong>: construir prototipos para validar la comprensión.</li>
+<li><strong>Pruebas</strong>: crear casos de prueba para verificar requisitos.</li>
+<li><strong>Trazabilidad</strong>: asegurar que los requisitos puedan rastrearse hasta los objetivos de negocio.</li>
+</ul>
+<h2 id="herramientas-y-técnicas">Herramientas y técnicas</h2>
+<h3 id="herramientas-de-gestión-de-requisitos">Herramientas de gestión de requisitos</h3>
+<ul>
+<li><strong>Jira</strong>: seguimiento de incidencias y gestión de requisitos.</li>
+<li><strong>Confluence</strong>: documentación colaborativa.</li>
+<li><strong>Azure DevOps</strong>: requisitos y desarrollo integrados.</li>
+<li><strong>IBM DOORS</strong>: gestión de requisitos empresarial.</li>
+<li><strong>ReqSuite</strong>: gestión de requisitos especializada.</li>
+</ul>
+<h3 id="técnicas-de-modelado">Técnicas de modelado</h3>
+<ul>
+<li><strong>Diagramas de casos de uso</strong>: muestran las interacciones del sistema.</li>
+<li><strong>Diagramas de actividad</strong>: modelan procesos de negocio.</li>
+<li><strong>Diagramas de secuencia</strong>: muestran flujos de interacción.</li>
+<li><strong>Diagramas de estados</strong>: modelan el comportamiento del sistema.</li>
+</ul>
+<h3 id="técnicas-de-análisis">Técnicas de análisis</h3>
+<ul>
+<li><strong>Análisis FODA (SWOT Analysis)</strong>: fortalezas, oportunidades, debilidades y amenazas.</li>
+<li><strong>Análisis de causa raíz</strong>: identifica problemas subyacentes.</li>
+<li><strong>Análisis de brechas</strong>: compara el estado actual con el deseado.</li>
+<li><strong>Análisis de riesgos</strong>: identifica y evalúa riesgos.</li>
+</ul>
+<h2 id="buenas-prácticas">Buenas prácticas</h2>
+<h3 id="comience-con-los-objetivos-de-negocio">1. Comience con los objetivos de negocio</h3>
+<p>Inicie siempre el análisis de requisitos comprendiendo los objetivos de negocio y los criterios de éxito.</p>
+<h3 id="involucre-a-todas-las-partes-interesadas">2. Involucre a todas las partes interesadas</h3>
+<p>Incluya representantes de todos los grupos de partes interesadas durante todo el proceso.</p>
+<h3 id="use-múltiples-técnicas-de-obtención">3. Use múltiples técnicas de obtención</h3>
+<p>Combine entrevistas, talleres, observación y análisis de documentos para obtener requisitos integrales.</p>
+<h3 id="haga-comprobables-los-requisitos">4. Haga comprobables los requisitos</h3>
+<p>Redacte los requisitos de modo que permitan pruebas y validación claras.</p>
+<h3 id="mantenga-la-trazabilidad">5. Mantenga la trazabilidad</h3>
+<p>Conserve enlaces claros entre los objetivos de negocio, los requisitos y la implementación.</p>
+<h3 id="gestione-los-cambios-sistemáticamente">6. Gestione los cambios sistemáticamente</h3>
+<p>Establezca procesos formales para los cambios de requisitos y el análisis de impacto.</p>
+<h3 id="céntrese-en-los-asr">7. Céntrese en los ASR</h3>
+<p>Priorice los requisitos arquitectónicamente significativos que impulsan las decisiones de diseño.</p>
+<h3 id="use-escenarios-de-atributos-de-calidad">8. Use escenarios de atributos de calidad</h3>
+<p>Estructure los requisitos no funcionales con el formato de escenario de SEI.</p>
+<h2 id="conclusión">Conclusión</h2>
+<p>El análisis de requisitos es la piedra angular de una arquitectura de soluciones exitosa. Al identificar, documentar y priorizar sistemáticamente los requisitos funcionales y no funcionales, los arquitectos pueden asegurar que las soluciones satisfagan las necesidades de negocio mientras mantienen los atributos de calidad necesarios. La clave es distinguir entre requisitos ordinarios y ASR, utilizar escenarios de atributos de calidad para que los requisitos sean medibles y mantener la trazabilidad durante todo el ciclo de vida del desarrollo.</p>
+<p>Recuerde: una gran arquitectura empieza con un gran análisis de requisitos. Invierta el tiempo necesario desde el inicio para definir bien los requisitos, y el resto del proceso de desarrollo será mucho más fluido y exitoso.</p>
+<hr />
+<h2 id="referencias">Referencias</h2>
+<ul>
+<li>Software Engineering Institute (SEI): escenarios de atributos de calidad.</li>
+<li>IEEE 830: especificaciones de requisitos de software.</li>
+<li>ISO/IEC 25010: modelo de calidad de software.</li>
+<li>BABOK Guide: cuerpo de conocimientos de análisis de negocio.</li>
+<li>«Software Requirements», de Karl Wiegers.</li>
+<li>«Requirements Engineering», de Elizabeth Hull, Ken Jackson y Jeremy Dick.</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/01-fundamentos/requirements-analysis.html">Marcar como leída</button><div class="paginacion"><a href="solution-architecture-fundamentals.html"><span class="et">← Anterior</span>Fundamentos de la arquitectura de soluciones</a><a class="sig" href="business-architecture.html"><span class="et">Siguiente →</span>Business Architecture</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

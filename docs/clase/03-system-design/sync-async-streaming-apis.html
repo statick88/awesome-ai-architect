@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sync, Async &amp; Streaming APIs · M03 System Design y sistemas distribuidos</title>
+<meta name="description" content="Choose between synchronous calls, SSE streaming, background jobs with polling, and webhooks for AI endpoints">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Sync, Async &amp; Streaming APIs · M03 System Design y sistemas distribuidos">
+<meta property="og:description" content="Choose between synchronous calls, SSE streaming, background jobs with polling, and webhooks for AI endpoints">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/03-system-design/sync-async-streaming-apis.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#quickstart-do-this-now">Quickstart (Do this now)</a></li><li class="h2"><a href="#the-idea-slightly-deeper">The Idea (Slightly deeper)</a></li><li class="h2"><a href="#diagram">Diagram</a></li><li class="h2"><a href="#key-concepts">Key Concepts</a></li><li class="h2"><a href="#when-to-use-this">When to Use This</a></li><li class="h2"><a href="#real-world-examples">Real-World Examples</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h2"><a href="#deep-dives-why-its-awesome">Deep Dives &amp;amp; “Why it’s awesome”</a></li><li class="h2"><a href="#next-steps">Next Steps</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M03 System Design y sistemas distribuidos</a><span>/</span><span>Sync, Async &amp; Streaming APIs</span></div><p class="tipo-contenido">lectura original</p><h1 id="sync-async-streaming-apis">Sync, Async &amp; Streaming APIs</h1>
+<blockquote>
+<p>Match the API style to how long the AI work takes and how the user experiences waiting.</p>
+</blockquote>
+<figure>
+<img src="../../img/system-design/sync-async-streaming-apis.png" alt="sync async streaming apis" />
+<figcaption aria-hidden="true">sync async streaming apis</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Synchronous APIs</strong> are like ordering at a counter - you wait, and you get the result in the same interaction. Fine for short tasks.</li>
+<li><strong>Streaming (SSE)</strong> is like watching a chef plate a dish live - you see progress immediately rather than waiting for the finished meal.</li>
+<li><strong>Async jobs with polling</strong> are like dropping off dry cleaning - you get a ticket now and come back when it’s ready.</li>
+<li><strong>Webhooks</strong> are like a text message saying “your order is ready” - the server contacts you instead of you asking repeatedly.</li>
+</ul>
+<h2 id="quickstart-do-this-now">Quickstart (Do this now)</h2>
+<ol type="1">
+<li><strong>Estimate duration per endpoint</strong>: Under ~2 s → sync; seconds to a minute of generation → stream; minutes or more → async job</li>
+<li><strong>Stream chat and generation</strong>: Use Server-Sent Events so the first tokens appear within a second</li>
+<li><strong>Return <code>202 Accepted</code> + job ID</strong> for long tasks (deep research, batch, long agent runs) with a status URL</li>
+<li><strong>Offer webhooks for completion</strong>: Sign payloads, retry with backoff, and allow polling as a fallback</li>
+<li><strong>Handle cancel and disconnect</strong>: Stop generation when the client leaves to avoid paying for unseen tokens</li>
+</ol>
+<h2 id="the-idea-slightly-deeper">The Idea (Slightly deeper)</h2>
+<p>LLM latency is unusual: <strong>time to first token</strong> may be 300 ms, but the <strong>full response</strong> can take 30 seconds, and an agent run can take many minutes. A plain synchronous request-response ties up connections and hits gateway, proxy, and browser timeouts. The right pattern depends on duration and who is waiting.</p>
+<p><strong>Streaming</strong> returns tokens as they are generated. <strong>Server-Sent Events (SSE)</strong> are the common choice: one-way, text-based, over plain HTTP, with built-in reconnection semantics. <strong>WebSockets</strong> and gRPC streams are better for bidirectional, low-latency cases such as voice and realtime agents. Streaming improves perceived latency but adds complexity: partial output can’t be fully validated by guardrails until finished, error handling must work mid-stream (send an error event), and proxies must not buffer the response.</p>
+<p>For long-running work, use the <strong>asynchronous request-reply</strong> pattern: the client submits a job, gets <code>202 Accepted</code> with a job ID, and then <strong>polls</strong> a status endpoint or receives a <strong>webhook</strong> or push notification. Jobs need clear state (queued, running, succeeded, failed, canceled), durable results, and expiry. This pairs naturally with <a href="background-jobs-and-durable-workflows.html">background jobs and durable workflows</a> and message queues. Provider batch APIs and “background mode” follow this exact pattern, often at lower cost.</p>
+<p><strong>Webhooks</strong> invert the flow, but make you responsible for security and reliability: <strong>sign</strong> payloads, verify timestamps against replay, deliver <strong>at-least-once</strong> with retries, and include event IDs so consumers can deduplicate (see <a href="idempotency-retries-delivery.html">Idempotency, Retries &amp; Delivery</a>). Always provide a polling endpoint as a safety net for missed webhooks.</p>
+<h2 id="diagram">Diagram</h2>
+<figure>
+<img src="../../img/diagrams/system-design/sync-async-streaming-apis.png" alt="Sync, Async &amp; Streaming APIs" />
+<figcaption aria-hidden="true">Sync, Async &amp; Streaming APIs</figcaption>
+</figure>
+<h2 id="key-concepts">Key Concepts</h2>
+<ul>
+<li><strong>Server-Sent Events (SSE)</strong>: One-way event stream over HTTP, ideal for token streaming</li>
+<li><strong>WebSocket / gRPC Streaming</strong>: Bidirectional channels for realtime and voice experiences</li>
+<li><strong>Async Request-Reply</strong>: Submit work, receive a job handle, retrieve results later</li>
+<li><strong><code>202 Accepted</code> + Status Resource</strong>: Standard HTTP signal and polling endpoint for jobs</li>
+<li><strong>Webhook</strong>: Server-initiated HTTP callback with signed payloads and retries</li>
+<li><strong>Backpressure</strong>: Slowing producers when consumers can’t keep up - important for streams</li>
+<li><strong>Cancellation Propagation</strong>: Client disconnect or cancel request aborts generation and downstream work</li>
+</ul>
+<h2 id="when-to-use-this">When to Use This</h2>
+<ul>
+<li><strong>Use when</strong>: Responses take longer than a few seconds or vary widely in length</li>
+<li><strong>Use when</strong>: Users watch output appear (chat, copilots, code generation)</li>
+<li><strong>Use when</strong>: Work runs minutes to hours (research agents, document processing, evaluation runs)</li>
+<li><strong>Don’t use when</strong>: Quick lookups or classifications that return in under a second - plain sync is simpler</li>
+<li><strong>Consider alternatives</strong>: Provider batch APIs for non-urgent bulk jobs at reduced cost</li>
+</ul>
+<h2 id="real-world-examples">Real-World Examples</h2>
+<ul>
+<li><strong>OpenAI streaming</strong>: Token streaming over SSE → <a href="https://platform.openai.com/docs/guides/streaming-responses">Streaming responses</a> (typed events make it simple to handle deltas, tool calls, and completion)</li>
+<li><strong>OpenAI background mode &amp; webhooks</strong>: Async long-running responses → <a href="https://platform.openai.com/docs/guides/background">Background mode</a> (poll or get notified for jobs that exceed normal request timeouts)</li>
+<li><strong>Anthropic streaming</strong>: Messages stream events → <a href="https://docs.anthropic.com/en/api/messages-streaming">Streaming messages</a> (documents event types and mid-stream error handling)</li>
+<li><strong>Anthropic Message Batches</strong>: Bulk async processing → <a href="https://docs.anthropic.com/en/docs/build-with-claude/batch-processing">Batch processing</a> (cost-reduced asynchronous workloads with results retrieval)</li>
+<li><strong>Google AIP-151</strong>: Long-running operation design → <a href="https://google.aip.dev/151">Long-running operations</a> (a rigorous resource model for job status, cancellation, and results)</li>
+</ul>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<ul>
+<li><strong>Proxy buffering</strong>: Nginx or CDN buffers SSE, so users see nothing until the end</li>
+<li><strong>No cancellation</strong>: Closed browser tabs keep generating and billing tokens</li>
+<li><strong>Idle timeouts mid-stream</strong>: Load balancers close quiet connections; send heartbeats</li>
+<li><strong>Unsigned or non-idempotent webhooks</strong>: Spoofed or duplicated events trigger wrong actions</li>
+<li><strong>No polling fallback</strong>: Missed webhooks leave jobs “stuck” from the client’s point of view</li>
+</ul>
+<h2 id="deep-dives-why-its-awesome">Deep Dives &amp; “Why it’s awesome”</h2>
+<ul>
+<li><strong><a href="https://html.spec.whatwg.org/multipage/server-sent-events.html">Server-Sent Events (WHATWG spec)</a></strong> - The authoritative definition of the SSE protocol</li>
+<li><strong><a href="https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events">Using server-sent events (MDN)</a></strong> - Practical client usage and reconnection behavior</li>
+<li><strong><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/async-request-reply">Asynchronous Request-Reply pattern (Azure)</a></strong> - Detailed pattern with polling and status endpoints</li>
+<li><strong><a href="https://www.standardwebhooks.com/">Standard Webhooks</a></strong> - Open specification for signing and delivering webhooks securely</li>
+<li><strong><a href="https://docs.stripe.com/webhooks">Stripe webhooks</a></strong> - Production-grade guidance on signature checks and retries</li>
+<li><strong><a href="https://grpc.io/docs/what-is-grpc/core-concepts/">gRPC core concepts</a></strong> - Unary, server, client, and bidirectional streaming explained</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><strong>Learn more</strong>: <a href="ai-request-path-and-gateways.html">AI Request Path &amp; Gateways</a> - Make sure the whole path supports streaming</li>
+<li><strong>Learn more</strong>: <a href="background-jobs-and-durable-workflows.html">Background Jobs &amp; Durable Workflows</a> - The engine behind async jobs</li>
+<li><strong>Dive deeper</strong>: <a href="event-driven-ai-pipelines.html">Event-Driven AI Pipelines</a> - Publish job completion events to many consumers</li>
+<li><strong>Connect</strong>: <a href="../09-infraestructura/serving-and-scaling.html">Serving &amp; Scaling</a> - Inference-side batching and TTFT</li>
+<li><strong>Connect</strong>: <a href="../06-agentes/ai-agents.html">AI Agents</a> - Long-running agent runs and progress reporting</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/03-system-design/sync-async-streaming-apis.html">Marcar como leída</button><div class="paginacion"><a href="state-and-service-boundaries.html"><span class="et">← Anterior</span>State &amp; Service Boundaries</a><a class="sig" href="../04-fundamentos-ia/indice.html"><span class="et">Siguiente →</span>Módulo 04 · Fundamentos de inteligencia artificial</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

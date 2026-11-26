@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 01 · Fundamentos de arquitectura de software · M01 Fundamentos de arquitectura de software</title>
+<meta name="description" content="&gt; Material pedagógico propio. Primera unidad de profundización Etapas B y C de M01; no es una traducción de los documentos fuente. Usa una explicación original y no pretende cubrir">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Módulo 01 · Fundamentos de arquitectura de software · M01 Fundamentos de arquitectura de software">
+<meta property="og:description" content="&gt; Material pedagógico propio. Primera unidad de profundización Etapas B y C de M01; no es una traducción de los documentos fuente. Usa una explicación original y no pretende cubrir">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+<script src="../../assets/mermaid.min.js" defer></script>
+</head>
+<body data-pagina="clase/01-fundamentos/indice.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#pregunta-introductoria">1. Pregunta introductoria</a></li><li class="h2"><a href="#objetivos-de-aprendizaje">2. Objetivos de aprendizaje</a></li><li class="h2"><a href="#prerrequisitos">3. Prerrequisitos</a></li><li class="h2"><a href="#explicación-sencilla">4. Explicación sencilla</a></li><li class="h2"><a href="#analogía">5. Analogía</a></li><li class="h2"><a href="#fundamentos-técnicos">6. Fundamentos técnicos</a></li><li class="h2"><a href="#diagrama-de-arquitectura-con-fondo-blanco">7. Diagrama de arquitectura con fondo blanco</a></li><li class="h2"><a href="#casos-de-uso">8. Casos de uso</a></li><li class="h2"><a href="#ventajas-y-desventajas">9. Ventajas y desventajas</a></li><li class="h2"><a href="#comparación-con-alternativas">10. Comparación con alternativas</a></li><li class="h2"><a href="#criterios-de-decisión-arquitectónica">11. Criterios de decisión arquitectónica</a></li><li class="h2"><a href="#laboratorio-práctico">12. Laboratorio práctico</a></li><li class="h2"><a href="#errores-frecuentes">13. Errores frecuentes</a></li><li class="h2"><a href="#evaluación-formativa">14. Evaluación formativa</a></li><li class="h2"><a href="#reflexión-crítica">15. Reflexión crítica</a></li><li class="h2"><a href="#conclusiones">16. Conclusiones</a></li><li class="h2"><a href="#referencias-verificables">17. Referencias verificables</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M01 Fundamentos de arquitectura de software</a><span>/</span><span>Módulo 01 · Fundamentos de arquitectura de software</span></div><p class="tipo-contenido">introducción propia</p><h1 id="módulo-01-fundamentos-de-arquitectura-de-software">Módulo 01 · Fundamentos de arquitectura de software</h1>
+<blockquote>
+<p><strong>Material pedagógico propio.</strong> Primera unidad de profundización (Etapas B y C) de M01; no es una traducción de los documentos fuente. Usa una explicación original y no pretende cubrir todo M01.</p>
+<p><strong>Trazabilidad transparente.</strong> Esta unidad se orienta principalmente por <a href="solution-architecture-fundamentals.html"><code>solution-architecture-fundamentals.md</code></a> y <a href="requirements-analysis.html"><code>requirements-analysis.md</code></a>. El alcance completo de M01 también asigna <code>business-architecture.md</code>, <code>estimation-techniques.md</code>, <code>presales-architecture.md</code>, <code>architecture-modeling.md</code>, <code>technical-architecture.md</code>, <code>architecture-tools-practices.md</code>, <code>architecture-governance.md</code> y <code>architecture-assessment-maturity.md</code>; se trabajarán en unidades posteriores, no se declaran cubiertos aquí.</p>
+</blockquote>
+<h2 id="pregunta-introductoria">1. Pregunta introductoria</h2>
+<p>Una cooperativa ficticia de ahorro en Cuenca quiere que sus socios consulten el estado de una solicitud. ¿Cómo decidirías qué construir antes de escoger una base de datos, un framework o un servicio de IA?</p>
+<h2 id="objetivos-de-aprendizaje">2. Objetivos de aprendizaje</h2>
+<ul>
+<li>Distinguir necesidad de negocio, requisito funcional, atributo de calidad y restricción.</li>
+<li>Redactar un escenario de calidad que se pueda comprobar.</li>
+<li>Identificar un requisito arquitectónicamente significativo (ASR, <em>Architecturally Significant Requirement</em>) y justificar una decisión inicial.</li>
+</ul>
+<h2 id="prerrequisitos">3. Prerrequisitos</h2>
+<p>Haber completado M00 o poder distinguir una consulta de una operación que cambia datos. Se trabaja con Markdown y Python estándar; no se requiere cuenta, red ni instalar dependencias.</p>
+<h2 id="explicación-sencilla">4. Explicación sencilla</h2>
+<p>La arquitectura es una forma de organizar decisiones de alto impacto para que una solución responda a una necesidad real bajo límites reales. Primero se aclara el problema y cómo se sabrá si se resolvió; después se eligen componentes y tecnologías. Un requisito funcional dice qué debe hacer el sistema. Un atributo de calidad dice con qué nivel debe hacerlo. Una restricción limita las opciones disponibles.</p>
+<h2 id="analogía">5. Analogía</h2>
+<p>Antes de abrir una nueva ventanilla, una cooperativa define qué trámite atenderá, cuánto tiempo puede esperar una persona y qué documentos debe proteger. El mostrador, los turnos y el archivo son medios para cumplir esas condiciones; no son el punto de partida. Del mismo modo, una tecnología no sustituye la decisión sobre el servicio que se debe prestar.</p>
+<h2 id="fundamentos-técnicos">6. Fundamentos técnicos</h2>
+<ul>
+<li><strong>Necesidad de negocio:</strong> reducir la incertidumbre de una persona que espera una solicitud.</li>
+<li><strong>Requisito funcional:</strong> un socio autenticado puede consultar el estado de su solicitud.</li>
+<li><strong>Atributo de calidad:</strong> bajo la carga definida, la consulta entrega una respuesta dentro de un límite medible.</li>
+<li><strong>Restricción:</strong> el prototipo usa datos ficticios y no guarda información personal.</li>
+<li><strong>ASR:</strong> requisito que afecta decisiones amplias, por ejemplo seguridad, disponibilidad o rendimiento; merece análisis y trazabilidad explícitos.</li>
+<li><strong>Escenario de calidad:</strong> <code>fuente + estímulo + entorno + artefacto + respuesta + medida</code>. Ejemplo: «Cuando un socio autenticado consulta bajo carga normal, el servicio de estado responde en máximo 2 segundos en 95 de cada 100 solicitudes de prueba».</li>
+</ul>
+<h2 id="diagrama-de-arquitectura-con-fondo-blanco">7. Diagrama de arquitectura con fondo blanco</h2>
+<pre class="mermaid"><code>%%{init: {&#39;theme&#39;: &#39;base&#39;, &#39;themeVariables&#39;: {&#39;background&#39;: &#39;#ffffff&#39;, &#39;primaryColor&#39;: &#39;#eef2ff&#39;, &#39;primaryTextColor&#39;: &#39;#172554&#39;, &#39;primaryBorderColor&#39;: &#39;#334155&#39;, &#39;lineColor&#39;: &#39;#334155&#39;}}}%%
+flowchart LR
+    S[Socio] --&gt; P[Portal de consultas]
+    P --&gt; A[Verificación de identidad]
+    P --&gt; E[Servicio de estados]
+    E --&gt; D[(Datos ficticios de solicitudes)]
+    R[Requisito: consultar estado] -. orienta .-&gt; E
+    Q[ASR: respuesta medible y datos protegidos] -. condiciona .-&gt; P
+    Q -. condiciona .-&gt; E</code></pre>
+<h2 id="casos-de-uso">8. Casos de uso</h2>
+<ul>
+<li>Una cooperativa ficticia permite consultar si una solicitud está recibida, en revisión o resuelta, sin exponer la información de otro socio.</li>
+<li>Una universidad puede publicar el estado de una petición administrativa con una meta de disponibilidad durante matrícula.</li>
+<li>Un equipo interno puede identificar que «debe responder rápido» no es verificable hasta declarar carga, umbral y forma de medición.</li>
+</ul>
+<p>Estos casos ilustran decisiones; no representan procesos ni datos de instituciones reales.</p>
+<h2 id="ventajas-y-desventajas">9. Ventajas y desventajas</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Práctica</th>
+<th>Ventaja</th>
+<th>Desventaja o costo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aclarar requisitos antes de tecnología</td>
+<td>Reduce decisiones guiadas por moda</td>
+<td>Requiere conversar y documentar temprano</td>
+</tr>
+<tr>
+<td>Escenarios de calidad medibles</td>
+<td>Permiten verificar si se cumple una expectativa</td>
+<td>Obligan a acordar condiciones de prueba</td>
+</tr>
+<tr>
+<td>Priorizar ASR</td>
+<td>Enfoca esfuerzo en decisiones de mayor impacto</td>
+<td>Puede dejar detalles menores para iteraciones posteriores</td>
+</tr>
+<tr>
+<td>Mantener trazabilidad</td>
+<td>Facilita analizar cambios</td>
+<td>Exige actualizar los enlaces entre necesidad, requisito y prueba</td>
+</tr>
+</tbody>
+</table>
+<h2 id="comparación-con-alternativas">10. Comparación con alternativas</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Enfoque</th>
+<th>Cuándo puede servir</th>
+<th>Límite frente a este enfoque</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elegir tecnología primero</td>
+<td>Prototipo de aprendizaje acotado</td>
+<td>Puede ocultar necesidad, restricción y criterio de éxito</td>
+</tr>
+<tr>
+<td>Lista de funcionalidades sin medidas</td>
+<td>Inventario inicial de ideas</td>
+<td>No permite comprobar rendimiento, seguridad o disponibilidad</td>
+</tr>
+<tr>
+<td>Requisito + escenario de calidad + ASR</td>
+<td>Decisión con impacto transversal</td>
+<td>Toma más preparación, pero deja evidencia evaluable</td>
+</tr>
+</tbody>
+</table>
+<h2 id="criterios-de-decisión-arquitectónica">11. Criterios de decisión arquitectónica</h2>
+<ol type="1">
+<li>Nombra la necesidad y quién recibe el valor.</li>
+<li>Separa función, atributo de calidad y restricción; no conviertas una preferencia tecnológica en requisito.</li>
+<li>Marca como ASR lo que cambia límites, datos, riesgo, costo u operación de varios componentes.</li>
+<li>Formula una medida y condiciones de prueba antes de afirmar que una calidad está cumplida.</li>
+<li>Registra contexto, decisión, alternativa descartada, consecuencias y condición de revisión en un ADR (<em>Architecture Decision Record</em>).</li>
+</ol>
+<h2 id="laboratorio-práctico">12. Laboratorio práctico</h2>
+<p><strong>Objetivo:</strong> producir y verificar, sin red ni dependencias, una propuesta mínima para el portal ficticio de consultas.</p>
+<ol type="1">
+<li>Crea un directorio vacío y un archivo <code>entrega.md</code> con estas cuatro líneas, reemplazando el texto entre corchetes: <code>NECESIDAD: [valor para el socio]</code>, <code>FUNCION: [acción y actor]</code>, <code>RESTRICCION: [límite]</code> y <code>ESCENARIO: Cuando [fuente] [estímulo] bajo [entorno], [artefacto] [respuesta] en [medida]</code>.</li>
+<li>Añade <code>ASR: [requisito significativo y por qué afecta más de un componente]</code> y un ADR de cinco líneas: <code>CONTEXTO</code>, <code>DECISION</code>, <code>ALTERNATIVA</code>, <code>CONSECUENCIA</code> y <code>REVISION</code>.</li>
+<li>Desde ese directorio, ejecuta este verificador local con Python 3 estándar:</li>
+</ol>
+<pre class="sh"><code>python3 - &lt;&lt;&#39;PY&#39;
+from pathlib import Path
+texto = Path(&quot;entrega.md&quot;).read_text(encoding=&quot;utf-8&quot;)
+requeridos = (&quot;NECESIDAD:&quot;, &quot;FUNCION:&quot;, &quot;RESTRICCION:&quot;, &quot;ESCENARIO:&quot;, &quot;ASR:&quot;,
+              &quot;CONTEXTO:&quot;, &quot;DECISION:&quot;, &quot;ALTERNATIVA:&quot;, &quot;CONSECUENCIA:&quot;, &quot;REVISION:&quot;)
+faltan = [etiqueta for etiqueta in requeridos if etiqueta not in texto]
+if faltan:
+    raise SystemExit(&quot;Faltan etiquetas: &quot; + &quot;, &quot;.join(faltan))
+if &quot;[&quot; in texto or &quot;]&quot; in texto:
+    raise SystemExit(&quot;Reemplaza los marcadores entre corchetes.&quot;)
+print(&quot;Verificación estructural aprobada: 10 etiquetas presentes.&quot;)
+PY</code></pre>
+<p><strong>Entrega y criterio de verificación:</strong> <code>entrega.md</code> y la salida exacta <code>Verificación estructural aprobada: 10 etiquetas presentes.</code>. El script verifica estructura, no demuestra que las decisiones sean adecuadas; esa justificación se evalúa aparte. No uses datos reales ni ejecutes consultas contra sistemas externos.</p>
+<h2 id="errores-frecuentes">13. Errores frecuentes</h2>
+<ul>
+<li>Escribir «debe ser rápido» sin umbral, carga ni método de medición.</li>
+<li>Llamar ASR a toda funcionalidad sin explicar su impacto arquitectónico.</li>
+<li>Elegir microservicios, nube o IA como si fueran requisitos del usuario.</li>
+<li>Confundir autenticación (verificar identidad) con autorización (permitir una acción).</li>
+<li>Presentar la salida estructural del laboratorio como evidencia de calidad en producción.</li>
+</ul>
+<h2 id="evaluación-formativa">14. Evaluación formativa</h2>
+<p>Resuelve la <a href="evaluacion.html">evaluación M01</a> después del laboratorio. Tiene escala de <strong>100 puntos</strong> y separa comprensión, aplicación, decisión y verificación. Las respuestas esperadas y la rúbrica docente están en material docente no publicado en el sitio estudiantil, archivo distinto del material de estudiante.</p>
+<h2 id="reflexión-crítica">15. Reflexión crítica</h2>
+<p>Si la cooperativa exige disponibilidad continua pero solo puede operar con un equipo pequeño, ¿qué evidencia pedirías para decidir entre simplificar el servicio, cambiar la meta o aumentar la capacidad? Explica qué intercambio aceptarías y cuál no.</p>
+<h2 id="conclusiones">16. Conclusiones</h2>
+<p>La arquitectura comienza con una necesidad y condiciones comprobables, no con una herramienta. Distinguir función, calidad y restricción permite reconocer ASR y dejar decisiones revisables. Esta unidad es la primera de M01; los demás documentos asignados al módulo requieren unidades posteriores.</p>
+<h2 id="referencias-verificables">17. Referencias verificables</h2>
+<ul>
+<li><a href="solution-architecture-fundamentals.html">Fuente de alcance: Solution Architecture Fundamentals</a>.</li>
+<li><a href="requirements-analysis.html">Fuente de alcance: Requirements Analysis</a>.</li>
+<li>Diseño curricular y asignación de M01: <code>curriculo/diseno-curricular.md</code> (planificación del curso; esta unidad no pretende cubrir sus diez documentos fuente).</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/01-fundamentos/indice.html">Marcar como leída</button><div class="paginacion"><a href="../00-panorama/NOAI-ADDENDUM.html"><span class="et">← Anterior</span>Noai addendum</a><a class="sig" href="evaluacion.html"><span class="et">Siguiente →</span>Evaluación M01 · Fundamentos de arquitectura de software</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Customization Decision · M03 System Design y sistemas distribuidos</title>
+<meta name="description" content="Decide between prompting, RAG, fine-tuning, and distillation using evidence, cost, and risk">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Model Customization Decision · M03 System Design y sistemas distribuidos">
+<meta property="og:description" content="Decide between prompting, RAG, fine-tuning, and distillation using evidence, cost, and risk">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/03-system-design/model-customization-decision.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#quickstart-do-this-now">Quickstart (Do this now)</a></li><li class="h2"><a href="#the-idea-slightly-deeper">The Idea (Slightly deeper)</a></li><li class="h2"><a href="#diagram">Diagram</a></li><li class="h2"><a href="#key-concepts">Key Concepts</a></li><li class="h2"><a href="#when-to-use-this">When to Use This</a></li><li class="h2"><a href="#real-world-examples">Real-World Examples</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h2"><a href="#deep-dives-why-its-awesome">Deep Dives &amp;amp; “Why it’s awesome”</a></li><li class="h2"><a href="#decision-checklist">Decision Checklist</a></li><li class="h2"><a href="#next-steps">Next Steps</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M03 System Design y sistemas distribuidos</a><span>/</span><span>Model Customization Decision</span></div><p class="tipo-contenido">lectura original</p><h1 id="model-customization-decision">Model Customization Decision</h1>
+<blockquote>
+<p>Pick the cheapest customization that meets your quality bar - and know when to escalate.</p>
+</blockquote>
+<figure>
+<img src="../../img/system-design/model-customization-decision.png" alt="model customization decision" />
+<figcaption aria-hidden="true">model customization decision</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Prompting</strong> is like giving a new hire written instructions - fast, free, and often enough.</li>
+<li><strong>RAG</strong> is like handing them the company handbook - they look up facts instead of memorizing them.</li>
+<li><strong>Fine-tuning</strong> is like sending them to training - it changes habits, tone, and format, not what’s in the handbook.</li>
+<li><strong>Distillation</strong> is like having an expert coach a junior - a small cheap model learns to imitate a big one on your task.</li>
+<li><strong>Preference tuning</strong> is like performance reviews - teaching the model which of two answers you prefer.</li>
+</ul>
+<h2 id="quickstart-do-this-now">Quickstart (Do this now)</h2>
+<ol type="1">
+<li><strong>Write an eval first</strong>: 50-200 realistic cases with clear pass/fail criteria</li>
+<li><strong>Baseline with prompting</strong>: Best prompt, few-shot examples, structured output</li>
+<li><strong>Add RAG if facts are missing</strong>: Private, fresh, or large knowledge belongs in retrieval</li>
+<li><strong>Try a better or different model</strong>: Often cheaper than any training effort</li>
+<li><strong>Fine-tune only on a proven gap</strong>: Consistent format, tone, or narrow task that prompts cannot hold</li>
+<li><strong>Compare cost per good answer</strong>: Include training, hosting, and maintenance, not just per-token price</li>
+</ol>
+<h2 id="the-idea-slightly-deeper">The Idea (Slightly deeper)</h2>
+<p>Customization is a ladder, and each rung costs more in data, time, and maintenance. <strong>Prompting and context engineering</strong> shape behavior at request time. <strong>RAG</strong> supplies knowledge at request time. <strong>Fine-tuning</strong> (full, or parameter-efficient such as LoRA and QLoRA) changes the weights to bake in behavior: style, output structure, domain vocabulary, tool-calling patterns. <strong>Preference optimization</strong> (DPO, RLHF-style methods) aligns outputs to ranked human or AI preferences. <strong>Distillation</strong> trains a smaller student on outputs of a larger teacher to cut latency and cost.</p>
+<p>The central distinction: <strong>RAG adds knowledge, fine-tuning adds behavior.</strong> Fine-tuning is a poor way to inject fast-changing facts, and RAG cannot reliably teach a model a new output style or reasoning habit. Many production systems combine them: a fine-tuned small model for the format and tone, retrieval for facts, and a frontier model as fallback.</p>
+<p>Treat the decision as an architecture decision: record the options, evidence, and the trigger that would make you revisit it (a new base model often erases a fine-tuning advantage).</p>
+<h2 id="diagram">Diagram</h2>
+<figure>
+<img src="../../img/diagrams/system-design/model-customization-decision.png" alt="Model Customization Decision" />
+<figcaption aria-hidden="true">Model Customization Decision</figcaption>
+</figure>
+<h2 id="key-concepts">Key Concepts</h2>
+<ul>
+<li><strong>Prompt / Few-Shot</strong>: Instructions and examples placed in the context</li>
+<li><strong>RAG</strong>: Retrieval of external knowledge injected at inference time</li>
+<li><strong>SFT (Supervised Fine-Tuning)</strong>: Training on input-output pairs to teach behavior</li>
+<li><strong>LoRA / QLoRA</strong>: Parameter-efficient methods that train small adapters, often on quantized bases</li>
+<li><strong>DPO / Preference Tuning</strong>: Optimizing toward preferred over rejected answers</li>
+<li><strong>Distillation</strong>: Training a smaller model from a larger model’s outputs</li>
+<li><strong>Catastrophic Forgetting</strong>: Losing general ability when over-tuning on a narrow set</li>
+<li><strong>Data Flywheel</strong>: Production traces curated into the next round of eval and training data</li>
+</ul>
+<h2 id="when-to-use-this">When to Use This</h2>
+<ul>
+<li><strong>Use when</strong>: Prompting plus RAG plateau below your quality bar on a measured eval</li>
+<li><strong>Use when</strong>: You need a consistent format or tone at lower latency and cost (small tuned model)</li>
+<li><strong>Use when</strong>: High volume makes distilling a frontier model’s behavior economical</li>
+<li><strong>Don’t use when</strong>: The gap is missing or changing knowledge - use RAG</li>
+<li><strong>Consider alternatives</strong>: Upgrading the base model, routing, or better tools before any training</li>
+</ul>
+<h2 id="real-world-examples">Real-World Examples</h2>
+<ul>
+<li><strong>OpenAI Fine-Tuning</strong>: Managed SFT, DPO, and reinforcement options → <a href="https://platform.openai.com/docs/guides/fine-tuning">OpenAI Fine-Tuning Guide</a> (clear guidance on when tuning pays off and how to evaluate it)</li>
+<li><strong>Hugging Face PEFT and TRL</strong>: Open-source LoRA and preference training → <a href="https://huggingface.co/docs/peft">PEFT</a> and <a href="https://huggingface.co/docs/trl">TRL</a> (the standard toolchain for adapter-based tuning)</li>
+<li><strong>Amazon Bedrock Custom Models</strong>: Managed customization and distillation → <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html">Bedrock Customization</a> (enterprise workflow with governance on AWS)</li>
+<li><strong>Google Vertex AI Tuning</strong>: Managed tuning for Gemini → <a href="https://cloud.google.com/vertex-ai/generative-ai/docs/models/tune-models">Vertex AI Model Tuning</a> (supervised tuning integrated with evaluation tools)</li>
+</ul>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<ul>
+<li><strong>Tuning before measuring</strong>: Without an eval you cannot tell if tuning helped or hurt</li>
+<li><strong>Fine-tuning for facts</strong>: Knowledge goes stale and hallucination persists - use retrieval</li>
+<li><strong>Low-quality data</strong>: A few hundred clean examples beat thousands of noisy ones</li>
+<li><strong>Eval contamination</strong>: Training examples leaking into the test set inflate results</li>
+<li><strong>Ignoring maintenance</strong>: Each base-model upgrade may require retraining and re-evaluation</li>
+<li><strong>Privacy blind spots</strong>: Training data can be memorized - scrub PII and secrets</li>
+<li><strong>Skipping the baseline</strong>: Compare against the best-prompted frontier model, not a weak one</li>
+</ul>
+<h2 id="deep-dives-why-its-awesome">Deep Dives &amp; “Why it’s awesome”</h2>
+<ul>
+<li><strong><a href="https://arxiv.org/abs/2106.09685">LoRA paper</a></strong> - The low-rank adapter idea that made tuning affordable</li>
+<li><strong><a href="https://arxiv.org/abs/2305.14314">QLoRA paper</a></strong> - Fine-tuning large models on a single GPU via 4-bit quantization</li>
+<li><strong><a href="https://arxiv.org/abs/2305.18290">DPO paper</a></strong> - Preference tuning without a separate reward model</li>
+<li><strong><a href="https://platform.openai.com/docs/guides/model-optimization">OpenAI Model Optimization Guide</a></strong> - A practical loop of evals, prompting, and fine-tuning</li>
+<li><strong><a href="https://arxiv.org/abs/2005.11401">RAG paper</a></strong> - The knowledge-injection alternative to tuning</li>
+<li><strong><a href="https://arxiv.org/abs/1503.02531">Distilling the Knowledge in a Neural Network</a></strong> - The foundational distillation paper</li>
+</ul>
+<h2 id="decision-checklist">Decision Checklist</h2>
+<ul>
+<li><strong>Eval exists</strong>: Held-out set with pass criteria and baseline scores</li>
+<li><strong>Gap type</strong>: Knowledge, behavior, cost, or latency - named explicitly</li>
+<li><strong>Cheapest fix tried</strong>: Prompt, model swap, RAG, routing</li>
+<li><strong>Data ready</strong>: Clean, deduplicated, consented, split into train and test</li>
+<li><strong>Exit plan</strong>: Rollback path and a trigger to re-evaluate when base models change</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><strong>Learn more</strong>: <a href="eval-recipes-and-llm-judge.html">Eval Recipes and LLM-as-Judge</a> - Build the eval that justifies the decision</li>
+<li><strong>Learn more</strong>: <a href="ai-cost-and-token-economics.html">AI Cost and Token Economics</a> - Compare cost per good answer</li>
+<li><strong>Go deeper</strong>: <a href="../09-infraestructura/model-routing.html">Model Routing</a> - Send easy traffic to small tuned models</li>
+<li><strong>Go deeper</strong>: <a href="../09-infraestructura/inference-infrastructure.html">Inference Infrastructure</a> - Hosting adapters and quantized models</li>
+<li><strong>Document it</strong>: <a href="../02-patrones/architecture-decision-records.html">Architecture Decision Records</a> - Capture the customization choice</li>
+<li><strong>Try it</strong>: <a href="https://huggingface.co/learn/llm-course">Hugging Face LLM Course</a> - Hands-on fine-tuning basics</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/03-system-design/model-customization-decision.html">Marcar como leída</button><div class="paginacion"><a href="llm-efficiency-techniques.html"><span class="et">← Anterior</span>LLM Efficiency Techniques</a><a class="sig" href="multi-agent-and-agent-protocols.html"><span class="et">Siguiente →</span>Multi-Agent &amp; Agent Protocols</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

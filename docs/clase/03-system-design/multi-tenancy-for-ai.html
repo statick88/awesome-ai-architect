@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Tenancy for AI · M03 System Design y sistemas distribuidos</title>
+<meta name="description" content="Isolate tenant data, prompts, vectors, caches, quotas, and cost in shared LLM products while preventing noisy neighbors and data leaks">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Multi-Tenancy for AI · M03 System Design y sistemas distribuidos">
+<meta property="og:description" content="Isolate tenant data, prompts, vectors, caches, quotas, and cost in shared LLM products while preventing noisy neighbors and data leaks">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/03-system-design/multi-tenancy-for-ai.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#quickstart-do-this-now">Quickstart (Do this now)</a></li><li class="h2"><a href="#the-idea-slightly-deeper">The Idea (Slightly deeper)</a></li><li class="h2"><a href="#diagram">Diagram</a></li><li class="h2"><a href="#key-concepts">Key Concepts</a></li><li class="h2"><a href="#when-to-use-this">When to Use This</a></li><li class="h2"><a href="#real-world-examples">Real-World Examples</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h2"><a href="#deep-dives-why-its-awesome">Deep Dives &amp;amp; “Why it’s awesome”</a></li><li class="h2"><a href="#next-steps">Next Steps</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M03 System Design y sistemas distribuidos</a><span>/</span><span>Multi-Tenancy for AI</span></div><p class="tipo-contenido">lectura original</p><h1 id="multi-tenancy-for-ai">Multi-Tenancy for AI</h1>
+<blockquote>
+<p>Serve many customers from one AI platform without leaking their data, blowing one tenant’s budget on another’s traffic, or letting one team slow everyone down.</p>
+</blockquote>
+<figure>
+<img src="../../img/system-design/multi-tenancy-for-ai.png" alt="multi tenancy for ai" />
+<figcaption aria-hidden="true">multi tenancy for ai</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Multi-tenancy</strong> is like an apartment building - residents share the plumbing and structure, but each unit has its own locked door.</li>
+<li><strong>Tenant isolation</strong> is like those locks - data, vectors, memory, and caches must never be reachable by another tenant, even by mistake.</li>
+<li><strong>Noisy neighbors</strong> are like a loud party upstairs - one tenant’s heavy usage must not degrade everyone else’s latency or quotas.</li>
+<li><strong>Cost attribution</strong> is like separate utility meters - you must know which tenant used which tokens and GPU time.</li>
+</ul>
+<h2 id="quickstart-do-this-now">Quickstart (Do this now)</h2>
+<ol type="1">
+<li><strong>Propagate a tenant ID everywhere</strong>: Request context, logs, traces, queues, cache keys, vector filters, and tool credentials</li>
+<li><strong>Choose an isolation model per layer</strong>: Pool (shared, filtered), bridge (shared infra, separate namespaces), or silo (dedicated)</li>
+<li><strong>Enforce isolation in the data layer</strong>: Row-level security, per-tenant namespaces or collections, not just app-level <code>if</code> statements</li>
+<li><strong>Apply per-tenant quotas and budgets</strong>: Token limits, concurrency caps, and spend alerts by plan tier</li>
+<li><strong>Test isolation adversarially</strong>: Cross-tenant retrieval, prompt injection asking for “other customers’ data”, and cache poisoning tests</li>
+</ol>
+<h2 id="the-idea-slightly-deeper">The Idea (Slightly deeper)</h2>
+<p>In a <strong>multi-tenant</strong> AI product, many customers (tenants) share the same application, models, and infrastructure. This is economical, but AI adds new leak paths beyond a normal SaaS app. Data can cross tenant boundaries through the <strong>vector index</strong> (missing metadata filter), the <strong>semantic or response cache</strong> (shared key), <strong>conversation memory</strong>, <strong>fine-tuned or custom models</strong>, <strong>tool credentials</strong> (agent acting with a shared service account), <strong>logs and traces</strong> containing prompts, and <strong>prompt injection</strong> that persuades an agent to fetch another tenant’s data.</p>
+<p>Three common <strong>isolation models</strong> apply at each layer. <strong>Pool</strong>: all tenants share resources, separated by a tenant ID filter - cheapest, highest leak risk if filters are wrong. <strong>Bridge</strong>: shared infrastructure with logical separation such as per-tenant namespaces, collections, or schemas. <strong>Silo</strong>: dedicated databases, indexes, or even model deployments - strongest isolation, highest cost, often required for regulated or large customers. Most platforms mix them by <strong>tenant tier</strong>: pooled for free and standard plans, siloed for enterprise.</p>
+<p><strong>Enforce isolation outside the model.</strong> Never rely on the prompt (“only answer from this customer’s data”). Apply tenant filters in the retrieval layer using <strong>server-side, non-overridable</strong> parameters derived from authenticated identity, use <strong>database row-level security</strong>, and give agents <strong>scoped, per-tenant tool credentials</strong> (short-lived tokens, not shared keys). Treat model output as untrusted and check it against permissions before it reaches tools.</p>
+<p><strong>Fairness and cost</strong> matter as much as security. Apply <a href="rate-limiting-and-throughput.html">per-tenant rate limits</a>, concurrency bulkheads, and weighted fair queuing so a heavy tenant can’t starve others. Tag every request with tenant, model, tokens, and latency for <strong>chargeback and showback</strong>, and let enterprise tenants bring their own keys (BYOK/BYOM) or dedicated capacity when they need guarantees.</p>
+<h2 id="diagram">Diagram</h2>
+<figure>
+<img src="../../img/diagrams/system-design/multi-tenancy-for-ai.png" alt="Multi-Tenancy for AI" />
+<figcaption aria-hidden="true">Multi-Tenancy for AI</figcaption>
+</figure>
+<h2 id="key-concepts">Key Concepts</h2>
+<ul>
+<li><strong>Pool / Bridge / Silo</strong>: Shared-with-filters, shared-with-namespaces, and dedicated-per-tenant isolation models</li>
+<li><strong>Tenant Context Propagation</strong>: Carrying authenticated tenant identity through every hop</li>
+<li><strong>Row-Level Security (RLS)</strong>: Database-enforced filtering that application bugs cannot bypass</li>
+<li><strong>Namespace / Collection per Tenant</strong>: Vector store partitioning for isolation and per-tenant deletion</li>
+<li><strong>Noisy Neighbor</strong>: One tenant’s load degrading others’ performance</li>
+<li><strong>Per-Tenant Quotas &amp; Budgets</strong>: Token, request, concurrency, and spend limits by plan</li>
+<li><strong>Tenant-Scoped Credentials</strong>: Short-lived tokens that limit what an agent can access on a tenant’s behalf</li>
+</ul>
+<h2 id="when-to-use-this">When to Use This</h2>
+<ul>
+<li><strong>Use when</strong>: One AI product serves multiple customers, teams, or business units</li>
+<li><strong>Use when</strong>: You index customer documents, store memory, or call tools on a customer’s behalf</li>
+<li><strong>Use when</strong>: Contracts or regulations require data separation, residency, or deletion guarantees</li>
+<li><strong>Don’t use when</strong>: Single-customer internal tools where there is one trust domain</li>
+<li><strong>Consider alternatives</strong>: Fully siloed deployments per customer when isolation requirements outweigh cost efficiency</li>
+</ul>
+<h2 id="real-world-examples">Real-World Examples</h2>
+<ul>
+<li><strong>Azure multitenant guidance</strong>: Architecture approaches for shared platforms → <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/overview">Multitenancy overview</a> (thorough treatment of tenancy models, tradeoffs, and tenant lifecycle)</li>
+<li><strong>Azure OpenAI in multitenant solutions</strong>: Quotas and isolation for model access → <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/service/openai">Multitenancy and Azure OpenAI</a> (practical advice on shared vs dedicated deployments and quota partitioning)</li>
+<li><strong>AWS SaaS Lens</strong>: Well-Architected guidance for SaaS → <a href="https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/saas-lens.html">SaaS Lens</a> (covers tenant isolation, noisy neighbors, and metering)</li>
+<li><strong>Pinecone multitenancy</strong>: Namespace-per-tenant indexes → <a href="https://docs.pinecone.io/guides/index-data/implement-multitenancy">Implement multitenancy</a> (a straightforward pattern for isolation and fast tenant deletion)</li>
+<li><strong>Qdrant multitenancy</strong>: Payload-based partitioning → <a href="https://qdrant.tech/documentation/guides/multiple-partitions/">Multiple partitions</a> (explains when to use tenant payload filters vs separate collections)</li>
+<li><strong>PostgreSQL Row Security Policies</strong>: Database-enforced isolation → <a href="https://www.postgresql.org/docs/current/ddl-rowsecurity.html">Row security</a> (a strong baseline for pgvector-based RAG)</li>
+</ul>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<ul>
+<li><strong>Tenant filter only in application code</strong>: One missed query exposes all tenants’ documents</li>
+<li><strong>Shared semantic cache without tenant scoping</strong>: Tenant A’s private answer served to Tenant B (see <a href="caching-for-ai.html">Caching for AI</a>)</li>
+<li><strong>Agents using a shared service account</strong>: Prompt injection can reach any tenant’s resources</li>
+<li><strong>Prompts and responses in shared logs</strong>: Support engineers or other tenants can see sensitive content</li>
+<li><strong>Pooled queues and GPU pools</strong>: A bulk-import tenant delays everyone else’s interactive requests</li>
+</ul>
+<h2 id="deep-dives-why-its-awesome">Deep Dives &amp; “Why it’s awesome”</h2>
+<ul>
+<li><strong><a href="https://learn.microsoft.com/en-us/azure/architecture/antipatterns/noisy-neighbor/noisy-neighbor">Noisy Neighbor antipattern (Azure)</a></strong> - Detection and mitigation strategies for shared-resource contention</li>
+<li><strong><a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for LLM Applications</a></strong> - Sensitive information disclosure, excessive agency, and prompt injection risks</li>
+<li><strong><a href="https://github.com/pgvector/pgvector">pgvector</a></strong> - Vector search inside Postgres, enabling RLS-based tenant isolation</li>
+<li><strong><a href="https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/overview">Architecting multitenant solutions on Azure</a></strong> - Lifecycle, billing, and deployment stamps for tenants</li>
+<li><strong><a href="https://docs.litellm.ai/docs/proxy/virtual_keys">LiteLLM virtual keys</a></strong> - Per-team budgets and model access for shared LLM gateways</li>
+<li><strong><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead">Bulkhead pattern (Azure)</a></strong> - Partition resources to contain one tenant’s failures</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><strong>Learn more</strong>: <a href="rate-limiting-and-throughput.html">Rate Limiting &amp; Throughput</a> - Per-tenant quotas and fair scheduling</li>
+<li><strong>Learn more</strong>: <a href="ai-request-path-and-gateways.html">AI Request Path &amp; Gateways</a> - Resolve and enforce tenant context at the gateway</li>
+<li><strong>Dive deeper</strong>: <a href="distributed-systems-foundations.html">Distributed Systems Foundations</a> - Consistency for permissions and revocation</li>
+<li><strong>Connect</strong>: <a href="../10-seguridad/security-compliance.html">Security &amp; Compliance</a> - Compliance requirements for customer data</li>
+<li><strong>Connect</strong>: <a href="../05-rag/vector-stores-and-embeddings.html">Vector Stores &amp; Embeddings</a> - Index design for tenant partitioning</li>
+<li><strong>Connect</strong>: <a href="../02-patrones/quality-attributes.html">Quality Attributes</a> - Isolation, security, and cost as architectural drivers</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/03-system-design/multi-tenancy-for-ai.html">Marcar como leída</button><div class="paginacion"><a href="multi-region-and-ha.html"><span class="et">← Anterior</span>Multi-Region &amp; High Availability for AI</a><a class="sig" href="prompt-and-semantic-caching.html"><span class="et">Siguiente →</span>Prompt &amp; Semantic Caching</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

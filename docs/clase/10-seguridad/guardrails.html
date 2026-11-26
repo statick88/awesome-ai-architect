@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guardrails · M10 Seguridad, evaluación y observabilidad</title>
+<meta name="description" content="Enforce safety policies for AI inputs and outputs using tools like NeMo Guardrails, Rebuff, and custom policy engines">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Guardrails · M10 Seguridad, evaluación y observabilidad">
+<meta property="og:description" content="Enforce safety policies for AI inputs and outputs using tools like NeMo Guardrails, Rebuff, and custom policy engines">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/10-seguridad/guardrails.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#quickstart-do-this-now">Quickstart (Do this now)</a></li><li class="h2"><a href="#the-idea-slightly-deeper">The Idea (Slightly deeper)</a></li><li class="h2"><a href="#key-concepts">Key Concepts</a></li><li class="h2"><a href="#performance-effectiveness-metrics">Performance &amp;amp; Effectiveness Metrics</a></li><li class="h3"><a href="#guardrail-framework-comparison">Guardrail Framework Comparison</a></li><li class="h3"><a href="#attack-prevention-rates">Attack Prevention Rates</a></li><li class="h3"><a href="#cost-impact">Cost Impact</a></li><li class="h2"><a href="#decision-tree-which-guardrail-strategy">Decision Tree: Which Guardrail Strategy?</a></li><li class="h2"><a href="#real-world-examples">Real-World Examples</a></li><li class="h2"><a href="#implementation-checklist">Implementation Checklist</a></li><li class="h3"><a href="#phase-1-threat-assessment">Phase 1: Threat Assessment</a></li><li class="h3"><a href="#phase-2-basic-implementation">Phase 2: Basic Implementation</a></li><li class="h3"><a href="#phase-3-advanced-protection">Phase 3: Advanced Protection</a></li><li class="h3"><a href="#phase-4-monitoring-optimization">Phase 4: Monitoring &amp;amp; Optimization</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h2"><a href="#deep-dives-why-its-awesome">Deep Dives &amp;amp; “Why it’s awesome”</a></li><li class="h3"><a href="#guardrail-frameworks">Guardrail Frameworks</a></li><li class="h3"><a href="#security-research">Security Research</a></li><li class="h3"><a href="#implementation-tools">Implementation Tools</a></li><li class="h3"><a href="#testing-evaluation">Testing &amp;amp; Evaluation</a></li><li class="h2"><a href="#next-steps">Next Steps</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M10 Seguridad, evaluación y observabilidad</a><span>/</span><span>Guardrails</span></div><p class="tipo-contenido">lectura original</p><h1 id="guardrails">Guardrails</h1>
+<blockquote>
+<p>Keep your AI on track by intercepting unsafe or off-policy interactions before they reach users.</p>
+</blockquote>
+<figure>
+<img src="../../img/guardrails-and-policy.png" alt="ai architect guardrails" />
+<figcaption aria-hidden="true">ai architect guardrails</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li><strong>NeMo Guardrails</strong> lets you write structured rules that control what your AI can and can’t say (5-10ms overhead).</li>
+<li><strong>Rebuff</strong> adds protection against prompt injection and jailbreak attempts (2-5ms overhead).</li>
+<li><strong>Custom policy engines</strong> allow you to encode organization-specific safety rules (1-20ms overhead).</li>
+<li><strong>Guardrails reduce harmful outputs by 80-95%</strong> but may block 5-15% of legitimate requests.</li>
+</ul>
+<h2 id="quickstart-do-this-now">Quickstart (Do this now)</h2>
+<ol type="1">
+<li><strong>Define policies</strong>: List the behaviors or topics your AI must avoid.</li>
+<li><strong>Start with NeMo Guardrails</strong>: Install the framework and create a simple YAML policy.</li>
+<li><strong>Add Rebuff</strong>: Deploy Rebuff as a middleware to inspect prompts and responses.</li>
+<li><strong>Test edge cases</strong>: Try common jailbreak prompts to ensure your rules work.</li>
+<li><strong>Iterate</strong>: Refine policies as new threats or use cases emerge.</li>
+</ol>
+<h2 id="the-idea-slightly-deeper">The Idea (Slightly deeper)</h2>
+<p>Guardrails act like a security checkpoint for your AI system. Every request and response passes through a set of rules that decide whether it should proceed, be modified, or be blocked. Off-the-shelf frameworks like <strong>NeMo Guardrails</strong> provide high-level policy languages, while tools like <strong>Rebuff</strong> specialize in catching prompt injection. For unique business needs, teams often build <strong>custom policy engines</strong> to encode domain-specific rules and regulatory requirements.</p>
+<h2 id="key-concepts">Key Concepts</h2>
+<ul>
+<li><strong>Policy Language</strong>: Human-readable rules that define allowed and disallowed behavior.</li>
+<li><strong>Prompt Injection Defense</strong>: Filters and detectors that catch attempts to override system instructions.</li>
+<li><strong>Execution Hooks</strong>: Points in your pipeline where guardrails can approve, reject, or modify requests.</li>
+</ul>
+<h2 id="performance-effectiveness-metrics">Performance &amp; Effectiveness Metrics</h2>
+<h3 id="guardrail-framework-comparison">Guardrail Framework Comparison</h3>
+<table>
+<thead>
+<tr>
+<th>Framework</th>
+<th>Latency Overhead</th>
+<th>Accuracy</th>
+<th>False Positives</th>
+<th>Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NeMo Guardrails</td>
+<td>5-10ms</td>
+<td>85-95%</td>
+<td>5-10%</td>
+<td>Conversational AI</td>
+</tr>
+<tr>
+<td>Rebuff</td>
+<td>2-5ms</td>
+<td>90-98%</td>
+<td>2-5%</td>
+<td>Prompt injection</td>
+</tr>
+<tr>
+<td>Custom Rules</td>
+<td>1-20ms</td>
+<td>70-90%</td>
+<td>10-20%</td>
+<td>Domain-specific</td>
+</tr>
+<tr>
+<td>LLM-based</td>
+<td>50-200ms</td>
+<td>95-99%</td>
+<td>1-3%</td>
+<td>Complex policies</td>
+</tr>
+</tbody>
+</table>
+<h3 id="attack-prevention-rates">Attack Prevention Rates</h3>
+<table>
+<thead>
+<tr>
+<th>Attack Type</th>
+<th>NeMo Guardrails</th>
+<th>Rebuff</th>
+<th>Custom Rules</th>
+<th>Combined</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompt Injection</td>
+<td>60-80%</td>
+<td>90-95%</td>
+<td>40-60%</td>
+<td>95-98%</td>
+</tr>
+<tr>
+<td>Jailbreaking</td>
+<td>70-85%</td>
+<td>85-90%</td>
+<td>50-70%</td>
+<td>90-95%</td>
+</tr>
+<tr>
+<td>Data Extraction</td>
+<td>80-90%</td>
+<td>60-70%</td>
+<td>70-85%</td>
+<td>90-95%</td>
+</tr>
+<tr>
+<td>Harmful Content</td>
+<td>85-95%</td>
+<td>70-80%</td>
+<td>80-90%</td>
+<td>95-98%</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cost-impact">Cost Impact</h3>
+<ul>
+<li><strong>NeMo Guardrails</strong>: $0.0001-0.0005 per request</li>
+<li><strong>Rebuff</strong>: $0.0001-0.0003 per request<br />
+</li>
+<li><strong>Custom Rules</strong>: $0.0001-0.001 per request</li>
+<li><strong>LLM-based Guardrails</strong>: $0.001-0.005 per request</li>
+</ul>
+<h2 id="decision-tree-which-guardrail-strategy">Decision Tree: Which Guardrail Strategy?</h2>
+<pre><code>Start: Need to protect AI system
+│
+├─ What&#39;s your primary threat?
+│  ├─ Prompt Injection → Use Rebuff (90-95% protection)
+│  ├─ Harmful Content → Use NeMo Guardrails (85-95% protection)
+│  ├─ Data Extraction → Use Custom Rules (70-85% protection)
+│  └─ All threats → Use Combined approach (90-98% protection)
+│
+├─ What&#39;s your latency budget?
+│  ├─ &lt; 10ms → Custom Rules or Rebuff
+│  ├─ 10-50ms → NeMo Guardrails
+│  └─ &gt; 50ms → LLM-based guardrails
+│
+├─ Do you need domain-specific rules?
+│  ├─ YES → Custom Rules + NeMo Guardrails
+│  └─ NO → Use off-the-shelf frameworks
+│
+└─ What&#39;s your accuracy requirement?
+   ├─ &gt; 95% → LLM-based guardrails
+   ├─ 85-95% → NeMo Guardrails or Rebuff
+   └─ &lt; 85% → Custom Rules (faster, less accurate)</code></pre>
+<h2 id="real-world-examples">Real-World Examples</h2>
+<ul>
+<li><strong>NeMo Guardrails</strong> → <a href="https://github.com/NVIDIA/NeMo-Guardrails">NeMo Guardrails</a> (rule-based framework for conversational safety)</li>
+<li><strong>Rebuff</strong> → <a href="https://github.com/intel/orca">Rebuff</a> (open-source tool for prompt injection defense)</li>
+<li><strong>Custom policy engine</strong> → Build internal rule evaluators using regex, ontologies, or business logic</li>
+</ul>
+<h2 id="implementation-checklist">Implementation Checklist</h2>
+<h3 id="phase-1-threat-assessment">Phase 1: Threat Assessment</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>Risk Analysis</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox" />Identify potential attack vectors (prompt injection, jailbreaking, etc.)</label></li>
+<li><label><input type="checkbox" />Assess data sensitivity and compliance requirements</label></li>
+<li><label><input type="checkbox" />Define acceptable vs harmful content categories</label></li>
+<li><label><input type="checkbox" />Set accuracy and latency requirements</label></li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>Policy Definition</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox" />Create comprehensive policy document</label></li>
+<li><label><input type="checkbox" />Define escalation procedures for blocked requests</label></li>
+<li><label><input type="checkbox" />Set up human review workflows</label></li>
+<li><label><input type="checkbox" />Document false positive handling</label></li>
+</ul></li>
+</ul>
+<h3 id="phase-2-basic-implementation">Phase 2: Basic Implementation</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>Framework Selection</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox" />Choose guardrail framework based on decision tree</label></li>
+<li><label><input type="checkbox" />Install and configure selected tools</label></li>
+<li><label><input type="checkbox" />Set up basic rule sets</label></li>
+<li><label><input type="checkbox" />Test with known attack patterns</label></li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>Integration</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox" />Integrate guardrails into AI pipeline</label></li>
+<li><label><input type="checkbox" />Add logging and monitoring</label></li>
+<li><label><input type="checkbox" />Implement fallback mechanisms</label></li>
+<li><label><input type="checkbox" />Set up alerting for blocked requests</label></li>
+</ul></li>
+</ul>
+<h3 id="phase-3-advanced-protection">Phase 3: Advanced Protection</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>Multi-Layer Defense</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox" />Implement multiple guardrail layers</label></li>
+<li><label><input type="checkbox" />Add prompt injection detection</label></li>
+<li><label><input type="checkbox" />Set up content filtering</label></li>
+<li><label><input type="checkbox" />Configure response validation</label></li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>Custom Rules</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox" />Develop domain-specific policies</label></li>
+<li><label><input type="checkbox" />Create business logic validators</label></li>
+<li><label><input type="checkbox" />Implement context-aware filtering</label></li>
+<li><label><input type="checkbox" />Add compliance-specific checks</label></li>
+</ul></li>
+</ul>
+<h3 id="phase-4-monitoring-optimization">Phase 4: Monitoring &amp; Optimization</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>Performance Monitoring</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox" />Track guardrail accuracy and false positives</label></li>
+<li><label><input type="checkbox" />Monitor latency impact</label></li>
+<li><label><input type="checkbox" />Measure cost per request</label></li>
+<li><label><input type="checkbox" />Set up performance dashboards</label></li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>Continuous Improvement</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox" />Regular policy updates</label></li>
+<li><label><input type="checkbox" />A/B testing of rule changes</label></li>
+<li><label><input type="checkbox" />User feedback integration</label></li>
+<li><label><input type="checkbox" />Threat intelligence updates</label></li>
+</ul></li>
+</ul>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<ul>
+<li><strong>Overly broad rules</strong> that block legitimate requests (aim for &lt;10% false positives)</li>
+<li><strong>Lack of monitoring</strong> to see when and why guardrails trigger</li>
+<li><strong>Ignoring updates</strong> as new jailbreak techniques appear</li>
+<li><strong>Single point of failure</strong> - use multiple guardrail layers</li>
+<li><strong>No human review</strong> for edge cases and policy updates</li>
+</ul>
+<h2 id="deep-dives-why-its-awesome">Deep Dives &amp; “Why it’s awesome”</h2>
+<h3 id="guardrail-frameworks">Guardrail Frameworks</h3>
+<ul>
+<li><strong><a href="https://github.com/NVIDIA/NeMo-Guardrails">NeMo Guardrails</a></strong> - NVIDIA’s conversational AI safety framework with YAML-based policies</li>
+<li><strong><a href="https://github.com/intel/orca">Rebuff</a></strong> - Intel’s open-source prompt injection defense with high accuracy</li>
+<li><strong><a href="https://guardrailsai.com/">Guardrails AI</a></strong> - Comprehensive guardrail platform with multiple protection layers</li>
+<li><strong><a href="https://github.com/microsoft/guidance">Microsoft Guidance</a></strong> - Microsoft’s framework for controlled AI generation</li>
+</ul>
+<h3 id="security-research">Security Research</h3>
+<ul>
+<li><strong><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">OWASP LLM Top 10</a></strong> - Industry-standard security risks for LLM applications</li>
+</ul>
+<h3 id="implementation-tools">Implementation Tools</h3>
+<ul>
+<li><strong><a href="https://python.langchain.com/docs/guides/safety/">LangChain Guardrails</a></strong> - Integration guide for adding guardrails to LangChain applications</li>
+<li><strong><a href="https://platform.openai.com/docs/guides/moderation">OpenAI Moderation API</a></strong> - Built-in content moderation for OpenAI models</li>
+<li><strong><a href="https://www.anthropic.com/research/constitutional-ai">Anthropic Constitutional AI</a></strong> - AI training approach that builds in safety principles</li>
+</ul>
+<h3 id="testing-evaluation">Testing &amp; Evaluation</h3>
+<ul>
+<li><strong><a href="https://gandalf.lakera.ai/">Gandalf</a></strong> - Interactive game for testing prompt injection defenses</li>
+<li><strong><a href="https://github.com/deepset-ai/prompt-injection-dataset">Prompt Injection Dataset</a></strong> - Comprehensive dataset for testing prompt injection</li>
+<li><strong><a href="https://github.com/stanford-crfm/helm">AI Safety Benchmark</a></strong> - Holistic evaluation of language models including safety</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><strong>Stay secure</strong>: <a href="safety-and-security.html">Safety &amp; Security</a> – broader defense strategies</li>
+<li><strong>Try it</strong>: <a href="https://github.com/NVIDIA/NeMo-Guardrails">NeMo Guardrails Quickstart</a> – build your first policy</li>
+<li><strong>Explore</strong>: <a href="https://github.com/intel/orca">Rebuff documentation</a> – integrate prompt injection checks</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/10-seguridad/guardrails.html">Marcar como leída</button><div class="paginacion"><a href="evaluacion.html"><span class="et">← Anterior</span>Evaluación M10 · Seguridad, evaluación y observabilidad</a><a class="sig" href="safety-and-security.html"><span class="et">Siguiente →</span>Safety &amp; Security</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caching for AI · M03 System Design y sistemas distribuidos</title>
+<meta name="description" content="Layered caching for LLM products: prompt/KV caches, exact and semantic response caches, embedding and retrieval caches">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Caching for AI · M03 System Design y sistemas distribuidos">
+<meta property="og:description" content="Layered caching for LLM products: prompt/KV caches, exact and semantic response caches, embedding and retrieval caches">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/03-system-design/caching-for-ai.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#quickstart-do-this-now">Quickstart (Do this now)</a></li><li class="h2"><a href="#the-idea-slightly-deeper">The Idea (Slightly deeper)</a></li><li class="h2"><a href="#diagram">Diagram</a></li><li class="h2"><a href="#key-concepts">Key Concepts</a></li><li class="h2"><a href="#when-to-use-this">When to Use This</a></li><li class="h2"><a href="#real-world-examples">Real-World Examples</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h2"><a href="#deep-dives-why-its-awesome">Deep Dives &amp;amp; “Why it’s awesome”</a></li><li class="h2"><a href="#next-steps">Next Steps</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M03 System Design y sistemas distribuidos</a><span>/</span><span>Caching for AI</span></div><p class="tipo-contenido">lectura original</p><h1 id="caching-for-ai">Caching for AI</h1>
+<blockquote>
+<p>Cut latency and token spend by reusing work at every layer - from GPU attention state to final answers - without serving wrong or leaked results.</p>
+</blockquote>
+<figure>
+<img src="../../img/system-design/caching-for-ai.png" alt="caching for ai" />
+<figcaption aria-hidden="true">caching for ai</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Prompt caching</strong> is like bookmarking the first chapters of a book you keep re-reading - the model skips re-processing the long shared prefix.</li>
+<li><strong>Exact response caching</strong> is like a FAQ board - identical questions get the stored answer instantly.</li>
+<li><strong>Semantic caching</strong> is like a librarian who recognizes “how do I reset my password” and “forgot my password” as the same question - powerful, but she can sometimes be wrong.</li>
+<li><strong>Embedding and retrieval caches</strong> are like keeping frequently used reference books on your desk instead of walking to the archive each time.</li>
+</ul>
+<h2 id="quickstart-do-this-now">Quickstart (Do this now)</h2>
+<ol type="1">
+<li><strong>Measure repetition</strong>: Log prompt prefixes, query hashes, and retrieved chunks to see what actually repeats</li>
+<li><strong>Put stable content first</strong>: System prompt, tool definitions, and documents go at the start so provider prompt caching hits</li>
+<li><strong>Add an exact-match cache</strong>: Key on a hash of model + parameters + normalized prompt + tenant, with a TTL</li>
+<li><strong>Cache embeddings and retrieval results</strong>: Key by content hash and index version</li>
+<li><strong>Add invalidation hooks</strong>: Purge on prompt version change, document update, permission change, or model upgrade</li>
+</ol>
+<h2 id="the-idea-slightly-deeper">The Idea (Slightly deeper)</h2>
+<p>AI requests are expensive: long prompts, GPU time, and per-token billing. Caching is the highest-leverage optimization, but it works best as <strong>layers</strong>, each with different hit rates, risks, and owners.</p>
+<p><strong>Layer 1 - Model-level caches.</strong> Inference engines keep a <strong>KV cache</strong> of attention state, and <strong>prefix caching</strong> reuses it when requests share a prompt prefix. Hosted APIs expose this as <strong>prompt caching</strong>, discounting repeated prefix tokens and lowering time-to-first-token. Your job is to structure prompts so the static part comes first and the dynamic part last. <strong>Layer 2 - Response caches.</strong> An exact-match cache returns a stored answer for identical requests. A <strong>semantic cache</strong> embeds the query and returns an answer for a sufficiently similar past query. Gains are large for FAQ-style workloads, but a similarity threshold that is too loose returns wrong answers, and a cache not scoped by tenant can <strong>leak data</strong>.</p>
+<p><strong>Layer 3 - Data caches.</strong> Cache embeddings (deterministic given model + text), retrieval results, reranker scores, and tool outputs such as API lookups. Use <strong>cache-aside</strong> with explicit TTLs, and include index or model versions in keys so upgrades invalidate naturally.</p>
+<p>Caching creates classic problems: <strong>stale data</strong>, <strong>stampedes</strong> when a hot key expires and many requests recompute it, and <strong>correctness risk</strong> for non-deterministic generations. Only cache responses where reuse is acceptable (temperature 0, no personalization, no time-sensitive facts), and always scope keys by <strong>tenant, user permissions, prompt version, and model version</strong>.</p>
+<h2 id="diagram">Diagram</h2>
+<figure>
+<img src="../../img/diagrams/system-design/caching-for-ai.png" alt="Caching for AI" />
+<figcaption aria-hidden="true">Caching for AI</figcaption>
+</figure>
+<h2 id="key-concepts">Key Concepts</h2>
+<ul>
+<li><strong>KV Cache / Prefix Cache</strong>: Reusing computed attention state for a shared prompt prefix inside the inference engine</li>
+<li><strong>Provider Prompt Caching</strong>: API-level discount and speedup for repeated prompt prefixes</li>
+<li><strong>Exact Cache</strong>: Hash-keyed lookup of full request → response</li>
+<li><strong>Semantic Cache</strong>: Vector similarity lookup with a tuned threshold</li>
+<li><strong>Cache-Aside</strong>: Application checks cache, falls back to source, then populates the cache</li>
+<li><strong>TTL &amp; Versioned Keys</strong>: Expiry plus version tags (model, prompt, index) for safe invalidation</li>
+<li><strong>Single-Flight / Request Coalescing</strong>: Allow only one recompute per hot key while others wait</li>
+</ul>
+<h2 id="when-to-use-this">When to Use This</h2>
+<ul>
+<li><strong>Use when</strong>: Many requests share long system prompts, tool definitions, or documents</li>
+<li><strong>Use when</strong>: Users repeat similar questions (support bots, internal help, search)</li>
+<li><strong>Use when</strong>: Embedding or retrieval costs are significant at your scale</li>
+<li><strong>Don’t use when</strong>: Responses depend on private per-user state, real-time data, or high-creativity sampling</li>
+<li><strong>Consider alternatives</strong>: Pre-computation or batch jobs for content that changes on a schedule</li>
+</ul>
+<h2 id="real-world-examples">Real-World Examples</h2>
+<ul>
+<li><strong>OpenAI prompt caching</strong>: Automatic prefix reuse → <a href="https://platform.openai.com/docs/guides/prompt-caching">Prompt caching</a> (documents the prefix rules, so you can design prompts that actually hit the cache)</li>
+<li><strong>Anthropic prompt caching</strong>: Explicit cache breakpoints → <a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching">Prompt caching</a> (fine-grained control over what is cached, with clear pricing and TTL behavior)</li>
+<li><strong>vLLM</strong>: Open-source engine with PagedAttention → <a href="https://docs.vllm.ai/">vLLM docs</a> (efficient KV cache management and prefix reuse for self-hosted inference)</li>
+<li><strong>LMCache</strong>: KV cache sharing across engines → <a href="https://github.com/LMCache/LMCache">LMCache</a> (extends KV reuse beyond GPU memory to CPU and shared storage)</li>
+<li><strong>Cloudflare AI Gateway caching</strong>: Edge response cache → <a href="https://developers.cloudflare.com/ai-gateway/configuration/caching/">Caching</a> (drop-in exact-match caching in front of any provider)</li>
+<li><strong>RedisVL / Redis</strong>: Vector-backed semantic cache building blocks → <a href="https://github.com/redis/redis-vl-python">redis-vl-python</a> (open-source library for semantic caching on a familiar datastore)</li>
+</ul>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<ul>
+<li><strong>Dynamic content at the start of the prompt</strong>: Timestamps or user IDs up front destroy prefix cache hits</li>
+<li><strong>Cross-tenant cache hits</strong>: Missing tenant ID in the key leaks answers between customers</li>
+<li><strong>Loose semantic thresholds</strong>: “Cancel my order” matching “Track my order” returns the wrong action</li>
+<li><strong>No invalidation plan</strong>: Prompts, documents, or permissions change but cached answers live on</li>
+<li><strong>Cache stampede</strong>: Hot key expires and hundreds of identical requests hit the model at once</li>
+</ul>
+<h2 id="deep-dives-why-its-awesome">Deep Dives &amp; “Why it’s awesome”</h2>
+<ul>
+<li><strong><a href="https://arxiv.org/abs/2309.06180">Efficient Memory Management for LLM Serving (PagedAttention)</a></strong> - The paper behind vLLM’s KV cache efficiency</li>
+<li><strong><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html">Amazon Bedrock prompt caching</a></strong> - Prompt caching across multiple model families on AWS</li>
+<li><strong><a href="https://learn.microsoft.com/en-us/azure/api-management/azure-openai-semantic-cache-lookup-policy">Azure API Management semantic caching</a></strong> - Gateway-level semantic cache policy for Azure OpenAI</li>
+<li><strong><a href="https://github.com/zilliztech/GPTCache">GPTCache</a></strong> - Open-source semantic cache that illustrates the design tradeoffs</li>
+<li><strong><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside">Cache-Aside pattern (Azure)</a></strong> - The default pattern for data caches, with consistency caveats</li>
+<li><strong><a href="https://redis.io/docs/latest/develop/reference/eviction/">Redis eviction policies</a></strong> - Choose how your cache behaves when memory fills up</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><strong>Learn more</strong>: <a href="rate-limiting-and-throughput.html">Rate Limiting &amp; Throughput</a> - Cached tokens often count differently against quotas</li>
+<li><strong>Learn more</strong>: <a href="multi-tenancy-for-ai.html">Multi-Tenancy for AI</a> - Scope every cache by tenant and permissions</li>
+<li><strong>Dive deeper</strong>: <a href="ai-request-path-and-gateways.html">AI Request Path &amp; Gateways</a> - Where each cache layer sits in the path</li>
+<li><strong>Connect</strong>: <a href="../09-infraestructura/serving-and-scaling.html">Serving &amp; Scaling</a> - Inference servers, batching, and GPU efficiency</li>
+<li><strong>Connect</strong>: <a href="../05-rag/advanced-rag.html">Advanced RAG</a> - Retrieval and rerank caching in RAG pipelines</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/03-system-design/caching-for-ai.html">Marcar como leída</button><div class="paginacion"><a href="background-jobs-and-durable-workflows.html"><span class="et">← Anterior</span>Background Jobs &amp; Durable Workflows</a><a class="sig" href="context-engineering-as-architecture.html"><span class="et">Siguiente →</span>Context Engineering as Architecture</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

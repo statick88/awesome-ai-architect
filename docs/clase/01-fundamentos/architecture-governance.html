@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture Governance · M01 Fundamentos de arquitectura de software</title>
+<meta name="description" content="&gt; 📚 Part of the Awesome AI Architect../README.md knowledge base - Establish effective governance frameworks to ensure architectural consistency, quality, and alignment with busines">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Architecture Governance · M01 Fundamentos de arquitectura de software">
+<meta property="og:description" content="&gt; 📚 Part of the Awesome AI Architect../README.md knowledge base - Establish effective governance frameworks to ensure architectural consistency, quality, and alignment with busines">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+<script src="../../assets/mermaid.min.js" defer></script>
+</head>
+<body data-pagina="clase/01-fundamentos/architecture-governance.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#overview">Overview</a></li><li class="h2"><a href="#governance-models">Governance Models</a></li><li class="h3"><a href="#enterprise-architecture-governance">Enterprise Architecture Governance</a></li><li class="h3"><a href="#solution-architecture-governance">Solution Architecture Governance</a></li><li class="h3"><a href="#technology-governance">Technology Governance</a></li><li class="h3"><a href="#data-governance">Data Governance</a></li><li class="h2"><a href="#governance-processes">Governance Processes</a></li><li class="h3"><a href="#architecture-review-boards">Architecture Review Boards</a></li><li class="h3"><a href="#technology-standards-policies">Technology Standards &amp;amp; Policies</a></li><li class="h3"><a href="#architecture-compliance">Architecture Compliance</a></li><li class="h3"><a href="#exception-management">Exception Management</a></li><li class="h2"><a href="#governance-tools-metrics">Governance Tools &amp;amp; Metrics</a></li><li class="h3"><a href="#architecture-dashboards">Architecture Dashboards</a></li><li class="h3"><a href="#technology-portfolio-management">Technology Portfolio Management</a></li><li class="h3"><a href="#architecture-maturity-assessment">Architecture Maturity Assessment</a></li><li class="h2"><a href="#implementation-guidelines">Implementation Guidelines</a></li><li class="h3"><a href="#establishing-governance">Establishing Governance</a></li><li class="h3"><a href="#governance-anti-patterns">Governance Anti-Patterns</a></li><li class="h3"><a href="#success-factors">Success Factors</a></li><li class="h2"><a href="#tools-and-resources">Tools and Resources</a></li><li class="h3"><a href="#governance-tools">Governance Tools</a></li><li class="h3"><a href="#industry-frameworks">Industry Frameworks</a></li><li class="h2"><a href="#related-topics">Related Topics</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M01 Fundamentos de arquitectura de software</a><span>/</span><span>Architecture Governance</span></div><p class="tipo-contenido">lectura original</p><h1 id="architecture-governance">Architecture Governance</h1>
+<blockquote>
+<p><strong>📚 Part of the <a href="../00-panorama/indice--raiz.html">Awesome AI Architect</a> knowledge base</strong> - Establish effective governance frameworks to ensure architectural consistency, quality, and alignment with business objectives</p>
+</blockquote>
+<figure>
+<img src="../../img/sa/architecture-governance.png" alt="Architecture Governance" />
+<figcaption aria-hidden="true">Architecture Governance</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<p><strong>Architecture Governance is the systematic approach to managing architectural decisions, standards, and compliance across an organization.</strong> It provides the framework for making consistent, informed architectural decisions while balancing innovation with risk management. Think of it as the “constitution” that guides how architecture decisions are made and enforced.</p>
+<p><strong>Key takeaway:</strong> Effective governance enables innovation while maintaining control—it’s about providing guardrails, not roadblocks.</p>
+<h2 id="overview">Overview</h2>
+<p>Architecture Governance encompasses the processes, policies, and organizational structures that guide architectural decision-making across an enterprise. It ensures that architectural decisions align with business objectives, comply with standards, and support long-term sustainability while enabling innovation and agility.</p>
+<h2 id="governance-models">Governance Models</h2>
+<h3 id="enterprise-architecture-governance">Enterprise Architecture Governance</h3>
+<h4 id="togaf-governance-framework">TOGAF Governance Framework</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Architecture Governance Framework&quot;
+        A[Architecture Board] --&gt; B[Architecture Compliance]
+        A --&gt; C[Architecture Contracts]
+        A --&gt; D[Architecture Principles]
+        
+        subgraph &quot;Governance Processes&quot;
+            E[Architecture Review]
+            F[Exception Management]
+            G[Compliance Monitoring]
+            H[Standards Management]
+        end
+        
+        subgraph &quot;Governance Artifacts&quot;
+            I[Architecture Standards]
+            J[Reference Architectures]
+            K[Design Patterns]
+            L[Technology Standards]
+        end
+        
+        B --&gt; E
+        B --&gt; F
+        B --&gt; G
+        B --&gt; H
+        
+        E --&gt; I
+        F --&gt; J
+        G --&gt; K
+        H --&gt; L
+    end</code></pre>
+<p><strong>Architecture Board Responsibilities:</strong> - Define architecture principles and standards - Review and approve architectural decisions - Manage architectural risks and exceptions - Ensure business-IT alignment - Oversee architecture maturity development</p>
+<h4 id="governance-operating-model">Governance Operating Model</h4>
+<p><strong>Centralized Governance:</strong> - Single architecture authority - Consistent standards across organization - Slower decision-making - Better for regulatory environments</p>
+<p><strong>Decentralized Governance:</strong> - Domain-specific architecture decisions - Faster innovation and adaptation - Potential inconsistencies - Better for dynamic environments</p>
+<p><strong>Federated Governance:</strong> - Central principles, distributed execution - Balance of control and agility - Collaborative decision-making - Most common in large enterprises</p>
+<h3 id="solution-architecture-governance">Solution Architecture Governance</h3>
+<h4 id="project-governance-framework">Project Governance Framework</h4>
+<pre class="mermaid"><code>graph LR
+    subgraph &quot;Project Lifecycle&quot;
+        A[Initiation] --&gt; B[Planning]
+        B --&gt; C[Design]
+        C --&gt; D[Implementation]
+        D --&gt; E[Deployment]
+        E --&gt; F[Operations]
+    end
+    
+    subgraph &quot;Governance Gates&quot;
+        G[Business Case Gate]
+        H[Architecture Gate]
+        I[Design Gate]
+        J[Implementation Gate]
+        K[Go-Live Gate]
+        L[Post-Implementation Gate]
+    end
+    
+    A --&gt; G
+    B --&gt; H
+    C --&gt; I
+    D --&gt; J
+    E --&gt; K
+    F --&gt; L</code></pre>
+<p><strong>Governance Gate Criteria:</strong></p>
+<p><strong>Business Case Gate:</strong> - Business justification - Strategic alignment - Resource availability - Risk assessment</p>
+<p><strong>Architecture Gate:</strong> - Architecture principles compliance - Standards adherence - Integration requirements - Technology stack approval</p>
+<p><strong>Design Gate:</strong> - Technical design quality - Security requirements - Performance specifications - Operational readiness</p>
+<h3 id="technology-governance">Technology Governance</h3>
+<h4 id="technology-standards-framework">Technology Standards Framework</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Technology Standards Hierarchy&quot;
+        A[Technology Principles]
+        B[Technology Standards]
+        C[Technology Guidelines]
+        D[Best Practices]
+        
+        A --&gt; B
+        B --&gt; C
+        C --&gt; D
+        
+        subgraph &quot;Standard Categories&quot;
+            E[Infrastructure Standards]
+            F[Development Standards]
+            G[Integration Standards]
+            H[Security Standards]
+            I[Data Standards]
+        end
+        
+        B --&gt; E
+        B --&gt; F
+        B --&gt; G
+        B --&gt; H
+        B --&gt; I
+    end</code></pre>
+<p><strong>Technology Standards Example:</strong></p>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 25%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr>
+<th>Category</th>
+<th>Standard</th>
+<th>Rationale</th>
+<th>Exceptions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Programming Languages</strong></td>
+<td>Java, Python, JavaScript</td>
+<td>Team expertise, enterprise support</td>
+<td>Research projects</td>
+</tr>
+<tr>
+<td><strong>Databases</strong></td>
+<td>PostgreSQL, MongoDB</td>
+<td>Performance, licensing</td>
+<td>Legacy system integration</td>
+</tr>
+<tr>
+<td><strong>Cloud Platforms</strong></td>
+<td>AWS, Azure</td>
+<td>Multi-cloud strategy</td>
+<td>Geographic requirements</td>
+</tr>
+<tr>
+<td><strong>Container Platform</strong></td>
+<td>Kubernetes</td>
+<td>Standardization, scalability</td>
+<td>Simple deployments</td>
+</tr>
+<tr>
+<td><strong>API Standards</strong></td>
+<td>REST, GraphQL</td>
+<td>Interoperability</td>
+<td>Real-time requirements</td>
+</tr>
+</tbody>
+</table>
+<h4 id="technology-evaluation-process">Technology Evaluation Process</h4>
+<pre class="mermaid"><code>sequenceDiagram
+    participant Requestor
+    participant ArchBoard as Architecture Board
+    participant Security
+    participant Legal
+    participant TechTeam as Technical Team
+    
+    Requestor-&gt;&gt;ArchBoard: Technology Request
+    ArchBoard-&gt;&gt;Security: Security Review
+    ArchBoard-&gt;&gt;Legal: Legal Review
+    ArchBoard-&gt;&gt;TechTeam: Technical Evaluation
+    
+    Security--&gt;&gt;ArchBoard: Security Assessment
+    Legal--&gt;&gt;ArchBoard: Legal Assessment
+    TechTeam--&gt;&gt;ArchBoard: Technical Assessment
+    
+    ArchBoard-&gt;&gt;ArchBoard: Make Decision
+    ArchBoard--&gt;&gt;Requestor: Decision + Rationale</code></pre>
+<h3 id="data-governance">Data Governance</h3>
+<h4 id="data-governance-framework">Data Governance Framework</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Data Governance Organization&quot;
+        A[Data Governance Council]
+        B[Chief Data Officer]
+        C[Data Stewards]
+        D[Data Custodians]
+        
+        A --&gt; B
+        B --&gt; C
+        C --&gt; D
+    end
+    
+    subgraph &quot;Data Governance Processes&quot;
+        E[Data Quality Management]
+        F[Data Lifecycle Management]
+        G[Data Access Management]
+        H[Data Privacy Management]
+    end
+    
+    subgraph &quot;Data Governance Artifacts&quot;
+        I[Data Policies]
+        J[Data Standards]
+        K[Data Catalog]
+        L[Data Lineage]
+    end
+    
+    C --&gt; E
+    C --&gt; F
+    C --&gt; G
+    C --&gt; H
+    
+    E --&gt; I
+    F --&gt; J
+    G --&gt; K
+    H --&gt; L</code></pre>
+<p><strong>Data Governance Roles:</strong></p>
+<p><strong>Chief Data Officer (CDO):</strong> - Strategic data leadership - Data governance strategy - Cross-functional coordination - Data value realization</p>
+<p><strong>Data Stewards:</strong> - Domain expertise - Data quality oversight - Business rules definition - User community liaison</p>
+<p><strong>Data Custodians:</strong> - Technical implementation - Data maintenance - Access controls - System administration</p>
+<h2 id="governance-processes">Governance Processes</h2>
+<h3 id="architecture-review-boards">Architecture Review Boards</h3>
+<h4 id="arb-structure-and-charter">ARB Structure and Charter</h4>
+<p><strong>Architecture Review Board Composition:</strong> - Chief Architect (Chair) - Domain Architects - Senior Developers - Security Representatives - Operations Representatives - Business Representatives</p>
+<p><strong>ARB Charter:</strong> - Review architectural decisions - Ensure standards compliance - Manage architectural risks - Approve technology selections - Oversee architecture evolution</p>
+<h4 id="review-process">Review Process</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Architecture Review Process&quot;
+        A[Request Submission] --&gt; B[Initial Assessment]
+        B --&gt; C{Complexity Level}
+        
+        C --&gt;|Simple| D[Automated Review]
+        C --&gt;|Moderate| E[Peer Review]
+        C --&gt;|Complex| F[ARB Review]
+        
+        D --&gt; G[Approved]
+        E --&gt; H{Review Result}
+        F --&gt; I{Board Decision}
+        
+        H --&gt;|Pass| G
+        H --&gt;|Fail| J[Feedback/Revision]
+        
+        I --&gt;|Approved| G
+        I --&gt;|Conditionally Approved| K[Conditions Met]
+        I --&gt;|Rejected| J
+        
+        J --&gt; A
+        K --&gt; G
+    end</code></pre>
+<p><strong>Review Criteria:</strong> - Architecture principles compliance - Standards adherence - Risk assessment - Cost-benefit analysis - Strategic alignment - Technical feasibility</p>
+<h3 id="technology-standards-policies">Technology Standards &amp; Policies</h3>
+<h4 id="standards-development-process">Standards Development Process</h4>
+<pre class="mermaid"><code>graph LR
+    subgraph &quot;Standards Lifecycle&quot;
+        A[Identify Need] --&gt; B[Research &amp; Analysis]
+        B --&gt; C[Draft Standard]
+        C --&gt; D[Stakeholder Review]
+        D --&gt; E[ARB Approval]
+        E --&gt; F[Publication]
+        F --&gt; G[Implementation]
+        G --&gt; H[Monitoring]
+        H --&gt; I[Review &amp; Update]
+        I --&gt; B
+    end</code></pre>
+<p><strong>Standard Categories:</strong></p>
+<p><strong>Mandatory Standards:</strong> - Security requirements - Regulatory compliance - Corporate policies - Risk management</p>
+<p><strong>Recommended Standards:</strong> - Best practices - Preferred technologies - Design patterns - Performance guidelines</p>
+<p><strong>Optional Guidelines:</strong> - Emerging technologies - Experimental approaches - Domain-specific patterns - Innovation frameworks</p>
+<h4 id="policy-management">Policy Management</h4>
+<p><strong>Policy Hierarchy:</strong></p>
+<pre><code>Enterprise Policies
+├── IT Policies
+│   ├── Architecture Policies
+│   ├── Security Policies
+│   ├── Data Policies
+│   └── Infrastructure Policies
+├── Development Policies
+│   ├── Coding Standards
+│   ├── Testing Standards
+│   └── Documentation Standards
+└── Operations Policies
+    ├── Deployment Standards
+    ├── Monitoring Standards
+    └── Incident Management</code></pre>
+<p><strong>Policy Template:</strong></p>
+<pre class="markdown"><code># Policy Title: [Descriptive Name]
+
+## Purpose
+Brief statement of why this policy exists
+
+## Scope
+Who and what this policy applies to
+
+## Policy Statement
+Clear, actionable policy requirements
+
+## Roles and Responsibilities
+Who is responsible for what
+
+## Compliance
+How compliance is measured and enforced
+
+## Exceptions
+Process for requesting exceptions
+
+## Related Documents
+Links to related policies, standards, procedures
+
+## Approval and Review
+Approval authority and review schedule</code></pre>
+<h3 id="architecture-compliance">Architecture Compliance</h3>
+<h4 id="compliance-monitoring">Compliance Monitoring</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Compliance Monitoring Framework&quot;
+        A[Automated Scanning] --&gt; B[Compliance Dashboard]
+        C[Manual Reviews] --&gt; B
+        D[Self-Assessments] --&gt; B
+        E[Audit Reports] --&gt; B
+        
+        B --&gt; F[Compliance Score]
+        B --&gt; G[Risk Assessment]
+        B --&gt; H[Remediation Plans]
+        
+        F --&gt; I[Executive Reports]
+        G --&gt; J[Risk Register]
+        H --&gt; K[Action Items]
+    end</code></pre>
+<p><strong>Compliance Metrics:</strong></p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 33%" />
+<col style="width: 23%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Description</th>
+<th>Target</th>
+<th>Current</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Standards Compliance</strong></td>
+<td>% of projects following standards</td>
+<td>95%</td>
+<td>87%</td>
+</tr>
+<tr>
+<td><strong>Security Compliance</strong></td>
+<td>% of security controls implemented</td>
+<td>100%</td>
+<td>94%</td>
+</tr>
+<tr>
+<td><strong>Documentation Coverage</strong></td>
+<td>% of systems with current architecture docs</td>
+<td>90%</td>
+<td>73%</td>
+</tr>
+<tr>
+<td><strong>Review Completion</strong></td>
+<td>% of projects completing architecture reviews</td>
+<td>100%</td>
+<td>82%</td>
+</tr>
+<tr>
+<td><strong>Exception Rate</strong></td>
+<td>% of projects with approved exceptions</td>
+<td>&lt;10%</td>
+<td>15%</td>
+</tr>
+</tbody>
+</table>
+<h4 id="compliance-tools">Compliance Tools</h4>
+<p><strong>Static Analysis Tools:</strong> - Code quality scanners (SonarQube) - Security scanners (Checkmarx, Veracode) - Architecture conformance tools - Infrastructure as Code validators</p>
+<p><strong>Dynamic Analysis Tools:</strong> - Runtime monitoring - Performance testing - Security testing - Integration testing</p>
+<p><strong>Documentation Tools:</strong> - Architecture repositories - Model-driven documentation - Automated diagram generation - Compliance reporting tools</p>
+<h3 id="exception-management">Exception Management</h3>
+<h4 id="exception-process">Exception Process</h4>
+<pre class="mermaid"><code>sequenceDiagram
+    participant Requestor
+    participant Architect
+    participant ARB as Architecture Review Board
+    participant Risk as Risk Management
+    participant Approver
+    
+    Requestor-&gt;&gt;Architect: Exception Request
+    Architect-&gt;&gt;Architect: Impact Analysis
+    Architect-&gt;&gt;ARB: Formal Exception Request
+    ARB-&gt;&gt;Risk: Risk Assessment
+    Risk--&gt;&gt;ARB: Risk Analysis
+    ARB-&gt;&gt;Approver: Recommendation
+    Approver--&gt;&gt;Requestor: Decision
+    
+    Note over Requestor,Approver: If approved, monitor and review</code></pre>
+<p><strong>Exception Types:</strong></p>
+<p><strong>Technical Exceptions:</strong> - Non-standard technology usage - Architecture pattern deviations - Performance requirement variations - Integration approach differences</p>
+<p><strong>Business Exceptions:</strong> - Time-to-market pressures - Budget constraints - Regulatory requirements - Strategic initiatives</p>
+<p><strong>Temporary Exceptions:</strong> - Pilot projects - Proof of concepts - Migration phases - Emergency fixes</p>
+<h4 id="exception-management-framework">Exception Management Framework</h4>
+<p><strong>Exception Request Template:</strong></p>
+<pre class="markdown"><code># Exception Request
+
+## Project Information
+- Project Name:
+- Project Manager:
+- Solution Architect:
+- Expected Duration:
+
+## Exception Details
+- Standard/Policy Being Exceeded:
+- Justification:
+- Business Impact:
+- Technical Impact:
+
+## Risk Assessment
+- Identified Risks:
+- Mitigation Strategies:
+- Monitoring Plan:
+
+## Alternative Analysis
+- Alternatives Considered:
+- Why Standard Approach Won&#39;t Work:
+
+## Approval
+- Risk Owner Approval:
+- Architecture Board Approval:
+- Business Sponsor Approval:</code></pre>
+<h2 id="governance-tools-metrics">Governance Tools &amp; Metrics</h2>
+<h3 id="architecture-dashboards">Architecture Dashboards</h3>
+<h4 id="executive-dashboard">Executive Dashboard</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Executive Architecture Dashboard&quot;
+        A[Strategic Alignment Score]
+        B[Architecture Debt Level]
+        C[Standards Compliance Rate]
+        D[Project Health Status]
+        E[Technology Portfolio Health]
+        F[Risk Exposure Level]
+        
+        subgraph &quot;Key Performance Indicators&quot;
+            G[Business Value Delivered]
+            H[Technical Debt Ratio]
+            I[Innovation Index]
+            J[Security Posture]
+            K[Operational Efficiency]
+        end
+        
+        A --&gt; G
+        B --&gt; H
+        C --&gt; I
+        D --&gt; J
+        E --&gt; K
+        F --&gt; K
+    end</code></pre>
+<p><strong>Dashboard Components:</strong></p>
+<p><strong>Strategic View:</strong> - Architecture maturity assessment - Business-IT alignment score - Digital transformation progress - Investment efficiency metrics</p>
+<p><strong>Operational View:</strong> - Project portfolio status - Standards compliance tracking - Risk and issue management - Resource utilization metrics</p>
+<p><strong>Technical View:</strong> - Technology inventory health - Architecture debt tracking - Performance metrics - Security compliance status</p>
+<h4 id="compliance-monitoring-dashboard">Compliance Monitoring Dashboard</h4>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 15%" />
+<col style="width: 13%" />
+<col style="width: 21%" />
+<col style="width: 10%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Standard</th>
+<th>Status</th>
+<th>Compliance %</th>
+<th>Trend</th>
+<th>Action Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Security</strong></td>
+<td>OWASP Top 10</td>
+<td>🟡 Partial</td>
+<td>85%</td>
+<td>⬆️</td>
+<td>Medium priority remediation</td>
+</tr>
+<tr>
+<td><strong>Performance</strong></td>
+<td>Response Time SLA</td>
+<td>🟢 Compliant</td>
+<td>98%</td>
+<td>➡️</td>
+<td>Continue monitoring</td>
+</tr>
+<tr>
+<td><strong>Integration</strong></td>
+<td>API Standards</td>
+<td>🔴 Non-compliant</td>
+<td>65%</td>
+<td>⬇️</td>
+<td>Immediate attention required</td>
+</tr>
+<tr>
+<td><strong>Data</strong></td>
+<td>Privacy Controls</td>
+<td>🟢 Compliant</td>
+<td>95%</td>
+<td>⬆️</td>
+<td>Maintain current level</td>
+</tr>
+<tr>
+<td><strong>Infrastructure</strong></td>
+<td>Cloud Standards</td>
+<td>🟡 Partial</td>
+<td>78%</td>
+<td>⬆️</td>
+<td>Migration planning needed</td>
+</tr>
+</tbody>
+</table>
+<h3 id="technology-portfolio-management">Technology Portfolio Management</h3>
+<h4 id="portfolio-analysis-framework">Portfolio Analysis Framework</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Technology Portfolio Matrix&quot;
+        A[Strategic Technologies&lt;br/&gt;High Value, High Innovation]
+        B[Utility Technologies&lt;br/&gt;High Value, Low Innovation]
+        C[Emerging Technologies&lt;br/&gt;Low Value, High Innovation]
+        D[Legacy Technologies&lt;br/&gt;Low Value, Low Innovation]
+        
+        subgraph &quot;Portfolio Actions&quot;
+            E[Invest &amp; Expand]
+            F[Maintain &amp; Optimize]
+            G[Experiment &amp; Learn]
+            H[Sunset &amp; Replace]
+        end
+        
+        A --&gt; E
+        B --&gt; F
+        C --&gt; G
+        D --&gt; H
+    end</code></pre>
+<p><strong>Technology Lifecycle Management:</strong></p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 26%" />
+<col style="width: 31%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Characteristics</th>
+<th>Governance Approach</th>
+<th>Investment Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Emerging</strong></td>
+<td>Experimental, high risk</td>
+<td>Light governance, innovation focus</td>
+<td>Low, experimental</td>
+</tr>
+<tr>
+<td><strong>Strategic</strong></td>
+<td>Proven value, competitive advantage</td>
+<td>Active governance, standards development</td>
+<td>High, strategic</td>
+</tr>
+<tr>
+<td><strong>Utility</strong></td>
+<td>Stable, commoditized</td>
+<td>Standard governance, efficiency focus</td>
+<td>Maintenance level</td>
+</tr>
+<tr>
+<td><strong>Legacy</strong></td>
+<td>End-of-life, technical debt</td>
+<td>Strict governance, migration planning</td>
+<td>Minimal, sunset only</td>
+</tr>
+</tbody>
+</table>
+<h4 id="portfolio-metrics">Portfolio Metrics</h4>
+<p><strong>Technology Health Metrics:</strong> - Age of technology components - Vendor support status - Security vulnerability exposure - Performance degradation trends - Maintenance cost evolution</p>
+<p><strong>Innovation Metrics:</strong> - New technology adoption rate - Time to market for new capabilities - Experiment success rate - Innovation investment ratio - Technology standardization level</p>
+<h3 id="architecture-maturity-assessment">Architecture Maturity Assessment</h3>
+<h4 id="maturity-model">Maturity Model</h4>
+<pre class="mermaid"><code>graph LR
+    subgraph &quot;Architecture Maturity Levels&quot;
+        A[Level 1&lt;br/&gt;Ad Hoc] --&gt; B[Level 2&lt;br/&gt;Managed]
+        B --&gt; C[Level 3&lt;br/&gt;Defined]
+        C --&gt; D[Level 4&lt;br/&gt;Measured]
+        D --&gt; E[Level 5&lt;br/&gt;Optimized]
+        
+        subgraph &quot;Assessment Dimensions&quot;
+            F[Governance]
+            G[Process]
+            H[People]
+            I[Technology]
+            J[Culture]
+        end
+    end</code></pre>
+<p><strong>Maturity Assessment Criteria:</strong></p>
+<p><strong>Level 1 - Ad Hoc:</strong> - No formal architecture process - Technology decisions made in isolation - Reactive approach to problems - Limited architecture documentation</p>
+<p><strong>Level 2 - Managed:</strong> - Basic architecture process established - Some architecture documentation - Project-level architecture reviews - Informal governance structures</p>
+<p><strong>Level 3 - Defined:</strong> - Formal architecture process - Architecture governance established - Standards and guidelines documented - Architecture training programs</p>
+<p><strong>Level 4 - Measured:</strong> - Architecture metrics and KPIs - Performance measurement systems - Continuous process improvement - Quantitative decision making</p>
+<p><strong>Level 5 - Optimized:</strong> - Continuous innovation focus - Adaptive architecture practices - Predictive capabilities - Industry leadership position</p>
+<h4 id="assessment-process">Assessment Process</h4>
+<p><strong>Assessment Methods:</strong> - Self-assessment questionnaires - Stakeholder interviews - Architecture artifact reviews - Process observation - Benchmarking against industry standards</p>
+<p><strong>Assessment Areas:</strong> - Governance structures and processes - Architecture documentation and communication - Technology standards and compliance - Skills and competency development - Innovation and continuous improvement</p>
+<h2 id="implementation-guidelines">Implementation Guidelines</h2>
+<h3 id="establishing-governance">Establishing Governance</h3>
+<h4 id="phase-1-foundation-months-1-3">Phase 1: Foundation (Months 1-3)</h4>
+<p><strong>Governance Structure:</strong> - Form Architecture Review Board - Define roles and responsibilities - Establish decision-making processes - Create governance charter</p>
+<p><strong>Initial Standards:</strong> - Define core architecture principles - Establish technology standards - Create decision-making frameworks - Develop exception processes</p>
+<h4 id="phase-2-process-development-months-4-6">Phase 2: Process Development (Months 4-6)</h4>
+<p><strong>Process Design:</strong> - Architecture review processes - Standards development lifecycle - Compliance monitoring procedures - Exception management workflows</p>
+<p><strong>Tool Implementation:</strong> - Governance dashboards - Compliance monitoring tools - Architecture repositories - Communication platforms</p>
+<h4 id="phase-3-rollout-and-training-months-7-9">Phase 3: Rollout and Training (Months 7-9)</h4>
+<p><strong>Change Management:</strong> - Stakeholder communication - Training program development - Pilot project implementation - Feedback collection and refinement</p>
+<p><strong>Process Refinement:</strong> - Process optimization based on feedback - Tool configuration and customization - Metrics collection and analysis - Continuous improvement planning</p>
+<h4 id="phase-4-optimization-months-10">Phase 4: Optimization (Months 10+)</h4>
+<p><strong>Maturity Development:</strong> - Advanced governance capabilities - Predictive analytics implementation - Automation of routine processes - Innovation framework development</p>
+<h3 id="governance-anti-patterns">Governance Anti-Patterns</h3>
+<h4 id="architecture-ivory-tower">❌ <strong>Architecture Ivory Tower</strong></h4>
+<ul>
+<li><strong>Problem</strong>: Governance body disconnected from reality</li>
+<li><strong>Solution</strong>: Include practitioners in governance processes</li>
+<li><strong>Example</strong>: ARB with no hands-on experience</li>
+</ul>
+<h4 id="standards-for-standards-sake">❌ <strong>Standards for Standards’ Sake</strong></h4>
+<ul>
+<li><strong>Problem</strong>: Creating standards without business justification</li>
+<li><strong>Solution</strong>: Standards must solve real problems</li>
+<li><strong>Example</strong>: Mandating specific frameworks without clear benefit</li>
+</ul>
+<h4 id="governance-bureaucracy">❌ <strong>Governance Bureaucracy</strong></h4>
+<ul>
+<li><strong>Problem</strong>: Processes that slow down development</li>
+<li><strong>Solution</strong>: Streamline processes, automate where possible</li>
+<li><strong>Example</strong>: Weeks-long approval processes for simple decisions</li>
+</ul>
+<h4 id="exception-rule">❌ <strong>Exception Rule</strong></h4>
+<ul>
+<li><strong>Problem</strong>: Too many exceptions undermine standards</li>
+<li><strong>Solution</strong>: Regular review and update of standards</li>
+<li><strong>Example</strong>: 50% of projects having exceptions</li>
+</ul>
+<h4 id="no-metrics-or-feedback">❌ <strong>No Metrics or Feedback</strong></h4>
+<ul>
+<li><strong>Problem</strong>: Governance effectiveness unknown</li>
+<li><strong>Solution</strong>: Measure governance outcomes and iterate</li>
+<li><strong>Example</strong>: No tracking of compliance or business value</li>
+</ul>
+<h3 id="success-factors">Success Factors</h3>
+<h4 id="organizational-factors">Organizational Factors</h4>
+<p><strong>Executive Support:</strong> - Clear mandate from leadership - Adequate resource allocation - Regular executive review - Cultural alignment</p>
+<p><strong>Stakeholder Engagement:</strong> - Cross-functional representation - Regular communication - Feedback incorporation - Benefit demonstration</p>
+<h4 id="process-factors">Process Factors</h4>
+<p><strong>Lightweight Processes:</strong> - Right-sized for organization - Minimal bureaucracy - Automated where possible - Regular process review</p>
+<p><strong>Clear Accountability:</strong> - Defined roles and responsibilities - Decision-making authority - Escalation procedures - Performance metrics</p>
+<h2 id="tools-and-resources">Tools and Resources</h2>
+<h3 id="governance-tools">Governance Tools</h3>
+<p><strong>Enterprise Architecture Tools:</strong> - TOGAF-compliant platforms - Architecture modeling tools - Repository management systems - Impact analysis tools</p>
+<p><strong>Compliance Tools:</strong> - Static code analysis - Security scanning platforms - Configuration management tools - Audit trail systems</p>
+<p><strong>Dashboard and Reporting:</strong> - Business intelligence platforms - Custom dashboard development - Automated reporting tools - Executive briefing systems</p>
+<h3 id="industry-frameworks">Industry Frameworks</h3>
+<p><strong>TOGAF (The Open Group Architecture Framework):</strong> - Architecture governance framework - Architecture Development Method (ADM) - Content framework and metamodel - Certification programs</p>
+<p><strong>COBIT (Control Objectives for Information Technology):</strong> - IT governance and management - Process capability assessment - Risk and compliance management - Audit and assurance</p>
+<p><strong>ITIL (Information Technology Infrastructure Library):</strong> - Service management best practices - Process improvement framework - Governance integration - Operational excellence</p>
+<h2 id="related-topics">Related Topics</h2>
+<ul>
+<li><a href="solution-architecture-fundamentals.html">Solution Architecture Fundamentals</a> - Foundation principles and patterns</li>
+<li><a href="business-architecture.html">Business Architecture</a> - Business-driven governance</li>
+<li><a href="technical-architecture.html">Technical Architecture</a> - Technical standards and patterns</li>
+<li><a href="../02-patrones/architecture-decision-records.html">Architecture Decision Records</a> - Decision documentation</li>
+<li><a href="../11-proyecto/career.html">Career Guide</a> - Governance leadership roles</li>
+</ul>
+<hr />
+<p><em>Effective architecture governance is about enabling innovation while managing risk. It should provide clear guidance and guardrails without becoming bureaucratic overhead. The best governance frameworks are those that teams want to follow because they see the value.</em></p>
+<button class="leido-btn" type="button" data-leido-id="clase/01-fundamentos/architecture-governance.html">Marcar como leída</button><div class="paginacion"><a href="architecture-tools-practices.html"><span class="et">← Anterior</span>Architecture Tools &amp; Practices</a><a class="sig" href="architecture-assessment-maturity.html"><span class="et">Siguiente →</span>Architecture Assessment &amp; Maturity</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

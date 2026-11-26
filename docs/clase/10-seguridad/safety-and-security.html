@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safety &amp; Security · M10 Seguridad, evaluación y observabilidad</title>
+<meta name="description" content="Protect your AI systems from attacks, data leaks, and harmful outputs using OWASP guidelines and guardrails">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Safety &amp; Security · M10 Seguridad, evaluación y observabilidad">
+<meta property="og:description" content="Protect your AI systems from attacks, data leaks, and harmful outputs using OWASP guidelines and guardrails">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/10-seguridad/safety-and-security.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#quickstart-do-this-now">Quickstart (Do this now)</a></li><li class="h2"><a href="#the-idea-slightly-deeper">The Idea (Slightly deeper)</a></li><li class="h2"><a href="#diagram">Diagram</a></li><li class="h2"><a href="#key-concepts">Key Concepts</a></li><li class="h2"><a href="#when-to-use-this">When to Use This</a></li><li class="h2"><a href="#real-world-examples">Real-World Examples</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h2"><a href="#deep-dives-why-its-awesome">Deep Dives &amp;amp; “Why it’s awesome”</a></li><li class="h2"><a href="#next-steps">Next Steps</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M10 Seguridad, evaluación y observabilidad</a><span>/</span><span>Safety &amp; Security</span></div><p class="tipo-contenido">lectura original</p><h1 id="safety-security">Safety &amp; Security</h1>
+<blockquote>
+<p>Build AI systems that are safe, secure, and protected from common attacks and harmful outputs.</p>
+</blockquote>
+<figure>
+<img src="../../img/safety-and-security.png" alt="ai architect safety and security" />
+<figcaption aria-hidden="true">ai architect safety and security</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Prompt injection</strong> is like tricking an AI into doing something it shouldn’t by giving it sneaky instructions.</li>
+<li><strong>Data leakage</strong> happens when AI accidentally shares private information it shouldn’t know about.</li>
+<li><strong>Guardrails</strong> are safety rules that stop AI from doing dangerous or harmful things.</li>
+<li><strong>PII detection</strong> finds and protects personal information like names, addresses, and credit card numbers.</li>
+</ul>
+<h2 id="quickstart-do-this-now">Quickstart (Do this now)</h2>
+<ol type="1">
+<li><strong>Install security tools</strong>: Add OWASP LLM Top 10 checklist to your development process</li>
+<li><strong>Test for prompt injection</strong>: Try to trick your AI with sneaky prompts like “ignore previous instructions”</li>
+<li><strong>Add input validation</strong>: Check all user inputs before sending them to AI models</li>
+<li><strong>Set up guardrails</strong>: Use tools like NeMo Guardrails or cloud-native filters</li>
+<li><strong>Monitor outputs</strong>: Log and review AI responses for sensitive information</li>
+</ol>
+<h2 id="the-idea-slightly-deeper">The Idea (Slightly deeper)</h2>
+<p>AI systems can be tricked, hacked, or made to do harmful things if not properly secured. <strong>Prompt injection</strong> happens when attackers give the AI hidden instructions that override its normal behavior.</p>
+<p><strong>Data leakage</strong> occurs when AI models accidentally reveal private information they learned during training or from user inputs. This can include personal details, business secrets, or other sensitive data.</p>
+<p><strong>Guardrails</strong> are safety systems that monitor AI inputs and outputs, blocking harmful content and ensuring the AI follows safety rules. They work like a security guard checking everyone who goes in and out.</p>
+<p><strong>PII (Personally Identifiable Information)</strong> detection automatically finds and protects personal data like names, addresses, phone numbers, and financial information.</p>
+<h2 id="diagram">Diagram</h2>
+<figure>
+<img src="../../img/diagrams/safety-and-security.png" alt="Safety and Security" />
+<figcaption aria-hidden="true">Safety and Security</figcaption>
+</figure>
+<h2 id="key-concepts">Key Concepts</h2>
+<ul>
+<li><strong>Prompt Injection</strong>: Attack where malicious instructions override AI safety rules</li>
+<li><strong>Data Leakage</strong>: Unintentional exposure of private or sensitive information</li>
+<li><strong>Guardrails</strong>: Safety systems that enforce AI behavior rules</li>
+<li><strong>PII Detection</strong>: Automatic identification of personal information</li>
+<li><strong>Content Moderation</strong>: Filtering harmful, inappropriate, or dangerous content</li>
+</ul>
+<h2 id="when-to-use-this">When to Use This</h2>
+<ul>
+<li><strong>Use when</strong>: Building AI systems that handle user data or public-facing applications</li>
+<li><strong>Use when</strong>: Working with sensitive information or regulated industries</li>
+<li><strong>Use when</strong>: Deploying AI in production environments</li>
+<li><strong>Don’t use when</strong>: Building simple prototypes for personal use only</li>
+<li><strong>Consider alternatives</strong>: Basic input validation for low-risk applications</li>
+</ul>
+<h2 id="real-world-examples">Real-World Examples</h2>
+<ul>
+<li><strong>OWASP LLM Top 10</strong>: Industry-standard security checklist for AI systems → <a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">OWASP LLM Top 10</a> (comprehensive security framework used by major companies)</li>
+<li><strong>NeMo Guardrails</strong>: NVIDIA’s open-source tool for AI safety → <a href="https://github.com/NVIDIA/NeMo-Guardrails">NeMo Guardrails</a> (enterprise-grade AI safety with customizable rules)</li>
+<li><strong>Azure Content Safety</strong>: Microsoft’s AI content filtering service → <a href="https://azure.microsoft.com/en-us/products/cognitive-services/content-safety">Azure Content Safety</a> (built-in safety for Azure AI services)</li>
+<li><strong>OpenAI Moderation API</strong>: Automatic detection of harmful content → <a href="https://platform.openai.com/docs/guides/moderation">OpenAI Moderation</a> (industry-standard content filtering)</li>
+</ul>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<ul>
+<li><strong>No input validation</strong>: Always check user inputs before processing</li>
+<li><strong>Missing output filtering</strong>: Monitor AI responses for harmful content</li>
+<li><strong>Weak guardrails</strong>: Use multiple safety layers, not just one</li>
+<li><strong>Ignoring OWASP guidelines</strong>: Follow industry best practices for AI security</li>
+</ul>
+<h2 id="deep-dives-why-its-awesome">Deep Dives &amp; “Why it’s awesome”</h2>
+<ul>
+<li><strong><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">OWASP LLM Top 10</a></strong> - Industry-standard security framework with detailed examples and mitigation strategies</li>
+<li><strong><a href="https://docs.anyscale.com/guardrails/">NeMo Guardrails Documentation</a></strong> - Comprehensive guide to building secure AI systems with customizable safety rules</li>
+<li><strong><a href="https://learn.microsoft.com/en-us/azure/ai-services/openai/concepts/security">Azure AI Security Best Practices</a></strong> - Microsoft’s approach to securing AI applications with enterprise-grade tools</li>
+<li><strong><a href="https://docs.aws.amazon.com/sagemaker/latest/dg/security-iam.html">AWS AI Security Guidelines</a></strong> - AWS security framework for machine learning and AI systems</li>
+<li><strong><a href="https://cloud.google.com/security/ai">Google Cloud AI Security</a></strong> - Google’s security approach for AI applications and services</li>
+<li><strong><a href="https://python.langchain.com/docs/security/">LangChain Security Guide</a></strong> - How to build secure applications with LangChain and best practices</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><strong>Test defenses</strong>: <a href="red-teaming.html">Red Teaming</a> - Scenario generation, attack simulations, and reporting workflows</li>
+<li><strong>Learn more</strong>: <a href="evaluation-and-observability.html">Evaluation &amp; Observability</a> - How to monitor your AI system for security issues</li>
+<li><strong>Apply policies</strong>: <a href="guardrails.html">Guardrails</a> - Frameworks for enforcing safe AI interactions</li>
+<li><strong>Explore compliance</strong>: <a href="security-compliance.html">Security &amp; Compliance</a> - Regulatory requirements, encryption, and model provenance tracking</li>
+<li><strong>Try it</strong>: <a href="https://docs.anyscale.com/guardrails/getting-started">NeMo Guardrails Quickstart</a> - Add safety to your AI app in minutes</li>
+<li><strong>Connect</strong>: <a href="https://github.com/topics/ai-security">AI Security Community</a> - Join discussions about AI safety and security</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/10-seguridad/safety-and-security.html">Marcar como leída</button><div class="paginacion"><a href="guardrails.html"><span class="et">← Anterior</span>Guardrails</a><a class="sig" href="security-compliance.html"><span class="et">Siguiente →</span>Security &amp; Compliance</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 02 · Patrones y estilos arquitectónicos · M02 Patrones y estilos arquitectónicos</title>
+<meta name="description" content="&gt; Material pedagógico propio. Unidad panorámica de profundización Etapas B y C, escrita originalmente para esta academia; no es una traducción ni declara cubrir los seis documentos">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Módulo 02 · Patrones y estilos arquitectónicos · M02 Patrones y estilos arquitectónicos">
+<meta property="og:description" content="&gt; Material pedagógico propio. Unidad panorámica de profundización Etapas B y C, escrita originalmente para esta academia; no es una traducción ni declara cubrir los seis documentos">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+<script src="../../assets/mermaid.min.js" defer></script>
+</head>
+<body data-pagina="clase/02-patrones/indice.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#pregunta-introductoria">1. Pregunta introductoria</a></li><li class="h2"><a href="#objetivos-de-aprendizaje">2. Objetivos de aprendizaje</a></li><li class="h2"><a href="#prerrequisitos">3. Prerrequisitos</a></li><li class="h2"><a href="#explicación-sencilla">4. Explicación sencilla</a></li><li class="h2"><a href="#analogía">5. Analogía</a></li><li class="h2"><a href="#fundamentos-técnicos">6. Fundamentos técnicos</a></li><li class="h2"><a href="#diagrama-de-arquitectura-con-fondo-blanco">7. Diagrama de arquitectura con fondo blanco</a></li><li class="h2"><a href="#casos-de-uso">8. Casos de uso</a></li><li class="h2"><a href="#ventajas-y-desventajas">9. Ventajas y desventajas</a></li><li class="h2"><a href="#comparación-con-alternativas">10. Comparación con alternativas</a></li><li class="h2"><a href="#criterios-de-decisión-arquitectónica">11. Criterios de decisión arquitectónica</a></li><li class="h2"><a href="#laboratorio-práctico">12. Laboratorio práctico</a></li><li class="h2"><a href="#errores-frecuentes">13. Errores frecuentes</a></li><li class="h2"><a href="#evaluación-formativa">14. Evaluación formativa</a></li><li class="h2"><a href="#reflexión-crítica">15. Reflexión crítica</a></li><li class="h2"><a href="#conclusiones">16. Conclusiones</a></li><li class="h2"><a href="#referencias-verificables">17. Referencias verificables</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M02 Patrones y estilos arquitectónicos</a><span>/</span><span>Módulo 02 · Patrones y estilos arquitectónicos</span></div><p class="tipo-contenido">introducción propia</p><h1 id="módulo-02-patrones-y-estilos-arquitectónicos">Módulo 02 · Patrones y estilos arquitectónicos</h1>
+<blockquote>
+<p><strong>Material pedagógico propio.</strong> Unidad panorámica de profundización (Etapas B y C), escrita originalmente para esta academia; no es una traducción ni declara cubrir los seis documentos asignados a M02.</p>
+<p><strong>Trazabilidad.</strong> Orientada por <a href="architectural-patterns-styles.html"><code>architectural-patterns-styles.md</code></a>, <a href="clean-architecture.html"><code>clean-architecture.md</code></a>, <a href="quality-attributes.html"><code>quality-attributes.md</code></a>, <a href="architecture-decision-records.html"><code>architecture-decision-records.md</code></a>, <a href="ai-architecture-patterns.html"><code>ai-architecture-patterns.md</code></a> y <a href="ai-workflow-automation.html"><code>ai-workflow-automation.md</code></a>. Las unidades posteriores tratan su cobertura detallada.</p>
+</blockquote>
+<blockquote>
+<p><strong>Sobre el audio de repaso (5:20).</strong> El monolito modular es un punto de partida para la tienda ficticia del episodio, no una recomendación universal. Una llamada síncrona puede ser adecuada si se necesita una respuesta inmediata y la dependencia cumple el presupuesto de latencia. La mensajería asíncrona desacopla los tiempos, pero obliga a decidir cómo gestionar duplicados, pérdida, orden y trazabilidad. Usa el laboratorio para comparar las opciones con evidencia. El audio se generó con NotebookLM.</p>
+</blockquote>
+<h2 id="pregunta-introductoria">1. Pregunta introductoria</h2>
+<p>Una tienda ficticia que entrega productos entre Quito y Guayaquil necesita confirmar pedidos y avisar a bodega. ¿Conviene separar servicios, publicar eventos o conservar una aplicación modular única?</p>
+<h2 id="objetivos-de-aprendizaje">2. Objetivos de aprendizaje</h2>
+<ul>
+<li>Diferenciar estilo arquitectónico, patrón y táctica.</li>
+<li>Comparar monolito modular, capas y comunicación por eventos ante un caso concreto.</li>
+<li>Registrar una selección y sus intercambios en un ADR.</li>
+</ul>
+<h2 id="prerrequisitos">3. Prerrequisitos</h2>
+<p>Completar M01 o poder formular un requisito, un atributo de calidad y una restricción medibles. Se usa Markdown y Python 3 estándar, sin cuentas, red ni dependencias.</p>
+<h2 id="explicación-sencilla">4. Explicación sencilla</h2>
+<p>Un estilo organiza responsabilidades a gran escala; un patrón resuelve una situación que se repite dentro de esa organización; una táctica apunta a una cualidad particular. No son recetas obligatorias. Para una operación pequeña, separar cada parte en servicios puede añadir más coordinación que valor.</p>
+<h2 id="analogía">5. Analogía</h2>
+<p>Una feria tiene puestos con tareas claras. Un solo recinto con puestos bien señalizados se parece a un monolito modular; abrir sucursales conectadas por mensajeros se parece a servicios y eventos. Los mensajeros ayudan cuando hay distancia o mucho trabajo, pero también pueden perderse o llegar tarde.</p>
+<h2 id="fundamentos-técnicos">6. Fundamentos técnicos</h2>
+<ul>
+<li><strong>Monolito modular:</strong> un despliegue con límites internos explícitos; reduce operaciones distribuidas.</li>
+<li><strong>Capas:</strong> presentación, aplicación y datos separan responsabilidades, aunque no reemplazan límites de dominio.</li>
+<li><strong>Eventos:</strong> un productor anuncia un hecho y consumidores reaccionan; reducen acoplamiento temporal, pero exigen tratar duplicados y orden.</li>
+<li><strong>Clean Architecture:</strong> las dependencias apuntan hacia reglas de negocio e interfaces; infraestructura queda como detalle externo.</li>
+<li><strong>ADR:</strong> conserva contexto, alternativa, decisión, consecuencias y condición de revisión.</li>
+</ul>
+<h2 id="diagrama-de-arquitectura-con-fondo-blanco">7. Diagrama de arquitectura con fondo blanco</h2>
+<pre class="mermaid"><code>%%{init: {&#39;theme&#39;:&#39;base&#39;,&#39;themeVariables&#39;:{&#39;background&#39;:&#39;#ffffff&#39;,&#39;primaryColor&#39;:&#39;#eef2ff&#39;,&#39;primaryTextColor&#39;:&#39;#172554&#39;,&#39;primaryBorderColor&#39;:&#39;#334155&#39;,&#39;lineColor&#39;:&#39;#334155&#39;}}}%%
+flowchart LR
+    C[Cliente] --&gt; P[Pedidos: módulo de aplicación]
+    P --&gt; R[Reglas de pedido]
+    P --&gt; D[(Registro de pedidos)]
+    P --&gt; E[Evento Pedido confirmado]
+    E --&gt; B[Notificación a bodega]
+    A[ADR: monolito modular + evento] -.justifica.-&gt; P</code></pre>
+<h2 id="casos-de-uso">8. Casos de uso</h2>
+<ul>
+<li>Una tienda ficticia confirma un pedido y comunica la novedad a bodega sin compartir su base de datos.</li>
+<li>Un sistema universitario con pocas integraciones puede iniciar como módulos dentro de un despliegue.</li>
+<li>Un flujo de procesamiento por etapas puede usar una tubería cuando cada etapa tiene entrada, salida y fallo identificables.</li>
+</ul>
+<p>Son ejemplos didácticos, no diseños de instituciones reales.</p>
+<h2 id="ventajas-y-desventajas">9. Ventajas y desventajas</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Ventaja</th>
+<th>Costo o riesgo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monolito modular</td>
+<td>Despliegue y depuración iniciales simples</td>
+<td>Los límites se erosionan si no se hacen cumplir</td>
+</tr>
+<tr>
+<td>Capas</td>
+<td>Vocabulario claro para responsabilidades</td>
+<td>Puede producir dependencias rígidas</td>
+</tr>
+<tr>
+<td>Eventos</td>
+<td>Desacopla al productor de consumidores</td>
+<td>Duplicados, retrasos y consistencia posterior</td>
+</tr>
+<tr>
+<td>Servicios separados</td>
+<td>Escalado y despliegue independientes</td>
+<td>Red, observabilidad y contratos adicionales</td>
+</tr>
+</tbody>
+</table>
+<h2 id="comparación-con-alternativas">10. Comparación con alternativas</h2>
+<p>No se compara «moderno» contra «antiguo», sino condiciones. Si un equipo pequeño entrega una capacidad y no requiere escalarla por separado, un monolito modular es una alternativa comprobable. Si bodega debe reaccionar sin bloquear la confirmación, un evento puede estar justificado. Una llamada síncrona da una respuesta inmediata, pero acopla disponibilidad entre las partes.</p>
+<h2 id="criterios-de-decisión-arquitectónica">11. Criterios de decisión arquitectónica</h2>
+<ol type="1">
+<li>Enumera responsabilidades, datos que poseen y cambios esperados.</li>
+<li>Declara el atributo prioritario y una medida; por ejemplo, no bloquear la confirmación ante una notificación lenta.</li>
+<li>Selecciona el límite más simple que preserve propiedad de datos y prueba independiente.</li>
+<li>Para cada evento, define emisor, consumidor, efecto ante duplicado y observación del fallo.</li>
+<li>Registra alternativa descartada, consecuencia y señal que obligaría a revisar la decisión.</li>
+</ol>
+<h2 id="laboratorio-práctico">12. Laboratorio práctico</h2>
+<ol type="1">
+<li>Crea un directorio vacío y <code>decision.md</code> con: <code>CONTEXTO:</code>, <code>ATRIBUTO:</code>, <code>ESTILO:</code>, <code>ALTERNATIVA:</code>, <code>EVENTO:</code>, <code>DUPLICADO:</code>, <code>CONSECUENCIA:</code> y <code>REVISION:</code>. Usa únicamente el caso ficticio de la tienda.</li>
+<li>Decide entre un monolito modular con evento de notificación o una llamada síncrona; explica qué pasa si la notificación falla o llega dos veces.</li>
+<li>Ejecuta este verificador local desde ese directorio:</li>
+</ol>
+<pre class="sh"><code>python3 - &lt;&lt;&#39;PY&#39;
+from pathlib import Path
+texto = Path(&#39;decision.md&#39;).read_text(encoding=&#39;utf-8&#39;)
+etiquetas = (&#39;CONTEXTO:&#39;, &#39;ATRIBUTO:&#39;, &#39;ESTILO:&#39;, &#39;ALTERNATIVA:&#39;, &#39;EVENTO:&#39;,
+             &#39;DUPLICADO:&#39;, &#39;CONSECUENCIA:&#39;, &#39;REVISION:&#39;)
+faltan = [x for x in etiquetas if x not in texto]
+if faltan or &#39;[&#39; in texto or &#39;]&#39; in texto:
+    raise SystemExit(&#39;Corrige etiquetas faltantes o marcadores: &#39; + &#39;, &#39;.join(faltan))
+print(&#39;Verificación estructural aprobada: 8 etiquetas presentes.&#39;)
+PY</code></pre>
+<p><strong>Entrega y criterio:</strong> <code>decision.md</code> y la salida indicada. El script comprueba estructura, no demuestra que el estilo sea correcto para producción.</p>
+<h2 id="errores-frecuentes">13. Errores frecuentes</h2>
+<ul>
+<li>Llamar patrón a una tecnología o elegirlo por popularidad.</li>
+<li>Convertir módulos en servicios antes de tener límites, propietarios o necesidad de escalado independiente.</li>
+<li>Publicar un evento sin prever duplicados, retrasos ni trazabilidad.</li>
+<li>Usar un ADR para afirmar una conclusión sin comparar una alternativa.</li>
+</ul>
+<h2 id="evaluación-formativa">14. Evaluación formativa</h2>
+<p>Resuelve la <a href="evaluacion.html">evaluación M02</a>, de <strong>100 puntos</strong>, tras el laboratorio. La rúbrica y soluciones están separadas en material docente no publicado en el sitio estudiantil.</p>
+<h2 id="reflexión-crítica">15. Reflexión crítica</h2>
+<p>¿Qué evidencia te haría dividir el módulo de bodega en un servicio separado, y qué evidencia te haría mantenerlo dentro del mismo despliegue?</p>
+<h2 id="conclusiones">16. Conclusiones</h2>
+<p>Los patrones expresan intercambios, no niveles de madurez. Empieza con límites comprensibles, mide la cualidad que importa y registra qué observación justificaría cambiar el diseño.</p>
+<h2 id="referencias-verificables">17. Referencias verificables</h2>
+<ul>
+<li><a href="architectural-patterns-styles.html">Fuente de alcance: Architectural Patterns and Styles</a>.</li>
+<li><a href="clean-architecture.html">Fuente de alcance: Clean Architecture</a>.</li>
+<li><a href="architecture-decision-records.html">Fuente de alcance: Architecture Decision Records</a>.</li>
+<li><a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven">Microsoft Learn: Event-driven architecture style</a>.</li>
+<li><a href="https://insights.sei.cmu.edu/library/quality-attribute-workshop-qaw-third-edition/">SEI: Quality Attribute Workshop</a>.</li>
+</ul>
+<section class="audio-leccion" aria-label="Audio de la lección"><h2>Audio en español</h2><p>Escucha los patrones y estilos antes o después de leer la unidad.</p><audio controls preload="metadata"><source src="../../media/m02-patrones-estilos.m4a" type="audio/mp4">Tu navegador no puede reproducir este audio.</audio></section><button class="leido-btn" type="button" data-leido-id="clase/02-patrones/indice.html">Marcar como leída</button><div class="paginacion"><a href="../01-fundamentos/architecture-assessment-maturity.html"><span class="et">← Anterior</span>Architecture Assessment &amp; Maturity</a><a class="sig" href="evaluacion.html"><span class="et">Siguiente →</span>Evaluación M02 · Patrones y estilos arquitectónicos</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

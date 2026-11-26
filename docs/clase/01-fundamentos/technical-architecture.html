@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical Architecture · M01 Fundamentos de arquitectura de software</title>
+<meta name="description" content="&gt; 📚 Part of the Awesome AI Architect../README.md knowledge base - Design robust, scalable, and maintainable technical solutions using proven patterns and practices">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Technical Architecture · M01 Fundamentos de arquitectura de software">
+<meta property="og:description" content="&gt; 📚 Part of the Awesome AI Architect../README.md knowledge base - Design robust, scalable, and maintainable technical solutions using proven patterns and practices">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+<script src="../../assets/mermaid.min.js" defer></script>
+</head>
+<body data-pagina="clase/01-fundamentos/technical-architecture.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#overview">Overview</a></li><li class="h2"><a href="#system-design-patterns">System Design Patterns</a></li><li class="h3"><a href="#scalability-patterns">Scalability Patterns</a></li><li class="h3"><a href="#resilience-patterns">Resilience Patterns</a></li><li class="h3"><a href="#security-patterns">Security Patterns</a></li><li class="h3"><a href="#performance-patterns">Performance Patterns</a></li><li class="h2"><a href="#integration-architecture">Integration Architecture</a></li><li class="h3"><a href="#api-management">API Management</a></li><li class="h3"><a href="#message-queues-event-streaming">Message Queues &amp;amp; Event Streaming</a></li><li class="h3"><a href="#data-integration-patterns">Data Integration Patterns</a></li><li class="h3"><a href="#legacy-system-integration">Legacy System Integration</a></li><li class="h2"><a href="#infrastructure-architecture">Infrastructure Architecture</a></li><li class="h3"><a href="#cloud-architecture-patterns">Cloud Architecture Patterns</a></li><li class="h3"><a href="#container-orchestration">Container &amp;amp; Orchestration</a></li><li class="h3"><a href="#infrastructure-as-code">Infrastructure as Code</a></li><li class="h3"><a href="#disaster-recovery">Disaster Recovery</a></li><li class="h2"><a href="#implementation-guidelines">Implementation Guidelines</a></li><li class="h3"><a href="#architecture-decision-framework">Architecture Decision Framework</a></li><li class="h3"><a href="#common-anti-patterns">Common Anti-Patterns</a></li><li class="h3"><a href="#performance-testing">Performance Testing</a></li><li class="h2"><a href="#tools-and-technologies">Tools and Technologies</a></li><li class="h3"><a href="#development-tools">Development Tools</a></li><li class="h3"><a href="#monitoring-and-observability">Monitoring and Observability</a></li><li class="h3"><a href="#security-tools">Security Tools</a></li><li class="h2"><a href="#related-topics">Related Topics</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M01 Fundamentos de arquitectura de software</a><span>/</span><span>Technical Architecture</span></div><p class="tipo-contenido">lectura original</p><h1 id="technical-architecture">Technical Architecture</h1>
+<blockquote>
+<p><strong>📚 Part of the <a href="../00-panorama/indice--raiz.html">Awesome AI Architect</a> knowledge base</strong> - Design robust, scalable, and maintainable technical solutions using proven patterns and practices</p>
+</blockquote>
+<figure>
+<img src="../../img/sa/technical-architecture.png" alt="Technical Architecture" />
+<figcaption aria-hidden="true">Technical Architecture</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<p><strong>Technical Architecture defines the structural design of technology systems, including components, their relationships, and the principles governing their design and evolution.</strong> It bridges the gap between business requirements and implementation, focusing on non-functional requirements like scalability, reliability, and maintainability.</p>
+<p><strong>Key takeaway:</strong> Great technical architecture balances current needs with future flexibility, emphasizing simplicity and proven patterns over complexity and novelty.</p>
+<h2 id="overview">Overview</h2>
+<p>Technical Architecture encompasses the design and organization of technology systems at multiple levels—from individual applications to enterprise-wide technology ecosystems. It provides the blueprint for building systems that meet functional requirements while achieving quality attributes like performance, security, and scalability.</p>
+<h2 id="system-design-patterns">System Design Patterns</h2>
+<h3 id="scalability-patterns">Scalability Patterns</h3>
+<h4 id="horizontal-vs.-vertical-scaling">Horizontal vs. Vertical Scaling</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Vertical Scaling (Scale Up)&quot;
+        A[Single Server] --&gt; B[Larger Server]
+        A1[4 CPU, 8GB RAM] --&gt; B1[16 CPU, 64GB RAM]
+    end
+    
+    subgraph &quot;Horizontal Scaling (Scale Out)&quot;
+        C[Server 1] --&gt; D[Load Balancer]
+        E[Server 2] --&gt; D
+        F[Server 3] --&gt; D
+        G[Server N] --&gt; D
+        D --&gt; H[Application Instances]
+    end</code></pre>
+<p><strong>Vertical Scaling:</strong> - <strong>Pros</strong>: Simple implementation, no application changes, strong consistency - <strong>Cons</strong>: Hardware limits, single point of failure, expensive at scale - <strong>Use Cases</strong>: Legacy applications, databases requiring consistency, small to medium scale</p>
+<p><strong>Horizontal Scaling:</strong> - <strong>Pros</strong>: Nearly unlimited scalability, fault tolerance, cost-effective - <strong>Cons</strong>: Application complexity, eventual consistency, coordination overhead - <strong>Use Cases</strong>: Web applications, stateless services, microservices architectures</p>
+<h4 id="load-balancing-patterns">Load Balancing Patterns</h4>
+<p><strong>Round Robin:</strong></p>
+<pre class="mermaid"><code>graph LR
+    A[Client Request 1] --&gt; B[Load Balancer]
+    C[Client Request 2] --&gt; B
+    D[Client Request 3] --&gt; B
+    
+    B --&gt; E[Server 1]
+    B --&gt; F[Server 2] 
+    B --&gt; G[Server 3]
+    
+    E -.-&gt; H[Request 1, 4, 7...]
+    F -.-&gt; I[Request 2, 5, 8...]
+    G -.-&gt; J[Request 3, 6, 9...]</code></pre>
+<p><strong>Weighted Round Robin:</strong> - Distribute based on server capacity - Higher-spec servers receive more requests - Good for heterogeneous environments</p>
+<p><strong>Least Connections:</strong> - Route to server with fewest active connections - Better for long-running requests - More complex to implement</p>
+<p><strong>IP Hash/Session Affinity:</strong> - Route based on client IP or session - Maintains stickiness for stateful applications - Can create hot spots</p>
+<h4 id="caching-strategies">Caching Strategies</h4>
+<p><strong>Cache-Aside (Lazy Loading):</strong></p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant App as Application
+    participant Cache as Cache
+    participant DB as Database
+    
+    App-&gt;&gt;Cache: Get(key)
+    Cache--&gt;&gt;App: Cache Miss
+    App-&gt;&gt;DB: Query data
+    DB--&gt;&gt;App: Return data
+    App-&gt;&gt;Cache: Put(key, data)
+    App--&gt;&gt;App: Return data</code></pre>
+<p><strong>Write-Through:</strong></p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant App as Application
+    participant Cache as Cache
+    participant DB as Database
+    
+    App-&gt;&gt;Cache: Put(key, data)
+    Cache-&gt;&gt;DB: Write data
+    DB--&gt;&gt;Cache: Acknowledge
+    Cache--&gt;&gt;App: Acknowledge</code></pre>
+<p><strong>Write-Behind (Write-Back):</strong></p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant App as Application
+    participant Cache as Cache
+    participant DB as Database
+    
+    App-&gt;&gt;Cache: Put(key, data)
+    Cache--&gt;&gt;App: Acknowledge (immediate)
+    Cache-&gt;&gt;DB: Write data (asynchronous)</code></pre>
+<p><strong>Cache Patterns Comparison:</strong></p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 22%" />
+<col style="width: 22%" />
+<col style="width: 21%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Consistency</th>
+<th>Performance</th>
+<th>Complexity</th>
+<th>Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cache-Aside</td>
+<td>Eventually consistent</td>
+<td>Read optimization</td>
+<td>Low</td>
+<td>Read-heavy workloads</td>
+</tr>
+<tr>
+<td>Write-Through</td>
+<td>Strong consistency</td>
+<td>Slower writes</td>
+<td>Medium</td>
+<td>Mixed workloads</td>
+</tr>
+<tr>
+<td>Write-Behind</td>
+<td>Eventually consistent</td>
+<td>Fast writes</td>
+<td>High</td>
+<td>Write-heavy workloads</td>
+</tr>
+</tbody>
+</table>
+<h3 id="resilience-patterns">Resilience Patterns</h3>
+<h4 id="circuit-breaker-pattern">Circuit Breaker Pattern</h4>
+<pre class="mermaid"><code>stateDiagram-v2
+    [*] --&gt; Closed
+    Closed --&gt; Open : Failures exceed threshold
+    Open --&gt; HalfOpen : Timeout expires
+    HalfOpen --&gt; Closed : Success
+    HalfOpen --&gt; Open : Failure
+    
+    state Closed {
+        [*] --&gt; NormalOperation
+        NormalOperation --&gt; CountingFailures : Failure
+        CountingFailures --&gt; NormalOperation : Success
+    }
+    
+    state Open {
+        [*] --&gt; FailFast
+        FailFast --&gt; FailFast : All requests fail fast
+    }
+    
+    state HalfOpen {
+        [*] --&gt; TestingService
+        TestingService --&gt; TestingService : Limited requests
+    }</code></pre>
+<p><strong>Circuit Breaker States:</strong> - <strong>Closed</strong>: Normal operation, requests pass through - <strong>Open</strong>: Service unavailable, requests fail fast - <strong>Half-Open</strong>: Testing if service recovered, limited requests</p>
+<p><strong>Implementation Example:</strong></p>
+<pre class="python"><code>class CircuitBreaker:
+    def __init__(self, failure_threshold=5, recovery_timeout=60):
+        self.failure_threshold = failure_threshold
+        self.recovery_timeout = recovery_timeout
+        self.failure_count = 0
+        self.last_failure_time = None
+        self.state = &#39;CLOSED&#39;
+    
+    def call(self, func, *args, **kwargs):
+        if self.state == &#39;OPEN&#39;:
+            if time.time() - self.last_failure_time &gt; self.recovery_timeout:
+                self.state = &#39;HALF_OPEN&#39;
+            else:
+                raise CircuitBreakerOpenException()
+        
+        try:
+            result = func(*args, **kwargs)
+            self.on_success()
+            return result
+        except Exception as e:
+            self.on_failure()
+            raise
+    
+    def on_success(self):
+        self.failure_count = 0
+        self.state = &#39;CLOSED&#39;
+    
+    def on_failure(self):
+        self.failure_count += 1
+        self.last_failure_time = time.time()
+        
+        if self.failure_count &gt;= self.failure_threshold:
+            self.state = &#39;OPEN&#39;</code></pre>
+<h4 id="retry-patterns">Retry Patterns</h4>
+<p><strong>Simple Retry:</strong></p>
+<pre class="python"><code>def retry_with_backoff(func, max_retries=3, base_delay=1):
+    for attempt in range(max_retries + 1):
+        try:
+            return func()
+        except Exception as e:
+            if attempt == max_retries:
+                raise
+            delay = base_delay * (2 ** attempt)  # Exponential backoff
+            time.sleep(delay)</code></pre>
+<p><strong>Retry Strategies:</strong> - <strong>Fixed Interval</strong>: Same delay between retries - <strong>Exponential Backoff</strong>: Increasing delays (1s, 2s, 4s, 8s…) - <strong>Linear Backoff</strong>: Linear increase (1s, 2s, 3s, 4s…) - <strong>Exponential Backoff with Jitter</strong>: Add randomness to prevent thundering herd</p>
+<h4 id="bulkhead-pattern">Bulkhead Pattern</h4>
+<p>Isolate critical resources to prevent cascading failures:</p>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Application Resources&quot;
+        subgraph &quot;Critical Operations Pool&quot;
+            A1[Thread Pool 1&lt;br/&gt;10 threads]
+            A2[DB Connection Pool 1&lt;br/&gt;5 connections]
+        end
+        
+        subgraph &quot;Non-Critical Operations Pool&quot;
+            B1[Thread Pool 2&lt;br/&gt;20 threads]
+            B2[DB Connection Pool 2&lt;br/&gt;10 connections]
+        end
+        
+        subgraph &quot;Reporting Operations Pool&quot;
+            C1[Thread Pool 3&lt;br/&gt;5 threads]
+            C2[DB Connection Pool 3&lt;br/&gt;3 connections]
+        end
+    end</code></pre>
+<h3 id="security-patterns">Security Patterns</h3>
+<h4 id="defense-in-depth">Defense in Depth</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Security Layers&quot;
+        A[Perimeter Security&lt;br/&gt;Firewall, WAF]
+        B[Network Security&lt;br/&gt;VPN, Network Segmentation]
+        C[Application Security&lt;br/&gt;Authentication, Authorization]
+        D[Data Security&lt;br/&gt;Encryption, Access Controls]
+        E[Physical Security&lt;br/&gt;Data Centers, Device Security]
+        
+        A --&gt; B
+        B --&gt; C
+        C --&gt; D
+        D --&gt; E
+    end</code></pre>
+<p><strong>Security Controls by Layer:</strong></p>
+<p><strong>Perimeter Security:</strong> - Web Application Firewall (WAF) - DDoS protection - External network firewalls - Intrusion detection systems</p>
+<p><strong>Network Security:</strong> - Internal network segmentation - Virtual Private Networks (VPN) - Network access control - Micro-segmentation</p>
+<p><strong>Application Security:</strong> - Identity and access management - OAuth/SAML authentication - Role-based access control - Input validation and sanitization</p>
+<p><strong>Data Security:</strong> - Encryption at rest and in transit - Data loss prevention (DLP) - Database access controls - Key management systems</p>
+<h4 id="zero-trust-architecture">Zero Trust Architecture</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Zero Trust Components&quot;
+        A[Identity Verification] --&gt; B[Device Verification]
+        B --&gt; C[Network Verification]
+        C --&gt; D[Application Verification]
+        D --&gt; E[Data Verification]
+        
+        F[Policy Engine] --&gt; A
+        F --&gt; B
+        F --&gt; C
+        F --&gt; D
+        F --&gt; E
+        
+        G[Continuous Monitoring] --&gt; F
+    end</code></pre>
+<p><strong>Zero Trust Principles:</strong> 1. <strong>Verify Explicitly</strong>: Always authenticate and authorize 2. <strong>Use Least Privileged Access</strong>: Minimize user access rights 3. <strong>Assume Breach</strong>: Verify end-to-end encryption</p>
+<h3 id="performance-patterns">Performance Patterns</h3>
+<h4 id="database-performance-patterns">Database Performance Patterns</h4>
+<p><strong>Database Sharding:</strong></p>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Horizontal Sharding&quot;
+        A[Application] --&gt; B[Shard Router]
+        B --&gt; C[Shard 1&lt;br/&gt;Users A-F]
+        B --&gt; D[Shard 2&lt;br/&gt;Users G-M]
+        B --&gt; E[Shard 3&lt;br/&gt;Users N-S]
+        B --&gt; F[Shard 4&lt;br/&gt;Users T-Z]
+    end</code></pre>
+<p><strong>Sharding Strategies:</strong> - <strong>Range-based</strong>: Partition by value ranges - <strong>Hash-based</strong>: Partition by hash function - <strong>Directory-based</strong>: Lookup service for partition mapping - <strong>Geographic</strong>: Partition by location</p>
+<p><strong>CQRS (Command Query Responsibility Segregation):</strong></p>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;CQRS Pattern&quot;
+        A[Client] --&gt; B[Command Handler]
+        A --&gt; C[Query Handler]
+        
+        B --&gt; D[Write Model&lt;br/&gt;Normalized]
+        C --&gt; E[Read Model&lt;br/&gt;Denormalized]
+        
+        D --&gt; F[Event Store]
+        F --&gt; G[Event Processor]
+        G --&gt; E
+    end</code></pre>
+<p><strong>Benefits:</strong> - Optimized read and write models - Independent scaling - Complex business logic isolation - Better performance for read-heavy workloads</p>
+<p><strong>Challenges:</strong> - Eventual consistency - Additional complexity - Data synchronization</p>
+<h2 id="integration-architecture">Integration Architecture</h2>
+<h3 id="api-management">API Management</h3>
+<h4 id="api-gateway-pattern">API Gateway Pattern</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;API Gateway Architecture&quot;
+        A[Client Apps] --&gt; B[API Gateway]
+        
+        B --&gt; C[Authentication Service]
+        B --&gt; D[Rate Limiting]
+        B --&gt; E[Request Routing]
+        B --&gt; F[Response Transformation]
+        
+        E --&gt; G[Microservice 1]
+        E --&gt; H[Microservice 2]
+        E --&gt; I[Microservice 3]
+        E --&gt; J[Legacy System]
+        
+        B --&gt; K[Analytics &amp; Monitoring]
+        B --&gt; L[Caching Layer]
+    end</code></pre>
+<p><strong>API Gateway Functions:</strong> - <strong>Security</strong>: Authentication, authorization, threat protection - <strong>Traffic Management</strong>: Rate limiting, throttling, load balancing - <strong>Mediation</strong>: Protocol transformation, request/response modification - <strong>Monitoring</strong>: Analytics, logging, health checks - <strong>Developer Experience</strong>: Documentation, testing tools</p>
+<h4 id="api-design-patterns">API Design Patterns</h4>
+<p><strong>RESTful API Design:</strong></p>
+<pre class="http"><code># Resource-based URLs
+GET    /api/v1/customers          # Get all customers
+GET    /api/v1/customers/123      # Get specific customer
+POST   /api/v1/customers          # Create new customer
+PUT    /api/v1/customers/123      # Update customer
+DELETE /api/v1/customers/123      # Delete customer
+
+# Nested resources
+GET    /api/v1/customers/123/orders       # Get customer&#39;s orders
+POST   /api/v1/customers/123/orders       # Create order for customer</code></pre>
+<p><strong>GraphQL API Design:</strong></p>
+<pre class="graphql"><code>type Query {
+  customer(id: ID!): Customer
+  customers(filter: CustomerFilter): [Customer]
+}
+
+type Mutation {
+  createCustomer(input: CreateCustomerInput!): Customer
+  updateCustomer(id: ID!, input: UpdateCustomerInput!): Customer
+}
+
+type Customer {
+  id: ID!
+  name: String!
+  email: String!
+  orders: [Order]
+}</code></pre>
+<p><strong>API Versioning Strategies:</strong></p>
+<table>
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 29%" />
+<col style="width: 19%" />
+<col style="width: 19%" />
+</colgroup>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Example</th>
+<th>Pros</th>
+<th>Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>URL Versioning</td>
+<td><code>/api/v1/customers</code></td>
+<td>Clear, cacheable</td>
+<td>URL proliferation</td>
+</tr>
+<tr>
+<td>Header Versioning</td>
+<td><code>Accept: application/vnd.api+json;version=1</code></td>
+<td>Clean URLs</td>
+<td>Not visible in URLs</td>
+</tr>
+<tr>
+<td>Query Parameter</td>
+<td><code>/api/customers?version=1</code></td>
+<td>Simple</td>
+<td>Can be ignored</td>
+</tr>
+<tr>
+<td>Content Negotiation</td>
+<td><code>Accept: application/json;v=1</code></td>
+<td>Standards-based</td>
+<td>Complex</td>
+</tr>
+</tbody>
+</table>
+<h3 id="message-queues-event-streaming">Message Queues &amp; Event Streaming</h3>
+<h4 id="message-queue-patterns">Message Queue Patterns</h4>
+<p><strong>Point-to-Point Messaging:</strong></p>
+<pre class="mermaid"><code>graph LR
+    A[Producer] --&gt; B[Queue] --&gt; C[Consumer]</code></pre>
+<p><strong>Publish-Subscribe Messaging:</strong></p>
+<pre class="mermaid"><code>graph TB
+    A[Publisher] --&gt; B[Topic/Exchange]
+    B --&gt; C[Subscriber 1]
+    B --&gt; D[Subscriber 2]
+    B --&gt; E[Subscriber N]</code></pre>
+<p><strong>Message Queue Technologies:</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 20%" />
+<col style="width: 25%" />
+<col style="width: 27%" />
+</colgroup>
+<thead>
+<tr>
+<th>Technology</th>
+<th>Pattern</th>
+<th>Use Cases</th>
+<th>Guarantees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RabbitMQ</strong></td>
+<td>AMQP, various patterns</td>
+<td>Complex routing, reliable delivery</td>
+<td>At-least-once, exactly-once</td>
+</tr>
+<tr>
+<td><strong>Apache Kafka</strong></td>
+<td>Publish-subscribe, log-based</td>
+<td>High throughput, event streaming</td>
+<td>At-least-once, exactly-once</td>
+</tr>
+<tr>
+<td><strong>Amazon SQS</strong></td>
+<td>Point-to-point</td>
+<td>Simple queuing, AWS integration</td>
+<td>At-least-once</td>
+</tr>
+<tr>
+<td><strong>Redis Streams</strong></td>
+<td>Log-based streams</td>
+<td>Fast in-memory processing</td>
+<td>At-least-once</td>
+</tr>
+</tbody>
+</table>
+<h4 id="event-driven-architecture-patterns">Event-Driven Architecture Patterns</h4>
+<p><strong>Event Sourcing:</strong></p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant Client
+    participant CommandHandler
+    participant EventStore
+    participant ReadModel
+    
+    Client-&gt;&gt;CommandHandler: Execute Command
+    CommandHandler-&gt;&gt;EventStore: Store Events
+    EventStore-&gt;&gt;ReadModel: Project Events
+    CommandHandler-&gt;&gt;Client: Command Result</code></pre>
+<p><strong>Saga Pattern (Choreography):</strong></p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant OrderService
+    participant PaymentService
+    participant InventoryService
+    participant ShippingService
+    
+    OrderService-&gt;&gt;PaymentService: PaymentRequested
+    PaymentService-&gt;&gt;InventoryService: PaymentCompleted
+    InventoryService-&gt;&gt;ShippingService: ItemsReserved
+    ShippingService-&gt;&gt;OrderService: OrderShipped
+    
+    Note over OrderService: Handle failure with compensating actions</code></pre>
+<h3 id="data-integration-patterns">Data Integration Patterns</h3>
+<h4 id="extract-transform-load-etl">Extract, Transform, Load (ETL)</h4>
+<pre class="mermaid"><code>graph LR
+    subgraph &quot;Traditional ETL&quot;
+        A[Source Systems] --&gt; B[Extract]
+        B --&gt; C[Transform]
+        C --&gt; D[Load]
+        D --&gt; E[Data Warehouse]
+    end
+    
+    subgraph &quot;Modern ELT&quot;
+        F[Source Systems] --&gt; G[Extract]
+        G --&gt; H[Load]
+        H --&gt; I[Data Lake]
+        I --&gt; J[Transform]
+        J --&gt; K[Analytics]
+    end</code></pre>
+<p><strong>ETL vs. ELT Comparison:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>ETL</th>
+<th>ELT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Transformation</strong></td>
+<td>Before loading</td>
+<td>After loading</td>
+</tr>
+<tr>
+<td><strong>Processing Power</strong></td>
+<td>ETL server</td>
+<td>Target system</td>
+</tr>
+<tr>
+<td><strong>Data Types</strong></td>
+<td>Structured data</td>
+<td>Structured + unstructured</td>
+</tr>
+<tr>
+<td><strong>Flexibility</strong></td>
+<td>Fixed schemas</td>
+<td>Schema on read</td>
+</tr>
+<tr>
+<td><strong>Use Cases</strong></td>
+<td>Traditional DW</td>
+<td>Big data, cloud analytics</td>
+</tr>
+</tbody>
+</table>
+<h4 id="data-virtualization">Data Virtualization</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Data Virtualization Layer&quot;
+        A[Virtual Database] --&gt; B[Query Engine]
+        B --&gt; C[Data Abstraction Layer]
+    end
+    
+    C --&gt; D[SQL Database]
+    C --&gt; E[NoSQL Database]
+    C --&gt; F[REST APIs]
+    C --&gt; G[Files/Data Lakes]
+    C --&gt; H[SaaS Applications]
+    
+    I[Analytics Tools] --&gt; A
+    J[Reporting Tools] --&gt; A
+    K[Applications] --&gt; A</code></pre>
+<h3 id="legacy-system-integration">Legacy System Integration</h3>
+<h4 id="strangler-fig-pattern">Strangler Fig Pattern</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Phase 1: Initial State&quot;
+        A[Users] --&gt; B[Legacy System]
+    end
+    
+    subgraph &quot;Phase 2: Partial Migration&quot;
+        C[Users] --&gt; D[Routing Layer]
+        D --&gt; E[New System&lt;br/&gt;Feature A]
+        D --&gt; F[Legacy System&lt;br/&gt;Features B, C]
+    end
+    
+    subgraph &quot;Phase 3: Complete Migration&quot;
+        G[Users] --&gt; H[New System&lt;br/&gt;All Features]
+    end</code></pre>
+<p><strong>Strangler Fig Benefits:</strong> - Gradual migration reduces risk - Continuous value delivery - Maintains business continuity - Allows for learning and adjustment</p>
+<h4 id="anti-corruption-layer">Anti-Corruption Layer</h4>
+<pre class="mermaid"><code>graph LR
+    subgraph &quot;New System Domain&quot;
+        A[New System] --&gt; B[Anti-Corruption Layer]
+    end
+    
+    subgraph &quot;Legacy System Domain&quot;
+        B --&gt; C[Legacy System]
+        B --&gt; D[Translation Logic]
+        B --&gt; E[Data Mapping]
+    end</code></pre>
+<h2 id="infrastructure-architecture">Infrastructure Architecture</h2>
+<h3 id="cloud-architecture-patterns">Cloud Architecture Patterns</h3>
+<h4 id="multi-tier-architecture">Multi-Tier Architecture</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Presentation Tier&quot;
+        A[Web Server]
+        B[Load Balancer]
+        C[CDN]
+    end
+    
+    subgraph &quot;Application Tier&quot;
+        D[Application Server 1]
+        E[Application Server 2]
+        F[Application Server N]
+    end
+    
+    subgraph &quot;Data Tier&quot;
+        G[Database Primary]
+        H[Database Replica]
+        I[Cache Layer]
+    end
+    
+    subgraph &quot;Infrastructure Tier&quot;
+        J[Monitoring]
+        K[Logging]
+        L[Security Services]
+    end
+    
+    B --&gt; D
+    B --&gt; E
+    B --&gt; F
+    
+    D --&gt; G
+    E --&gt; G
+    F --&gt; G
+    
+    G --&gt; H
+    
+    D --&gt; I
+    E --&gt; I
+    F --&gt; I</code></pre>
+<h4 id="serverless-architecture">Serverless Architecture</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Event Sources&quot;
+        A[HTTP Request]
+        B[File Upload]
+        C[Database Change]
+        D[Scheduled Event]
+    end
+    
+    subgraph &quot;Serverless Functions&quot;
+        E[Function 1]
+        F[Function 2]
+        G[Function 3]
+        H[Function 4]
+    end
+    
+    subgraph &quot;Managed Services&quot;
+        I[Database]
+        J[Storage]
+        K[Message Queue]
+        L[Third-party APIs]
+    end
+    
+    A --&gt; E
+    B --&gt; F
+    C --&gt; G
+    D --&gt; H
+    
+    E --&gt; I
+    F --&gt; J
+    G --&gt; K
+    H --&gt; L</code></pre>
+<p><strong>Serverless Benefits:</strong> - No server management - Automatic scaling - Pay-per-execution - Built-in high availability</p>
+<p><strong>Serverless Challenges:</strong> - Cold start latency - Vendor lock-in - Limited execution time - Complex debugging</p>
+<h3 id="container-orchestration">Container &amp; Orchestration</h3>
+<h4 id="container-architecture">Container Architecture</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Container Host&quot;
+        subgraph &quot;Application Container&quot;
+            A[App Code]
+            B[Runtime]
+            C[Libraries]
+        end
+        
+        subgraph &quot;Database Container&quot;
+            D[Database Engine]
+            E[Data Volume]
+        end
+        
+        subgraph &quot;Reverse Proxy Container&quot;
+            F[Nginx/HAProxy]
+        end
+        
+        G[Container Runtime&lt;br/&gt;Docker/containerd]
+        H[Host OS]
+        I[Physical/Virtual Infrastructure]
+        
+        A --&gt; G
+        D --&gt; G
+        F --&gt; G
+        G --&gt; H
+        H --&gt; I
+    end</code></pre>
+<h4 id="kubernetes-architecture">Kubernetes Architecture</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Control Plane&quot;
+        A[API Server]
+        B[etcd]
+        C[Controller Manager]
+        D[Scheduler]
+    end
+    
+    subgraph &quot;Worker Node 1&quot;
+        E[kubelet]
+        F[kube-proxy]
+        G[Container Runtime]
+        H[Pod 1]
+        I[Pod 2]
+    end
+    
+    subgraph &quot;Worker Node 2&quot;
+        J[kubelet]
+        K[kube-proxy]
+        L[Container Runtime]
+        M[Pod 3]
+        N[Pod 4]
+    end
+    
+    A --&gt; E
+    A --&gt; J
+    D --&gt; H
+    D --&gt; I
+    D --&gt; M
+    D --&gt; N</code></pre>
+<h3 id="infrastructure-as-code">Infrastructure as Code</h3>
+<h4 id="declarative-vs.-imperative">Declarative vs. Imperative</h4>
+<p><strong>Declarative (Desired State):</strong></p>
+<pre class="yaml"><code># Terraform example
+resource &quot;aws_instance&quot; &quot;web&quot; {
+  ami           = &quot;ami-0c55b159cbfafe1d0&quot;
+  instance_type = &quot;t3.micro&quot;
+  
+  tags = {
+    Name = &quot;WebServer&quot;
+  }
+}</code></pre>
+<p><strong>Imperative (Steps to Execute):</strong></p>
+<pre class="bash"><code># Script example
+aws ec2 run-instances \
+  --image-id ami-0c55b159cbfafe1d0 \
+  --instance-type t3.micro \
+  --tag-specifications &#39;ResourceType=instance,Tags=[{Key=Name,Value=WebServer}]&#39;</code></pre>
+<h4 id="iac-tools-comparison">IaC Tools Comparison</h4>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 11%" />
+<col style="width: 27%" />
+<col style="width: 29%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Type</th>
+<th>Cloud Support</th>
+<th>Learning Curve</th>
+<th>Use Cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Terraform</strong></td>
+<td>Declarative</td>
+<td>Multi-cloud</td>
+<td>Medium</td>
+<td>Infrastructure provisioning</td>
+</tr>
+<tr>
+<td><strong>CloudFormation</strong></td>
+<td>Declarative</td>
+<td>AWS only</td>
+<td>Medium</td>
+<td>AWS-native deployments</td>
+</tr>
+<tr>
+<td><strong>Ansible</strong></td>
+<td>Both</td>
+<td>Multi-cloud</td>
+<td>Low</td>
+<td>Configuration management</td>
+</tr>
+<tr>
+<td><strong>Pulumi</strong></td>
+<td>Imperative</td>
+<td>Multi-cloud</td>
+<td>High</td>
+<td>Programming language familiarity</td>
+</tr>
+</tbody>
+</table>
+<h3 id="disaster-recovery">Disaster Recovery</h3>
+<h4 id="recovery-patterns">Recovery Patterns</h4>
+<p><strong>Backup and Restore:</strong></p>
+<pre class="mermaid"><code>graph LR
+    A[Primary Site] --&gt; B[Regular Backups]
+    B --&gt; C[Storage]
+    
+    D[Disaster] --&gt; E[Restore Process]
+    E --&gt; F[Secondary Site]
+    C --&gt; E</code></pre>
+<ul>
+<li><strong>RTO</strong>: Hours to days</li>
+<li><strong>RPO</strong>: Hours</li>
+<li><strong>Cost</strong>: Low</li>
+<li><strong>Use Case</strong>: Non-critical systems</li>
+</ul>
+<p><strong>Pilot Light:</strong></p>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Primary Site&quot;
+        A[Full Infrastructure]
+        B[Applications]
+        C[Database Primary]
+    end
+    
+    subgraph &quot;DR Site&quot;
+        D[Minimal Infrastructure]
+        E[Database Replica]
+    end
+    
+    C --&gt; E
+    
+    F[Disaster] --&gt; G[Scale Up DR Site]
+    G --&gt; H[Redirect Traffic]</code></pre>
+<ul>
+<li><strong>RTO</strong>: Minutes to hours</li>
+<li><strong>RPO</strong>: Minutes</li>
+<li><strong>Cost</strong>: Medium</li>
+<li><strong>Use Case</strong>: Moderate criticality</li>
+</ul>
+<p><strong>Warm Standby:</strong></p>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Primary Site&quot;
+        A[Full Infrastructure]
+        B[Applications]
+        C[Database Primary]
+    end
+    
+    subgraph &quot;DR Site&quot;
+        D[Scaled Infrastructure]
+        E[Applications (Standby)]
+        F[Database Replica]
+    end
+    
+    C --&gt; F
+    
+    G[Disaster] --&gt; H[Activate DR Site]
+    H --&gt; I[Redirect Traffic]</code></pre>
+<ul>
+<li><strong>RTO</strong>: Minutes</li>
+<li><strong>RPO</strong>: Minutes</li>
+<li><strong>Cost</strong>: Medium-High</li>
+<li><strong>Use Case</strong>: Business-critical systems</li>
+</ul>
+<p><strong>Hot Standby (Active-Active):</strong></p>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Site A&quot;
+        A[Full Infrastructure]
+        B[Applications]
+        C[Database]
+    end
+    
+    subgraph &quot;Site B&quot;
+        D[Full Infrastructure]
+        E[Applications]
+        F[Database]
+    end
+    
+    G[Load Balancer] --&gt; A
+    G --&gt; D
+    
+    C &lt;--&gt; F</code></pre>
+<ul>
+<li><strong>RTO</strong>: Seconds</li>
+<li><strong>RPO</strong>: Near zero</li>
+<li><strong>Cost</strong>: High</li>
+<li><strong>Use Case</strong>: Mission-critical systems</li>
+</ul>
+<h2 id="implementation-guidelines">Implementation Guidelines</h2>
+<h3 id="architecture-decision-framework">Architecture Decision Framework</h3>
+<h4 id="decision-criteria">Decision Criteria</h4>
+<p><strong>Functional Requirements:</strong> - Features and capabilities - Performance requirements - Integration needs - User experience goals</p>
+<p><strong>Non-Functional Requirements:</strong> - Scalability targets - Availability requirements - Security constraints - Compliance needs</p>
+<p><strong>Technical Constraints:</strong> - Existing technology stack - Team skills and expertise - Budget limitations - Timeline constraints</p>
+<p><strong>Business Constraints:</strong> - Strategic alignment - Risk tolerance - Vendor relationships - Long-term vision</p>
+<h4 id="technology-evaluation-matrix">Technology Evaluation Matrix</h4>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 20%" />
+<col style="width: 18%" />
+<col style="width: 15%" />
+<col style="width: 11%" />
+<col style="width: 14%" />
+<col style="width: 6%" />
+</colgroup>
+<thead>
+<tr>
+<th>Technology</th>
+<th>Functionality (25%)</th>
+<th>Performance (20%)</th>
+<th>Maturity (15%)</th>
+<th>Cost (15%)</th>
+<th>Team Fit (25%)</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Option A</td>
+<td>8 × 0.25 = 2.0</td>
+<td>7 × 0.20 = 1.4</td>
+<td>9 × 0.15 = 1.35</td>
+<td>6 × 0.15 = 0.9</td>
+<td>8 × 0.25 = 2.0</td>
+<td>7.65</td>
+</tr>
+<tr>
+<td>Option B</td>
+<td>9 × 0.25 = 2.25</td>
+<td>6 × 0.20 = 1.2</td>
+<td>7 × 0.15 = 1.05</td>
+<td>8 × 0.15 = 1.2</td>
+<td>7 × 0.25 = 1.75</td>
+<td>7.45</td>
+</tr>
+<tr>
+<td>Option C</td>
+<td>7 × 0.25 = 1.75</td>
+<td>9 × 0.20 = 1.8</td>
+<td>8 × 0.15 = 1.2</td>
+<td>5 × 0.15 = 0.75</td>
+<td>9 × 0.25 = 2.25</td>
+<td>7.75</td>
+</tr>
+</tbody>
+</table>
+<h3 id="common-anti-patterns">Common Anti-Patterns</h3>
+<h4 id="premature-optimization">❌ <strong>Premature Optimization</strong></h4>
+<ul>
+<li><strong>Problem</strong>: Optimizing before understanding actual bottlenecks</li>
+<li><strong>Solution</strong>: Measure first, then optimize based on real data</li>
+<li><strong>Example</strong>: Don’t add caching without proving it’s needed</li>
+</ul>
+<h4 id="golden-hammer">❌ <strong>Golden Hammer</strong></h4>
+<ul>
+<li><strong>Problem</strong>: Using familiar technology for all problems</li>
+<li><strong>Solution</strong>: Evaluate each problem independently</li>
+<li><strong>Example</strong>: Don’t use microservices for every application</li>
+</ul>
+<h4 id="big-ball-of-mud">❌ <strong>Big Ball of Mud</strong></h4>
+<ul>
+<li><strong>Problem</strong>: System grows organically without architectural guidance</li>
+<li><strong>Solution</strong>: Regular architecture reviews and refactoring</li>
+<li><strong>Example</strong>: Enforce coding standards and architectural boundaries</li>
+</ul>
+<h4 id="vendor-lock-in">❌ <strong>Vendor Lock-in</strong></h4>
+<ul>
+<li><strong>Problem</strong>: Over-dependence on specific vendor technologies</li>
+<li><strong>Solution</strong>: Use standards-based interfaces and abstraction layers</li>
+<li><strong>Example</strong>: Use standard SQL instead of vendor-specific features</li>
+</ul>
+<h3 id="performance-testing">Performance Testing</h3>
+<h4 id="types-of-performance-testing">Types of Performance Testing</h4>
+<p><strong>Load Testing:</strong> - Normal expected load - Validates performance under typical conditions - Identifies baseline performance</p>
+<p><strong>Stress Testing:</strong> - Load beyond normal capacity - Identifies breaking points - Tests system recovery</p>
+<p><strong>Spike Testing:</strong> - Sudden load increases - Tests auto-scaling capabilities - Validates traffic spike handling</p>
+<p><strong>Volume Testing:</strong> - Large amounts of data - Tests database performance - Identifies storage limitations</p>
+<p><strong>Endurance Testing:</strong> - Extended periods - Identifies memory leaks - Tests long-running stability</p>
+<h4 id="performance-metrics">Performance Metrics</h4>
+<p><strong>Response Time Metrics:</strong> - Average response time - 95th percentile response time - 99th percentile response time - Maximum response time</p>
+<p><strong>Throughput Metrics:</strong> - Requests per second (RPS) - Transactions per second (TPS) - Concurrent users supported - Data transfer rates</p>
+<p><strong>Resource Utilization:</strong> - CPU utilization - Memory usage - Disk I/O - Network bandwidth</p>
+<p><strong>Error Metrics:</strong> - Error rate - Error types and distribution - Recovery time from errors</p>
+<h2 id="tools-and-technologies">Tools and Technologies</h2>
+<h3 id="development-tools">Development Tools</h3>
+<p><strong>IDE and Editors:</strong> - IntelliJ IDEA / VS Code - Language-specific IDEs - Architecture modeling tools</p>
+<p><strong>Version Control:</strong> - Git (GitHub, GitLab, Bitbucket) - Branching strategies - Code review processes</p>
+<p><strong>Build and CI/CD:</strong> - Jenkins, GitHub Actions, GitLab CI - Maven, Gradle, npm - Docker, Kubernetes - Infrastructure as Code tools</p>
+<h3 id="monitoring-and-observability">Monitoring and Observability</h3>
+<p><strong>Application Performance Monitoring (APM):</strong> - New Relic, Datadog, AppDynamics - Distributed tracing - Performance analytics</p>
+<p><strong>Infrastructure Monitoring:</strong> - Prometheus, Grafana - CloudWatch, Azure Monitor - System metrics and alerts</p>
+<p><strong>Log Management:</strong> - ELK Stack (Elasticsearch, Logstash, Kibana) - Splunk, Sumo Logic - Centralized log aggregation</p>
+<p><strong>Synthetic Monitoring:</strong> - Uptime monitoring - User journey testing - Performance benchmarking</p>
+<h3 id="security-tools">Security Tools</h3>
+<p><strong>Static Application Security Testing (SAST):</strong> - SonarQube, Checkmarx - Code vulnerability scanning - Security code reviews</p>
+<p><strong>Dynamic Application Security Testing (DAST):</strong> - OWASP ZAP, Burp Suite - Runtime vulnerability testing - Penetration testing tools</p>
+<p><strong>Dependency Scanning:</strong> - Snyk, WhiteSource - Third-party vulnerability monitoring - License compliance</p>
+<h2 id="related-topics">Related Topics</h2>
+<ul>
+<li><a href="solution-architecture-fundamentals.html">Solution Architecture Fundamentals</a> - Core architecture principles</li>
+<li><a href="business-architecture.html">Business Architecture</a> - Business-driven architecture</li>
+<li><a href="architecture-governance.html">Architecture Governance</a> - Governance and standards</li>
+<li><a href="../02-patrones/clean-architecture.html">Clean Architecture</a> - Clean architecture patterns</li>
+<li><a href="../02-patrones/ai-architecture-patterns.html">AI Architecture</a> - AI-specific technical patterns</li>
+</ul>
+<hr />
+<p><em>Technical architecture is about making informed trade-offs between competing quality attributes. Perfect architecture doesn’t exist—only architecture that’s appropriate for your specific context, requirements, and constraints. Focus on solving real problems with proven patterns.</em></p>
+<button class="leido-btn" type="button" data-leido-id="clase/01-fundamentos/technical-architecture.html">Marcar como leída</button><div class="paginacion"><a href="architecture-modeling.html"><span class="et">← Anterior</span>Architecture Modeling</a><a class="sig" href="architecture-tools-practices.html"><span class="et">Siguiente →</span>Architecture Tools &amp; Practices</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

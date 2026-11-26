@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reliability &amp; Failure Design · M03 System Design y sistemas distribuidos</title>
+<meta name="description" content="Timeouts, circuit breakers, bulkheads, load shedding, and graceful fallbacks for AI inference and agent systems">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Reliability &amp; Failure Design · M03 System Design y sistemas distribuidos">
+<meta property="og:description" content="Timeouts, circuit breakers, bulkheads, load shedding, and graceful fallbacks for AI inference and agent systems">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/03-system-design/reliability-and-failure-design.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#quickstart-do-this-now">Quickstart (Do this now)</a></li><li class="h2"><a href="#the-idea-slightly-deeper">The Idea (Slightly deeper)</a></li><li class="h2"><a href="#diagram">Diagram</a></li><li class="h2"><a href="#key-concepts">Key Concepts</a></li><li class="h2"><a href="#when-to-use-this">When to Use This</a></li><li class="h2"><a href="#real-world-examples">Real-World Examples</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h2"><a href="#deep-dives-why-its-awesome">Deep Dives &amp;amp; “Why it’s awesome”</a></li><li class="h2"><a href="#next-steps">Next Steps</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M03 System Design y sistemas distribuidos</a><span>/</span><span>Reliability &amp; Failure Design</span></div><p class="tipo-contenido">lectura original</p><h1 id="reliability-failure-design">Reliability &amp; Failure Design</h1>
+<blockquote>
+<p>Keep your AI product useful when models are slow, providers go down, and tools misbehave - by designing for failure instead of hoping it won’t happen.</p>
+</blockquote>
+<figure>
+<img src="../../img/system-design/reliability-and-failure-design.png" alt="reliability and failure design" />
+<figcaption aria-hidden="true">reliability and failure design</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Timeouts</strong> are like an egg timer - you decide in advance how long you’ll wait instead of standing at the stove forever.</li>
+<li><strong>Circuit breakers</strong> are like household fuse boxes - when a dependency keeps failing, the breaker trips to protect everything else, then tests the line before reconnecting.</li>
+<li><strong>Bulkheads</strong> are like watertight compartments on a ship - one flooded compartment doesn’t sink the vessel.</li>
+<li><strong>Fallbacks</strong> are like a backup generator - a smaller model, cached answer, or “try again later” message beats a blank screen.</li>
+</ul>
+<h2 id="quickstart-do-this-now">Quickstart (Do this now)</h2>
+<ol type="1">
+<li><strong>Set a deadline per request</strong>: Propagate one overall time budget (for example 30 seconds) down through every hop</li>
+<li><strong>Set per-call timeouts below the deadline</strong>: Separate connect, time-to-first-token, and total generation timeouts</li>
+<li><strong>Add a circuit breaker per provider and tool</strong>: Open after N failures or high error rate; probe in half-open state</li>
+<li><strong>Define a fallback ladder</strong>: Primary model → secondary provider → smaller model → cached or templated answer</li>
+<li><strong>Isolate workloads</strong>: Separate pools for interactive chat, batch jobs, and each tenant tier</li>
+</ol>
+<h2 id="the-idea-slightly-deeper">The Idea (Slightly deeper)</h2>
+<p>Reliability in AI systems is mostly about <strong>bounded waiting</strong> and <strong>bounded blast radius</strong>. LLM calls are slow and variable - a single request can take 200 ms or 90 seconds - so every call needs a <strong>timeout</strong>, and the sum of timeouts across retries must fit in a <strong>deadline</strong> the user actually tolerates. For streaming, use a <strong>time-to-first-token</strong> timeout and an <strong>inter-token idle</strong> timeout, because a connection that hangs mid-stream is worse than one that fails fast.</p>
+<p>A <strong>circuit breaker</strong> wraps a dependency and counts failures. Closed means calls flow; open means calls are rejected immediately without touching the struggling service; half-open lets a few probes through to test recovery. This turns a slow, cascading failure into a fast, contained one. Pair it with <strong>retries and jitter</strong> (see <a href="idempotency-retries-delivery.html">Idempotency, Retries &amp; Delivery</a>) - retries handle blips, breakers handle sustained outages.</p>
+<p><strong>Bulkheads</strong> partition resources - thread pools, connection pools, GPU replicas, token quotas - so a noisy workload cannot starve the rest. A runaway agent loop or a huge batch embedding job should not take down live chat. <strong>Load shedding</strong> goes further: when saturated, reject low-priority work early (with 429 or 503) so high-priority requests still finish on time.</p>
+<p><strong>Graceful degradation</strong> is the payoff. Define what “reduced but useful” looks like: route to a cheaper model, skip reranking, drop optional tools, return retrieved snippets without synthesis, or serve a cached answer with a freshness note. Avoid fallbacks that are rarely exercised - they hide bugs until the worst moment, so test them with chaos drills and regular traffic percentages.</p>
+<h2 id="diagram">Diagram</h2>
+<figure>
+<img src="../../img/diagrams/system-design/reliability-and-failure-design.png" alt="Reliability &amp; Failure Design" />
+<figcaption aria-hidden="true">Reliability &amp; Failure Design</figcaption>
+</figure>
+<h2 id="key-concepts">Key Concepts</h2>
+<ul>
+<li><strong>Deadline Propagation</strong>: One overall time budget passed down the call chain so inner calls never outlive the user’s patience</li>
+<li><strong>Time-to-First-Token (TTFT) Timeout</strong>: Fail fast if the model has not started responding</li>
+<li><strong>Circuit Breaker</strong>: Closed / open / half-open state machine that stops calling a failing dependency</li>
+<li><strong>Bulkhead</strong>: Resource isolation per workload, tenant, or dependency</li>
+<li><strong>Load Shedding</strong>: Deliberately rejecting excess or low-priority work to protect latency of the rest</li>
+<li><strong>Graceful Degradation</strong>: Serving a reduced but useful result when a component fails</li>
+<li><strong>Health Checks &amp; Failover</strong>: Detecting bad replicas or regions and routing around them</li>
+</ul>
+<h2 id="when-to-use-this">When to Use This</h2>
+<ul>
+<li><strong>Use when</strong>: You depend on external LLM providers, tool APIs, or vector databases</li>
+<li><strong>Use when</strong>: Agents loop or chain many calls where one failure can cascade</li>
+<li><strong>Use when</strong>: You have SLOs for latency or availability</li>
+<li><strong>Don’t use when</strong>: Internal experiments where failure simply means re-running a notebook</li>
+<li><strong>Consider alternatives</strong>: A managed AI gateway with built-in fallbacks (see <a href="ai-request-path-and-gateways.html">AI Request Path &amp; Gateways</a>) rather than implementing everything in each service</li>
+</ul>
+<h2 id="real-world-examples">Real-World Examples</h2>
+<ul>
+<li><strong>AWS Builders’ Library</strong>: Operating at scale → <a href="https://aws.amazon.com/builders-library/avoiding-fallback-in-distributed-systems/">Avoiding fallback in distributed systems</a> (a critical view of fallbacks that rarely run, with advice on keeping them honest)</li>
+<li><strong>Google SRE</strong>: Cascading failure playbook → <a href="https://sre.google/sre-book/addressing-cascading-failures/">Addressing cascading failures</a> (explains how overload spreads and how load shedding and deadlines stop it)</li>
+<li><strong>Envoy circuit breaking</strong>: Proxy-level protection → <a href="https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/circuit_breaking">Circuit breaking</a> (infrastructure-level limits without changing application code)</li>
+<li><strong>LiteLLM routing &amp; fallbacks</strong>: Multi-provider LLM reliability → <a href="https://docs.litellm.ai/docs/routing">Routing and fallbacks</a> (retries, cooldowns, and fallback model lists for LLM APIs)</li>
+<li><strong>Amazon Bedrock cross-region inference</strong>: Capacity resilience → <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html">Cross-region inference</a> (automatically routes to other regions during traffic spikes)</li>
+</ul>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<ul>
+<li><strong>No timeout on LLM calls</strong>: SDK defaults can be minutes long and pin your workers</li>
+<li><strong>Timeouts longer than the caller’s</strong>: The upstream gave up while you keep burning tokens</li>
+<li><strong>Fallback to an untested path</strong>: The backup model has different prompt formats, context limits, or tool support</li>
+<li><strong>Shared pool for all traffic</strong>: Batch evaluations starve interactive users</li>
+<li><strong>Agent loops without limits</strong>: Cap steps, tokens, wall-clock time, and spend per run</li>
+</ul>
+<h2 id="deep-dives-why-its-awesome">Deep Dives &amp; “Why it’s awesome”</h2>
+<ul>
+<li><strong><a href="https://martinfowler.com/bliki/CircuitBreaker.html">Circuit Breaker (Martin Fowler)</a></strong> - The classic short explanation of the state machine</li>
+<li><strong><a href="https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/">Using load shedding to avoid overload</a></strong> - Real techniques from Amazon for staying fast under pressure</li>
+<li><strong><a href="https://sre.google/sre-book/handling-overload/">Handling Overload (Google SRE)</a></strong> - Per-client quotas, criticality, and graceful degradation</li>
+<li><strong><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead">Bulkhead pattern (Azure)</a></strong> - How to partition resources to contain failures</li>
+<li><strong><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker">Circuit Breaker pattern (Azure)</a></strong> - Implementation guidance and when not to use it</li>
+<li><strong><a href="https://platform.openai.com/docs/guides/production-best-practices">OpenAI production best practices</a></strong> - Provider guidance on scaling, latency, and error handling</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><strong>Learn more</strong>: <a href="caching-for-ai.html">Caching for AI</a> - Serve stale-but-useful answers during incidents</li>
+<li><strong>Learn more</strong>: <a href="rate-limiting-and-throughput.html">Rate Limiting &amp; Throughput</a> - Shed load before it becomes failure</li>
+<li><strong>Dive deeper</strong>: <a href="ai-request-path-and-gateways.html">AI Request Path &amp; Gateways</a> - Centralize timeouts, breakers, and failover</li>
+<li><strong>Connect</strong>: <a href="../09-infraestructura/model-routing.html">Model Routing</a> - Choose fallback models by cost, latency, and capability</li>
+<li><strong>Connect</strong>: <a href="../09-infraestructura/multi-llm.html">Multi-LLM</a> - Provider diversity as a reliability strategy</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/03-system-design/reliability-and-failure-design.html">Marcar como leída</button><div class="paginacion"><a href="realtime-and-multimodal-ai-architecture.html"><span class="et">← Anterior</span>Realtime &amp; Multimodal AI Architecture</a><a class="sig" href="skills-mcp-rag-capability-layers.html"><span class="et">Siguiente →</span>Skills, MCP &amp; RAG Capability Layers</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

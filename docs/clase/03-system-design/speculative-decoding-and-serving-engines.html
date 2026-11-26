@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speculative Decoding &amp; Serving Engines · M03 System Design y sistemas distribuidos</title>
+<meta name="description" content="How draft-and-verify decoding cuts latency, and how to choose between vLLM, SGLang, TensorRT-LLM, TGI, and other serving engines">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Speculative Decoding &amp; Serving Engines · M03 System Design y sistemas distribuidos">
+<meta property="og:description" content="How draft-and-verify decoding cuts latency, and how to choose between vLLM, SGLang, TensorRT-LLM, TGI, and other serving engines">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/03-system-design/speculative-decoding-and-serving-engines.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#quickstart-do-this-now">Quickstart (Do this now)</a></li><li class="h2"><a href="#the-idea-slightly-deeper">The Idea (Slightly deeper)</a></li><li class="h2"><a href="#diagram">Diagram</a></li><li class="h2"><a href="#key-concepts">Key Concepts</a></li><li class="h2"><a href="#when-to-use-this">When to Use This</a></li><li class="h2"><a href="#real-world-examples">Real-World Examples</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h2"><a href="#deep-dives-why-its-awesome">Deep Dives &amp;amp; “Why it’s awesome”</a></li><li class="h2"><a href="#next-steps">Next Steps</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M03 System Design y sistemas distribuidos</a><span>/</span><span>Speculative Decoding &amp; Serving Engines</span></div><p class="tipo-contenido">lectura original</p><h1 id="speculative-decoding-serving-engines">Speculative Decoding &amp; Serving Engines</h1>
+<blockquote>
+<p>Generate tokens faster with draft-and-verify, then choose the serving engine whose strengths match your models, hardware, and traffic.</p>
+</blockquote>
+<figure>
+<img src="../../img/system-design/speculative-decoding-and-serving-engines.png" alt="speculative decoding and serving engines" />
+<figcaption aria-hidden="true">speculative decoding and serving engines</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Speculative decoding</strong> is like an intern drafting a paragraph that a senior editor checks in one read - when the draft is good, you save many slow editing passes.</li>
+<li><strong>The draft model</strong> is the quick intern; <strong>the target model</strong> is the editor whose approval defines the final text.</li>
+<li><strong>A serving engine</strong> is like the kitchen’s operating system - it schedules orders, manages memory, and keeps GPUs busy.</li>
+<li><strong>Engine choice</strong> is like picking a car for the road: highway speed, off-road flexibility, or fuel economy are different trade-offs.</li>
+</ul>
+<h2 id="quickstart-do-this-now">Quickstart (Do this now)</h2>
+<ol type="1">
+<li><strong>Profile first</strong>: Measure time-to-first-token, inter-token latency, and throughput at your real batch sizes</li>
+<li><strong>Pick a baseline engine</strong>: Start with vLLM or your cloud’s managed endpoint and record numbers</li>
+<li><strong>Try speculative decoding</strong>: Enable a draft model or n-gram/EAGLE-style speculation and compare latency and cost</li>
+<li><strong>Benchmark with your traffic</strong>: Replay production prompt and output length distributions, not synthetic ones</li>
+<li><strong>Decide by constraint</strong>: Choose on latency SLO, hardware fit, model support, and ops burden - not on peak benchmarks</li>
+</ol>
+<h2 id="the-idea-slightly-deeper">The Idea (Slightly deeper)</h2>
+<p>LLM decoding is <strong>sequential and memory-bandwidth-bound</strong>: each new token needs a full pass over the weights, so GPUs sit underused at small batch sizes. <strong>Speculative decoding</strong> exploits that slack. A cheap <strong>draft</strong> mechanism proposes <em>k</em> tokens; the <strong>target</strong> model scores all of them in a single parallel forward pass; tokens are accepted until the first disagreement, and the target supplies the corrected token. With the right acceptance rule, the <strong>output distribution is identical</strong> to normal decoding - you gain speed, not a different answer.</p>
+<p>The speedup depends on the <strong>acceptance rate</strong> (how often drafts match) and on spare compute. It works best with <strong>low to moderate batch sizes</strong>, latency-sensitive interactive use, and predictable text such as code, structured output, or summarization of provided context. At high batch sizes the GPU is already busy and gains shrink or turn negative. Variants differ in where drafts come from: a <strong>separate small model</strong>, <strong>extra heads</strong> (Medusa), <strong>feature-level drafting</strong> (EAGLE), or <strong>prompt lookup / n-gram</strong> matching that needs no extra model.</p>
+<p><strong>Serving engines</strong> package these ideas along with continuous batching, paged KV cache, quantization, parallelism, and APIs. <strong>vLLM</strong> offers broad model support and a strong open ecosystem; <strong>SGLang</strong> emphasizes prefix reuse and structured generation; <strong>TensorRT-LLM</strong> extracts maximum performance on NVIDIA hardware with a heavier build step; <strong>Hugging Face TGI</strong> integrates tightly with the Hub; <strong>llama.cpp</strong> and Ollama target CPUs, laptops, and edge devices; <strong>NVIDIA Dynamo</strong> and <strong>llm-d</strong> orchestrate disaggregated, multi-node serving. Choose by <strong>hardware, model family, latency SLO, feature needs, and team skills</strong>; plan to re-benchmark often because engines change quickly.</p>
+<h2 id="diagram">Diagram</h2>
+<figure>
+<img src="../../img/diagrams/system-design/speculative-decoding-and-serving-engines.png" alt="Speculative Decoding and Serving Engines" />
+<figcaption aria-hidden="true">Speculative Decoding and Serving Engines</figcaption>
+</figure>
+<h2 id="key-concepts">Key Concepts</h2>
+<ul>
+<li><strong>Draft / Target Model</strong>: Fast proposer and authoritative verifier of tokens</li>
+<li><strong>Acceptance Rate</strong>: Fraction of drafted tokens the target accepts; drives realized speedup</li>
+<li><strong>Medusa / EAGLE</strong>: Draft approaches using extra heads or feature prediction instead of a separate model</li>
+<li><strong>Prompt Lookup (n-gram) Speculation</strong>: Drafting by copying spans from the prompt, with no extra model</li>
+<li><strong>Continuous Batching &amp; Paged KV</strong>: Core engine features that determine throughput</li>
+<li><strong>Disaggregated Serving</strong>: Separating prefill and decode onto different workers</li>
+<li><strong>Time-to-First-Token vs Inter-Token Latency</strong>: Separate metrics, helped by different optimizations</li>
+</ul>
+<h2 id="when-to-use-this">When to Use This</h2>
+<ul>
+<li><strong>Use when</strong>: Interactive latency is a product requirement and batch sizes are modest</li>
+<li><strong>Use when</strong>: Outputs are predictable (code edits, JSON, summaries of given text)</li>
+<li><strong>Use when</strong>: You self-host and can choose or tune the serving stack</li>
+<li><strong>Don’t use when</strong>: Workloads are large offline batches where throughput, not latency, matters</li>
+<li><strong>Consider alternatives</strong>: Hosted APIs or managed endpoints when you lack GPU operations expertise</li>
+</ul>
+<h2 id="real-world-examples">Real-World Examples</h2>
+<ul>
+<li><strong>vLLM speculative decoding</strong>: Draft model, n-gram, and EAGLE options → <a href="https://docs.vllm.ai/en/latest/features/spec_decode.html">vLLM spec decode</a> (a practical open-source implementation to test on your own traffic)</li>
+<li><strong>SGLang</strong>: Fast engine with RadixAttention → <a href="https://github.com/sgl-project/sglang">SGLang</a> (strong for prefix-heavy and structured-output workloads)</li>
+<li><strong>TensorRT-LLM</strong>: NVIDIA-optimized runtime → <a href="https://github.com/NVIDIA/TensorRT-LLM">TensorRT-LLM</a> (peak performance on NVIDIA GPUs with speculative and quantization support)</li>
+<li><strong>Text Generation Inference</strong>: Hugging Face serving toolkit → <a href="https://github.com/huggingface/text-generation-inference">TGI</a> (production server integrated with the Hub and common model formats)</li>
+<li><strong>llama.cpp</strong>: Lightweight CPU/edge inference → <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> (runs quantized models on laptops and small devices)</li>
+<li><strong>NVIDIA Dynamo</strong>: Distributed, disaggregated inference → <a href="https://github.com/ai-dynamo/dynamo">ai-dynamo/dynamo</a> (orchestration for multi-node serving at scale)</li>
+</ul>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<ul>
+<li><strong>Benchmarking on batch size 1 only</strong>: Speculation looks great, then fades under production concurrency</li>
+<li><strong>Weak draft model</strong>: Low acceptance means extra work and no speedup</li>
+<li><strong>Picking an engine from leaderboard numbers</strong>: Your prompt lengths, models, and SLOs differ</li>
+<li><strong>Ignoring operability</strong>: A faster engine that your team cannot debug or upgrade becomes a liability</li>
+<li><strong>Version lock-in</strong>: Compiled engine builds tie you to specific GPU and model versions</li>
+</ul>
+<h2 id="deep-dives-why-its-awesome">Deep Dives &amp; “Why it’s awesome”</h2>
+<ul>
+<li><strong><a href="https://arxiv.org/abs/2211.17192">Fast Inference from Transformers via Speculative Decoding</a></strong> - The original draft-and-verify algorithm with the exactness guarantee</li>
+<li><strong><a href="https://arxiv.org/abs/2302.01318">Accelerating LLM Decoding with Speculative Sampling</a></strong> - DeepMind’s independent formulation and results</li>
+<li><strong><a href="https://arxiv.org/abs/2401.10774">Medusa</a></strong> - Multiple decoding heads instead of a separate draft model</li>
+<li><strong><a href="https://arxiv.org/abs/2401.15077">EAGLE</a></strong> - Feature-level drafting with high acceptance rates</li>
+<li><strong><a href="https://arxiv.org/abs/2401.09670">DistServe</a></strong> - Why separating prefill and decode improves goodput</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><strong>Learn more</strong>: <a href="llm-efficiency-techniques.html">LLM Efficiency Techniques</a> - Where speculation fits among other levers</li>
+<li><strong>Learn more</strong>: <a href="kv-cache-and-memory-cost.html">KV Cache &amp; Memory Cost</a> - Memory behavior that engines manage differently</li>
+<li><strong>Dive deeper</strong>: <a href="prompt-and-semantic-caching.html">Prompt &amp; Semantic Caching</a> - Prefix reuse features in engines</li>
+<li><strong>Dive deeper</strong>: <a href="rate-limiting-and-throughput.html">Rate Limiting &amp; Throughput</a> - Capacity and concurrency planning</li>
+<li><strong>Connect</strong>: <a href="../09-infraestructura/serving-and-scaling.html">Serving &amp; Scaling</a> - Inference server fundamentals</li>
+<li><strong>Connect</strong>: <a href="../09-infraestructura/on-device-vs-vm.html">On-Device vs VM</a> - Where lightweight engines like llama.cpp fit</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/03-system-design/speculative-decoding-and-serving-engines.html">Marcar como leída</button><div class="paginacion"><a href="skills-mcp-rag-capability-layers.html"><span class="et">← Anterior</span>Skills, MCP &amp; RAG Capability Layers</a><a class="sig" href="state-and-service-boundaries.html"><span class="et">Siguiente →</span>State &amp; Service Boundaries</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

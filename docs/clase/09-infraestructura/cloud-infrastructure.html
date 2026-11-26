@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Infrastructure · M09 Infraestructura y escalabilidad</title>
+<meta name="description" content="&gt; 📚 Part of the Awesome AI Architect../README.md knowledge base - Master cloud infrastructure design and deployment for scalable, secure, and cost-effective solutions">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Cloud Infrastructure · M09 Infraestructura y escalabilidad">
+<meta property="og:description" content="&gt; 📚 Part of the Awesome AI Architect../README.md knowledge base - Master cloud infrastructure design and deployment for scalable, secure, and cost-effective solutions">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/09-infraestructura/cloud-infrastructure.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#overview">Overview</a></li><li class="h2"><a href="#cloud-service-models">Cloud Service Models</a></li><li class="h3"><a href="#infrastructure-as-a-service-iaas">Infrastructure as a Service (IaaS)</a></li><li class="h3"><a href="#platform-as-a-service-paas">Platform as a Service (PaaS)</a></li><li class="h3"><a href="#software-as-a-service-saas">Software as a Service (SaaS)</a></li><li class="h2"><a href="#cloud-deployment-models">Cloud Deployment Models</a></li><li class="h3"><a href="#public-cloud">Public Cloud</a></li><li class="h3"><a href="#private-cloud">Private Cloud</a></li><li class="h3"><a href="#hybrid-cloud">Hybrid Cloud</a></li><li class="h3"><a href="#multi-cloud">Multi-Cloud</a></li><li class="h2"><a href="#cloud-infrastructure-components">Cloud Infrastructure Components</a></li><li class="h3"><a href="#compute-services">Compute Services</a></li><li class="h3"><a href="#storage-services">Storage Services</a></li><li class="h3"><a href="#networking-services">Networking Services</a></li><li class="h3"><a href="#database-services">Database Services</a></li><li class="h2"><a href="#security-and-compliance">Security and Compliance</a></li><li class="h3"><a href="#identity-and-access-management-iam">Identity and Access Management (IAM)</a></li><li class="h3"><a href="#data-protection">Data Protection</a></li><li class="h3"><a href="#compliance">Compliance</a></li><li class="h2"><a href="#cost-optimization">Cost Optimization</a></li><li class="h3"><a href="#cost-management-strategies">Cost Management Strategies</a></li><li class="h3"><a href="#cost-monitoring-and-optimization">Cost Monitoring and Optimization</a></li><li class="h2"><a href="#best-practices">Best Practices</a></li><li class="h3"><a href="#design-for-cloud-native">1. Design for Cloud-Native</a></li><li class="h3"><a href="#implement-security-by-design">2. Implement Security by Design</a></li><li class="h3"><a href="#optimize-for-cost">3. Optimize for Cost</a></li><li class="h3"><a href="#plan-for-scalability">4. Plan for Scalability</a></li><li class="h3"><a href="#monitor-and-observability">5. Monitor and Observability</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h3"><a href="#lift-and-shift">1. Lift and Shift</a></li><li class="h3"><a href="#over-provisioning">2. Over-Provisioning</a></li><li class="h3"><a href="#security-misconfigurations">3. Security Misconfigurations</a></li><li class="h3"><a href="#vendor-lock-in">4. Vendor Lock-in</a></li><li class="h2"><a href="#conclusion">Conclusion</a></li><li class="h2"><a href="#references">References</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M09 Infraestructura y escalabilidad</a><span>/</span><span>Cloud Infrastructure</span></div><p class="tipo-contenido">lectura original</p><h1 id="cloud-infrastructure">Cloud Infrastructure</h1>
+<blockquote>
+<p><strong>📚 Part of the <a href="../00-panorama/indice--raiz.html">Awesome AI Architect</a> knowledge base</strong> - Master cloud infrastructure design and deployment for scalable, secure, and cost-effective solutions</p>
+</blockquote>
+<figure>
+<img src="../../img/sa/cloud-infrastructure.png" alt="Cloud Infrastructure" />
+<figcaption aria-hidden="true">Cloud Infrastructure</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<p><strong>Cloud infrastructure provides the foundation for modern applications, offering scalability, reliability, and cost-effectiveness.</strong> Understanding cloud services, deployment models, and best practices is essential for designing robust solutions that can adapt to changing business needs while maintaining security and performance.</p>
+<p><strong>Key takeaway:</strong> Cloud infrastructure is not just about moving to the cloud—it’s about designing for cloud-native principles, leveraging managed services, and building systems that can scale and evolve with business requirements.</p>
+<h2 id="overview">Overview</h2>
+<p>Cloud infrastructure encompasses the computing resources, networking, storage, and services provided by cloud providers to support applications and workloads. It offers on-demand access to computing resources, enabling organizations to scale quickly, reduce costs, and focus on business value rather than infrastructure management.</p>
+<h2 id="cloud-service-models">Cloud Service Models</h2>
+<h3 id="infrastructure-as-a-service-iaas">Infrastructure as a Service (IaaS)</h3>
+<p>IaaS provides virtualized computing resources over the internet, including virtual machines, storage, and networking.</p>
+<p><strong>Key Characteristics:</strong> - <strong>Virtual Machines</strong>: On-demand compute instances - <strong>Storage</strong>: Scalable storage solutions - <strong>Networking</strong>: Virtual networks and load balancers - <strong>Operating System Control</strong>: Full control over OS and applications - <strong>Pay-per-Use</strong>: Pay only for resources consumed</p>
+<p><strong>Benefits:</strong> - <strong>Flexibility</strong>: Complete control over infrastructure - <strong>Scalability</strong>: Easy to scale up or down - <strong>Cost-Effective</strong>: No upfront hardware investment - <strong>Reliability</strong>: Built-in redundancy and failover - <strong>Security</strong>: Provider-managed security at infrastructure level</p>
+<p><strong>Use Cases:</strong> - <strong>Development and Testing</strong>: Temporary environments - <strong>Web Applications</strong>: Hosting web applications - <strong>Data Processing</strong>: Large-scale data processing - <strong>Disaster Recovery</strong>: Backup and recovery solutions - <strong>Hybrid Cloud</strong>: Integration with on-premises systems</p>
+<h3 id="platform-as-a-service-paas">Platform as a Service (PaaS)</h3>
+<p>PaaS provides a platform for developing, testing, and deploying applications without managing underlying infrastructure.</p>
+<p><strong>Key Characteristics:</strong> - <strong>Development Tools</strong>: Integrated development environment - <strong>Runtime Environment</strong>: Application runtime and execution - <strong>Database Services</strong>: Managed database solutions - <strong>Middleware</strong>: Application integration services - <strong>Deployment Automation</strong>: Automated deployment and scaling</p>
+<p><strong>Benefits:</strong> - <strong>Faster Development</strong>: Focus on application logic - <strong>Reduced Complexity</strong>: No infrastructure management - <strong>Automatic Scaling</strong>: Built-in scaling capabilities - <strong>Cost Efficiency</strong>: Pay for platform usage - <strong>Rapid Deployment</strong>: Quick application deployment</p>
+<p><strong>Use Cases:</strong> - <strong>Web Applications</strong>: Rapid web application development - <strong>API Development</strong>: Building and deploying APIs - <strong>Mobile Backend</strong>: Mobile application backends - <strong>Data Analytics</strong>: Data processing and analytics - <strong>Microservices</strong>: Containerized application deployment</p>
+<h3 id="software-as-a-service-saas">Software as a Service (SaaS)</h3>
+<p>SaaS delivers software applications over the internet, typically on a subscription basis.</p>
+<p><strong>Key Characteristics:</strong> - <strong>Ready-to-Use</strong>: Pre-built applications - <strong>Multi-Tenant</strong>: Shared infrastructure - <strong>Subscription Model</strong>: Pay-per-use or subscription - <strong>Automatic Updates</strong>: Provider-managed updates - <strong>Accessibility</strong>: Available from anywhere</p>
+<p><strong>Benefits:</strong> - <strong>No Installation</strong>: Ready-to-use applications - <strong>Automatic Updates</strong>: Always up-to-date - <strong>Cost-Effective</strong>: No upfront software costs - <strong>Scalability</strong>: Automatic scaling - <strong>Accessibility</strong>: Available from any device</p>
+<p><strong>Use Cases:</strong> - <strong>Business Applications</strong>: CRM, ERP, productivity tools - <strong>Collaboration</strong>: Email, messaging, video conferencing - <strong>Analytics</strong>: Business intelligence and reporting - <strong>Security</strong>: Identity management, security monitoring - <strong>Development Tools</strong>: CI/CD, monitoring, testing</p>
+<h2 id="cloud-deployment-models">Cloud Deployment Models</h2>
+<h3 id="public-cloud">Public Cloud</h3>
+<p>Public cloud services are provided by third-party vendors and shared among multiple customers.</p>
+<p><strong>Characteristics:</strong> - <strong>Shared Infrastructure</strong>: Multiple customers share resources - <strong>Internet Access</strong>: Accessed over the internet - <strong>Provider Managed</strong>: Vendor manages infrastructure - <strong>Pay-per-Use</strong>: Consumption-based pricing - <strong>Global Availability</strong>: Available worldwide</p>
+<p><strong>Benefits:</strong> - <strong>Cost-Effective</strong>: No upfront investment - <strong>Scalability</strong>: Easy to scale resources - <strong>Reliability</strong>: High availability and redundancy - <strong>Security</strong>: Provider-managed security - <strong>Innovation</strong>: Access to latest technologies</p>
+<p><strong>Drawbacks:</strong> - <strong>Limited Control</strong>: Less control over infrastructure - <strong>Security Concerns</strong>: Data in shared environment - <strong>Compliance</strong>: May not meet regulatory requirements - <strong>Vendor Lock-in</strong>: Dependency on provider - <strong>Performance</strong>: Shared resources may affect performance</p>
+<h3 id="private-cloud">Private Cloud</h3>
+<p>Private cloud infrastructure is dedicated to a single organization and can be on-premises or hosted.</p>
+<p><strong>Characteristics:</strong> - <strong>Dedicated Infrastructure</strong>: Single-tenant environment - <strong>Full Control</strong>: Complete control over infrastructure - <strong>Customization</strong>: Highly customizable - <strong>Security</strong>: Enhanced security and compliance - <strong>Performance</strong>: Dedicated resources</p>
+<p><strong>Benefits:</strong> - <strong>Security</strong>: Enhanced security and compliance - <strong>Control</strong>: Full control over infrastructure - <strong>Customization</strong>: Highly customizable - <strong>Performance</strong>: Dedicated resources - <strong>Compliance</strong>: Meet regulatory requirements</p>
+<p><strong>Drawbacks:</strong> - <strong>Higher Cost</strong>: More expensive than public cloud - <strong>Maintenance</strong>: Requires IT expertise - <strong>Scalability</strong>: Limited by physical infrastructure - <strong>Updates</strong>: Manual updates and maintenance - <strong>Complexity</strong>: More complex to manage</p>
+<h3 id="hybrid-cloud">Hybrid Cloud</h3>
+<p>Hybrid cloud combines public and private cloud environments, allowing data and applications to move between them.</p>
+<p><strong>Characteristics:</strong> - <strong>Flexibility</strong>: Best of both worlds - <strong>Data Portability</strong>: Move data between environments - <strong>Workload Optimization</strong>: Place workloads optimally - <strong>Compliance</strong>: Meet regulatory requirements - <strong>Cost Optimization</strong>: Optimize costs across environments</p>
+<p><strong>Benefits:</strong> - <strong>Flexibility</strong>: Choose optimal environment for each workload - <strong>Compliance</strong>: Meet regulatory requirements - <strong>Cost Optimization</strong>: Optimize costs across environments - <strong>Risk Mitigation</strong>: Reduce vendor lock-in - <strong>Gradual Migration</strong>: Migrate gradually to cloud</p>
+<p><strong>Drawbacks:</strong> - <strong>Complexity</strong>: More complex to manage - <strong>Integration</strong>: Requires integration between environments - <strong>Security</strong>: Security across multiple environments - <strong>Cost</strong>: May be more expensive than single environment - <strong>Skills</strong>: Requires diverse skill sets</p>
+<h3 id="multi-cloud">Multi-Cloud</h3>
+<p>Multi-cloud uses multiple cloud providers to avoid vendor lock-in and optimize costs and performance.</p>
+<p><strong>Characteristics:</strong> - <strong>Vendor Diversity</strong>: Multiple cloud providers - <strong>Risk Mitigation</strong>: Reduce vendor dependency - <strong>Cost Optimization</strong>: Choose best provider for each service - <strong>Performance Optimization</strong>: Optimize performance across providers - <strong>Compliance</strong>: Meet different regulatory requirements</p>
+<p><strong>Benefits:</strong> - <strong>Vendor Independence</strong>: Avoid vendor lock-in - <strong>Cost Optimization</strong>: Choose best provider for each service - <strong>Performance</strong>: Optimize performance across providers - <strong>Risk Mitigation</strong>: Reduce single point of failure - <strong>Compliance</strong>: Meet different regulatory requirements</p>
+<p><strong>Drawbacks:</strong> - <strong>Complexity</strong>: More complex to manage - <strong>Integration</strong>: Requires integration between providers - <strong>Skills</strong>: Requires expertise in multiple platforms - <strong>Cost</strong>: May be more expensive due to complexity - <strong>Security</strong>: Security across multiple providers</p>
+<h2 id="cloud-infrastructure-components">Cloud Infrastructure Components</h2>
+<h3 id="compute-services">Compute Services</h3>
+<h4 id="virtual-machines">Virtual Machines</h4>
+<ul>
+<li><strong>EC2 (AWS)</strong>: Elastic Compute Cloud</li>
+<li><strong>Azure VMs</strong>: Azure Virtual Machines</li>
+<li><strong>GCE (GCP)</strong>: Google Compute Engine</li>
+<li><strong>Instance Types</strong>: Different sizes and configurations</li>
+<li><strong>Auto Scaling</strong>: Automatic scaling based on demand</li>
+</ul>
+<h4 id="container-services">Container Services</h4>
+<ul>
+<li><strong>EKS (AWS)</strong>: Elastic Kubernetes Service</li>
+<li><strong>AKS (Azure)</strong>: Azure Kubernetes Service</li>
+<li><strong>GKE (GCP)</strong>: Google Kubernetes Engine</li>
+<li><strong>Container Registry</strong>: Store and manage container images</li>
+<li><strong>Orchestration</strong>: Manage containerized applications</li>
+</ul>
+<h4 id="serverless-computing">Serverless Computing</h4>
+<ul>
+<li><strong>Lambda (AWS)</strong>: Serverless compute service</li>
+<li><strong>Azure Functions</strong>: Serverless compute service</li>
+<li><strong>Cloud Functions (GCP)</strong>: Serverless compute service</li>
+<li><strong>Event-Driven</strong>: Triggered by events</li>
+<li><strong>Pay-per-Execution</strong>: Pay only for execution time</li>
+</ul>
+<h3 id="storage-services">Storage Services</h3>
+<h4 id="object-storage">Object Storage</h4>
+<ul>
+<li><strong>S3 (AWS)</strong>: Simple Storage Service</li>
+<li><strong>Blob Storage (Azure)</strong>: Azure Blob Storage</li>
+<li><strong>Cloud Storage (GCP)</strong>: Google Cloud Storage</li>
+<li><strong>Scalability</strong>: Virtually unlimited storage</li>
+<li><strong>Durability</strong>: High durability and availability</li>
+</ul>
+<h4 id="block-storage">Block Storage</h4>
+<ul>
+<li><strong>EBS (AWS)</strong>: Elastic Block Store</li>
+<li><strong>Managed Disks (Azure)</strong>: Azure Managed Disks</li>
+<li><strong>Persistent Disks (GCP)</strong>: Google Persistent Disks</li>
+<li><strong>Performance</strong>: High-performance storage</li>
+<li><strong>Persistence</strong>: Data persists beyond instance lifecycle</li>
+</ul>
+<h4 id="file-storage">File Storage</h4>
+<ul>
+<li><strong>EFS (AWS)</strong>: Elastic File System</li>
+<li><strong>Azure Files</strong>: Azure File Storage</li>
+<li><strong>Filestore (GCP)</strong>: Google Cloud Filestore</li>
+<li><strong>Shared Access</strong>: Multiple instances can access</li>
+<li><strong>NFS/SMB</strong>: Standard file system protocols</li>
+</ul>
+<h3 id="networking-services">Networking Services</h3>
+<h4 id="virtual-private-cloud-vpc">Virtual Private Cloud (VPC)</h4>
+<ul>
+<li><strong>Isolated Network</strong>: Private network environment</li>
+<li><strong>Subnets</strong>: Divide network into segments</li>
+<li><strong>Route Tables</strong>: Control traffic routing</li>
+<li><strong>Security Groups</strong>: Control access to resources</li>
+<li><strong>Internet Gateway</strong>: Connect to internet</li>
+</ul>
+<h4 id="load-balancing">Load Balancing</h4>
+<ul>
+<li><strong>Application Load Balancer</strong>: Layer 7 load balancing</li>
+<li><strong>Network Load Balancer</strong>: Layer 4 load balancing</li>
+<li><strong>Global Load Balancer</strong>: Cross-region load balancing</li>
+<li><strong>Health Checks</strong>: Monitor backend health</li>
+<li><strong>SSL Termination</strong>: Handle SSL/TLS encryption</li>
+</ul>
+<h4 id="content-delivery-network-cdn">Content Delivery Network (CDN)</h4>
+<ul>
+<li><strong>Edge Locations</strong>: Global edge locations</li>
+<li><strong>Caching</strong>: Cache content at edge</li>
+<li><strong>Performance</strong>: Reduce latency</li>
+<li><strong>Scalability</strong>: Handle traffic spikes</li>
+<li><strong>Security</strong>: DDoS protection and security</li>
+</ul>
+<h3 id="database-services">Database Services</h3>
+<h4 id="relational-databases">Relational Databases</h4>
+<ul>
+<li><strong>RDS (AWS)</strong>: Relational Database Service</li>
+<li><strong>Azure SQL</strong>: Azure SQL Database</li>
+<li><strong>Cloud SQL (GCP)</strong>: Google Cloud SQL</li>
+<li><strong>Managed Service</strong>: Provider-managed databases</li>
+<li><strong>High Availability</strong>: Built-in redundancy</li>
+</ul>
+<h4 id="nosql-databases">NoSQL Databases</h4>
+<ul>
+<li><strong>DynamoDB (AWS)</strong>: NoSQL database service</li>
+<li><strong>Cosmos DB (Azure)</strong>: Multi-model database</li>
+<li><strong>Firestore (GCP)</strong>: NoSQL document database</li>
+<li><strong>Scalability</strong>: Automatic scaling</li>
+<li><strong>Performance</strong>: Low-latency access</li>
+</ul>
+<h4 id="data-warehousing">Data Warehousing</h4>
+<ul>
+<li><strong>Redshift (AWS)</strong>: Data warehouse service</li>
+<li><strong>Synapse (Azure)</strong>: Azure Synapse Analytics</li>
+<li><strong>BigQuery (GCP)</strong>: Serverless data warehouse</li>
+<li><strong>Analytics</strong>: Business intelligence and analytics</li>
+<li><strong>Scalability</strong>: Petabyte-scale data processing</li>
+</ul>
+<h2 id="security-and-compliance">Security and Compliance</h2>
+<h3 id="identity-and-access-management-iam">Identity and Access Management (IAM)</h3>
+<h4 id="authentication">Authentication</h4>
+<ul>
+<li><strong>Multi-Factor Authentication</strong>: Additional security layer</li>
+<li><strong>Single Sign-On</strong>: Centralized authentication</li>
+<li><strong>Federated Identity</strong>: Integration with existing systems</li>
+<li><strong>Biometric Authentication</strong>: Fingerprint, facial recognition</li>
+<li><strong>Certificate-Based</strong>: PKI-based authentication</li>
+</ul>
+<h4 id="authorization">Authorization</h4>
+<ul>
+<li><strong>Role-Based Access Control</strong>: Access based on roles</li>
+<li><strong>Attribute-Based Access Control</strong>: Access based on attributes</li>
+<li><strong>Principle of Least Privilege</strong>: Minimum necessary access</li>
+<li><strong>Regular Audits</strong>: Periodic access reviews</li>
+<li><strong>Access Monitoring</strong>: Continuous monitoring</li>
+</ul>
+<h3 id="data-protection">Data Protection</h3>
+<h4 id="encryption">Encryption</h4>
+<ul>
+<li><strong>Encryption at Rest</strong>: Encrypt stored data</li>
+<li><strong>Encryption in Transit</strong>: Encrypt data in motion</li>
+<li><strong>Key Management</strong>: Secure key management</li>
+<li><strong>Hardware Security Modules</strong>: Hardware-based security</li>
+<li><strong>End-to-End Encryption</strong>: Complete data protection</li>
+</ul>
+<h4 id="data-classification">Data Classification</h4>
+<ul>
+<li><strong>Sensitive Data</strong>: Identify and classify sensitive data</li>
+<li><strong>Data Loss Prevention</strong>: Prevent data leakage</li>
+<li><strong>Data Retention</strong>: Manage data lifecycle</li>
+<li><strong>Data Masking</strong>: Protect sensitive data in non-production</li>
+<li><strong>Data Anonymization</strong>: Remove identifying information</li>
+</ul>
+<h3 id="compliance">Compliance</h3>
+<h4 id="regulatory-compliance">Regulatory Compliance</h4>
+<ul>
+<li><strong>GDPR</strong>: General Data Protection Regulation</li>
+<li><strong>HIPAA</strong>: Health Insurance Portability and Accountability Act</li>
+<li><strong>SOX</strong>: Sarbanes-Oxley Act</li>
+<li><strong>PCI DSS</strong>: Payment Card Industry Data Security Standard</li>
+<li><strong>ISO 27001</strong>: Information Security Management</li>
+</ul>
+<h4 id="audit-and-monitoring">Audit and Monitoring</h4>
+<ul>
+<li><strong>Audit Logs</strong>: Comprehensive audit trails</li>
+<li><strong>Compliance Monitoring</strong>: Continuous compliance monitoring</li>
+<li><strong>Risk Assessment</strong>: Regular risk assessments</li>
+<li><strong>Penetration Testing</strong>: Security testing</li>
+<li><strong>Incident Response</strong>: Security incident handling</li>
+</ul>
+<h2 id="cost-optimization">Cost Optimization</h2>
+<h3 id="cost-management-strategies">Cost Management Strategies</h3>
+<h4 id="right-sizing">Right-Sizing</h4>
+<ul>
+<li><strong>Instance Sizing</strong>: Choose appropriate instance sizes</li>
+<li><strong>Storage Optimization</strong>: Optimize storage usage</li>
+<li><strong>Network Optimization</strong>: Optimize network costs</li>
+<li><strong>Regular Reviews</strong>: Periodic cost reviews</li>
+<li><strong>Automated Scaling</strong>: Automatic resource scaling</li>
+</ul>
+<h4 id="reserved-instances">Reserved Instances</h4>
+<ul>
+<li><strong>Cost Savings</strong>: Significant cost reductions</li>
+<li><strong>Commitment</strong>: Long-term commitment</li>
+<li><strong>Flexibility</strong>: Some flexibility in usage</li>
+<li><strong>Planning</strong>: Requires capacity planning</li>
+<li><strong>Risk</strong>: Commitment risk</li>
+</ul>
+<h4 id="spot-instances">Spot Instances</h4>
+<ul>
+<li><strong>Cost Savings</strong>: Up to 90% cost savings</li>
+<li><strong>Interruption Risk</strong>: Can be terminated</li>
+<li><strong>Workload Suitability</strong>: Suitable for fault-tolerant workloads</li>
+<li><strong>Bidding</strong>: Bid-based pricing</li>
+<li><strong>Flexibility</strong>: Flexible usage</li>
+</ul>
+<h3 id="cost-monitoring-and-optimization">Cost Monitoring and Optimization</h3>
+<h4 id="cost-visibility">Cost Visibility</h4>
+<ul>
+<li><strong>Cost Dashboards</strong>: Real-time cost visibility</li>
+<li><strong>Cost Allocation</strong>: Track costs by project/department</li>
+<li><strong>Budget Alerts</strong>: Set budget alerts</li>
+<li><strong>Cost Reports</strong>: Detailed cost reports</li>
+<li><strong>Trend Analysis</strong>: Cost trend analysis</li>
+</ul>
+<h4 id="optimization-tools">Optimization Tools</h4>
+<ul>
+<li><strong>Cost Explorer</strong>: AWS cost analysis tool</li>
+<li><strong>Azure Cost Management</strong>: Azure cost optimization</li>
+<li><strong>Cloud Billing</strong>: GCP cost management</li>
+<li><strong>Third-Party Tools</strong>: Additional cost optimization tools</li>
+<li><strong>Automation</strong>: Automated cost optimization</li>
+</ul>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="design-for-cloud-native">1. Design for Cloud-Native</h3>
+<p><strong>Principles:</strong> - <strong>Microservices</strong>: Decompose into microservices - <strong>Containerization</strong>: Use containers for deployment - <strong>API-First</strong>: Design APIs first - <strong>Stateless</strong>: Design stateless applications - <strong>Resilient</strong>: Build for failure</p>
+<h3 id="implement-security-by-design">2. Implement Security by Design</h3>
+<p><strong>Security Principles:</strong> - <strong>Defense in Depth</strong>: Multiple security layers - <strong>Zero Trust</strong>: Never trust, always verify - <strong>Least Privilege</strong>: Minimum necessary access - <strong>Continuous Monitoring</strong>: Continuous security monitoring - <strong>Incident Response</strong>: Prepared incident response</p>
+<h3 id="optimize-for-cost">3. Optimize for Cost</h3>
+<p><strong>Cost Optimization:</strong> - <strong>Right-Sizing</strong>: Choose appropriate resource sizes - <strong>Reserved Instances</strong>: Use reserved instances where appropriate - <strong>Spot Instances</strong>: Use spot instances for fault-tolerant workloads - <strong>Regular Reviews</strong>: Regular cost reviews and optimization - <strong>Automation</strong>: Automate cost optimization</p>
+<h3 id="plan-for-scalability">4. Plan for Scalability</h3>
+<p><strong>Scalability Planning:</strong> - <strong>Horizontal Scaling</strong>: Design for horizontal scaling - <strong>Auto Scaling</strong>: Implement automatic scaling - <strong>Load Balancing</strong>: Use load balancers - <strong>Caching</strong>: Implement caching strategies - <strong>CDN</strong>: Use content delivery networks</p>
+<h3 id="monitor-and-observability">5. Monitor and Observability</h3>
+<p><strong>Monitoring:</strong> - <strong>Application Monitoring</strong>: Monitor application performance - <strong>Infrastructure Monitoring</strong>: Monitor infrastructure health - <strong>Log Management</strong>: Centralized log management - <strong>Alerting</strong>: Proactive alerting - <strong>Dashboards</strong>: Real-time dashboards</p>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<h3 id="lift-and-shift">1. Lift and Shift</h3>
+<p><strong>Problem:</strong> Moving applications to cloud without modification.</p>
+<p><strong>Solutions:</strong> - <strong>Refactor</strong>: Refactor applications for cloud - <strong>Replatform</strong>: Use cloud-native services - <strong>Re-architect</strong>: Redesign for cloud-native principles - <strong>Gradual Migration</strong>: Migrate gradually</p>
+<h3 id="over-provisioning">2. Over-Provisioning</h3>
+<p><strong>Problem:</strong> Provisioning more resources than needed.</p>
+<p><strong>Solutions:</strong> - <strong>Right-Sizing</strong>: Choose appropriate resource sizes - <strong>Auto Scaling</strong>: Implement automatic scaling - <strong>Regular Reviews</strong>: Regular resource reviews - <strong>Cost Monitoring</strong>: Monitor costs continuously</p>
+<h3 id="security-misconfigurations">3. Security Misconfigurations</h3>
+<p><strong>Problem:</strong> Incorrect security configurations.</p>
+<p><strong>Solutions:</strong> - <strong>Security Best Practices</strong>: Follow security best practices - <strong>Regular Audits</strong>: Regular security audits - <strong>Automation</strong>: Automate security configurations - <strong>Training</strong>: Security training for teams</p>
+<h3 id="vendor-lock-in">4. Vendor Lock-in</h3>
+<p><strong>Problem:</strong> Dependency on specific cloud provider.</p>
+<p><strong>Solutions:</strong> - <strong>Multi-Cloud</strong>: Use multiple cloud providers - <strong>Open Standards</strong>: Use open standards - <strong>Abstraction Layers</strong>: Use abstraction layers - <strong>Portable Solutions</strong>: Design portable solutions</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Cloud infrastructure provides the foundation for modern applications, offering scalability, reliability, and cost-effectiveness. Success requires understanding cloud services, deployment models, and best practices. By designing for cloud-native principles, implementing security by design, and optimizing for cost, organizations can build robust, scalable, and secure solutions.</p>
+<p>Remember that cloud infrastructure is not just about technology—it’s about enabling business agility, innovation, and growth. Invest in understanding cloud services, follow best practices, and continuously optimize your cloud infrastructure for maximum value.</p>
+<hr />
+<h2 id="references">References</h2>
+<ul>
+<li>“Cloud Architecture Patterns” by Bill Wilder</li>
+<li>“Building Microservices” by Sam Newman</li>
+<li>“Designing Data-Intensive Applications” by Martin Kleppmann</li>
+<li>“The Cloud Adoption Playbook” by Moe Abdula, Ingo Averdunk, Roland Barcia, and Kyle Brown</li>
+<li>“Cloud Native Patterns” by Cornelia Davis</li>
+<li>“AWS Well-Architected Framework” by Amazon Web Services</li>
+<li>“Azure Architecture Center” by Microsoft</li>
+<li>“Google Cloud Architecture Framework” by Google Cloud</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/09-infraestructura/cloud-infrastructure.html">Marcar como leída</button><div class="paginacion"><a href="evaluacion.html"><span class="et">← Anterior</span>Evaluación M09 · Infraestructura y escalabilidad</a><a class="sig" href="inference-infrastructure.html"><span class="et">Siguiente →</span>Inference Infrastructure</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

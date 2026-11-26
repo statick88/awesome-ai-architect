@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture Decision Records (ADRs) · M02 Patrones y estilos arquitectónicos</title>
+<meta name="description" content="&gt; 📚 Part of the Awesome AI Architect../README.md knowledge base - 10x your AI Architect journey with plain-language, hands-on guides">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Architecture Decision Records (ADRs) · M02 Patrones y estilos arquitectónicos">
+<meta property="og:description" content="&gt; 📚 Part of the Awesome AI Architect../README.md knowledge base - 10x your AI Architect journey with plain-language, hands-on guides">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/02-patrones/architecture-decision-records.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#overview">Overview</a></li><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#what-are-architecture-decision-records">What are Architecture Decision Records?</a></li><li class="h3"><a href="#key-benefits">Key Benefits</a></li><li class="h2"><a href="#adr-templates">ADR Templates</a></li><li class="h3"><a href="#standard-adr-template">1. Standard ADR Template</a></li><li class="h3"><a href="#madr-template-markdown-architectural-decision-records">2. MADR Template (Markdown Architectural Decision Records)</a></li><li class="h3"><a href="#y-statements-template">3. Y-Statements Template</a></li><li class="h2"><a href="#when-to-create-adrs">When to Create ADRs</a></li><li class="h2"><a href="#best-practices">Best Practices</a></li><li class="h3"><a href="#writing-good-adrs">Writing Good ADRs</a></li><li class="h3"><a href="#context-section-guidelines">Context Section Guidelines</a></li><li class="h3"><a href="#consequences-section-guidelines">Consequences Section Guidelines</a></li><li class="h3"><a href="#git-based-approach">Git-based Approach</a></li><li class="h2"><a href="#file-naming-conventions">File Naming Conventions</a></li><li class="h2"><a href="#team-guidelines">Team Guidelines</a></li><li class="h3"><a href="#who-can-create-adrs">Who Can Create ADRs?</a></li><li class="h3"><a href="#what-justifies-an-adr">What Justifies an ADR?</a></li><li class="h3"><a href="#what-doesnt-need-an-adr">What Doesn’t Need an ADR?</a></li><li class="h3"><a href="#adr-lifecycle">ADR Lifecycle</a></li><li class="h2"><a href="#example-adr-structure">Example ADR Structure</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h3"><a href="#not-following-adr-process-properly">❌ Not Following ADR Process Properly</a></li><li class="h3"><a href="#forgetting-to-document-alternatives">❌ Forgetting to Document Alternatives</a></li><li class="h3"><a href="#writing-adrs-after-the-fact">❌ Writing ADRs After the Fact</a></li><li class="h3"><a href="#making-adrs-too-technical">❌ Making ADRs Too Technical</a></li><li class="h3"><a href="#not-updating-adr-status">❌ Not Updating ADR Status</a></li><li class="h3"><a href="#one-size-fits-all-approach">❌ One-Size-Fits-All Approach</a></li><li class="h3"><a href="#not-linking-related-adrs">❌ Not Linking Related ADRs</a></li><li class="h3"><a href="#ignoring-adr-maintenance">❌ Ignoring ADR Maintenance</a></li><li class="h2"><a href="#resources">Resources</a></li><li class="h2"><a href="#related-topics">Related Topics</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M02 Patrones y estilos arquitectónicos</a><span>/</span><span>Architecture Decision Records (ADRs)</span></div><p class="tipo-contenido">lectura original</p><h1 id="architecture-decision-records-adrs">Architecture Decision Records (ADRs)</h1>
+<blockquote>
+<p><strong>📚 Part of the <a href="../00-panorama/indice--raiz.html">Awesome AI Architect</a> knowledge base</strong> - 10x your AI Architect journey with plain-language, hands-on guides</p>
+</blockquote>
+<h2 id="overview">Overview</h2>
+<p>Architecture Decision Records (ADRs) are a crucial tool for documenting significant architectural decisions made during software development. They capture the context, rationale, and consequences of important choices, ensuring that future developers can understand the reasoning behind architectural decisions.</p>
+<figure>
+<img src="../../img/adr.png" alt="adr" />
+<figcaption aria-hidden="true">adr</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<p><strong>Architecture Decision Records (ADRs) are documents that capture important architectural decisions with their context and rationale.</strong> Think of them as a “why” log for your codebase - they explain not just what you decided, but why you decided it and what alternatives you considered. They’re crucial for team knowledge sharing, avoiding repeated discussions, and helping future developers understand past decisions.</p>
+<p><strong>Key takeaway:</strong> Don’t just document what you decided - document what you considered and why you didn’t choose it. The “why not” is often more valuable than the “why.”</p>
+<h2 id="what-are-architecture-decision-records">What are Architecture Decision Records?</h2>
+<p>An Architecture Decision Record (ADR) is a document that captures an important architectural decision made along with its context and consequences. ADRs serve as a historical record of architectural choices, enabling better collaboration, knowledge sharing, and informed decision-making for current and future developers.</p>
+<h3 id="key-benefits">Key Benefits</h3>
+<ul>
+<li><strong>Documentation and Historical Context</strong>: Preserve the reasoning behind architectural decisions as projects evolve and teams change</li>
+<li><strong>Collaboration and Communication</strong>: Enable team members to explain thought processes and foster shared understanding</li>
+<li><strong>Informed Decision-Making</strong>: Outline options considered, rationale, and trade-offs to avoid repeating past mistakes</li>
+<li><strong>Decision Re-evaluation</strong>: Provide reference points for revisiting past choices when circumstances change</li>
+</ul>
+<h2 id="adr-templates">ADR Templates</h2>
+<h3 id="standard-adr-template">1. Standard ADR Template</h3>
+<p>The most common ADR template includes:</p>
+<ul>
+<li><strong>Title</strong>: Short, descriptive title for the decision</li>
+<li><strong>Status</strong>: Current status (proposed, accepted, deprecated)</li>
+<li><strong>Context</strong>: Problem statement, constraints, and requirements</li>
+<li><strong>Decision</strong>: The decision itself with rationale and trade-offs</li>
+<li><strong>Consequences</strong>: Benefits, costs, and risks</li>
+</ul>
+<h3 id="madr-template-markdown-architectural-decision-records">2. MADR Template (Markdown Architectural Decision Records)</h3>
+<p>A more comprehensive template with optional sections:</p>
+<ul>
+<li><strong>Title</strong>: Short, descriptive title</li>
+<li><strong>Status</strong>: Decision status</li>
+<li><strong>Context and Problem Statement</strong>: Background and problem description</li>
+<li><strong>Decision Drivers</strong>: Factors that influenced the decision (optional)</li>
+<li><strong>Considered Options</strong>: Options considered with pros and cons (optional)</li>
+<li><strong>Decision Outcome</strong>: The decision with rationale and trade-offs</li>
+<li><strong>Consequences</strong>: Benefits, costs, and risks (optional)</li>
+<li><strong>Pros and Cons</strong>: Detailed analysis (optional)</li>
+<li><strong>Links</strong>: Relevant resources and references (optional)</li>
+</ul>
+<h3 id="y-statements-template">3. Y-Statements Template</h3>
+<p>A lightweight template with one-line statements:</p>
+<ul>
+<li><strong>Context</strong>: Functional requirement or architectural component</li>
+<li><strong>Facing</strong>: Non-functional requirement or desired quality</li>
+<li><strong>We decided</strong>: Decision outcome</li>
+<li><strong>And neglected</strong>: Alternatives not chosen</li>
+<li><strong>To achieve</strong>: Benefits and requirement satisfaction</li>
+<li><strong>Accepting that</strong>: Drawbacks and consequences</li>
+</ul>
+<h2 id="when-to-create-adrs">When to Create ADRs</h2>
+<p>Create ADRs when:</p>
+<ul>
+<li>Multiple options are being considered</li>
+<li>Significant time and energy are invested in decision-making</li>
+<li>The decision will impact future development</li>
+<li>Team members have different opinions on the approach</li>
+<li>The decision affects multiple teams or systems</li>
+</ul>
+<p>Skip ADRs when:</p>
+<ul>
+<li>Following standard operating procedures</li>
+<li>Decisions are temporary or experimental</li>
+<li>The scope is limited and low-risk</li>
+<li>The decision is already documented elsewhere</li>
+</ul>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="writing-good-adrs">Writing Good ADRs</h3>
+<ul>
+<li><strong>Be Specific</strong>: Each ADR should focus on one architectural decision</li>
+<li><strong>Include Rationale</strong>: Explain the reasoning behind the decision</li>
+<li><strong>Document Alternatives</strong>: Record what was considered and why it wasn’t chosen</li>
+<li><strong>Add Timestamps</strong>: Identify when each item was written</li>
+<li><strong>Keep Immutable</strong>: Don’t alter existing information; add amendments or create new ADRs</li>
+</ul>
+<h3 id="context-section-guidelines">Context Section Guidelines</h3>
+<ul>
+<li>Explain your organization’s situation and business priorities</li>
+<li>Include rationale based on team skills and social makeup</li>
+<li>Describe pros and cons relevant to your specific needs and goals</li>
+</ul>
+<h3 id="consequences-section-guidelines">Consequences Section Guidelines</h3>
+<ul>
+<li>Explain what follows from making the decision</li>
+<li>Include information about subsequent ADRs that may be needed</li>
+<li>Add after-action review processes for learning and growth</li>
+</ul>
+<h3 id="git-based-approach">Git-based Approach</h3>
+<p>Store ADRs as markdown files in your repository:</p>
+<ol type="1">
+<li>Create an <code>adr/</code> directory</li>
+<li>Use descriptive filenames (e.g., <code>choose-database.md</code>)</li>
+<li>Follow naming conventions: present tense imperative verb phrases</li>
+<li>Use lowercase with dashes for readability</li>
+<li>Use <code>.md</code> extension for easy formatting</li>
+</ol>
+<h2 id="file-naming-conventions">File Naming Conventions</h2>
+<p>Recommended naming pattern: - Use present tense imperative verb phrases - Use lowercase with dashes - Use <code>.md</code> extension - Examples: <code>choose-database.md</code>, <code>format-timestamps.md</code>, <code>manage-passwords.md</code></p>
+<h2 id="team-guidelines">Team Guidelines</h2>
+<h3 id="who-can-create-adrs">Who Can Create ADRs?</h3>
+<p>Any team member who understands the architecture decision record process can propose an ADR.</p>
+<h3 id="what-justifies-an-adr">What Justifies an ADR?</h3>
+<p>Create ADRs when you want future developers to understand the “why” behind architectural decisions.</p>
+<h3 id="what-doesnt-need-an-adr">What Doesn’t Need an ADR?</h3>
+<p>Skip ADRs for decisions that are: - Limited in scope, time, risk, and cost - Already covered by standards or policies - Temporary workarounds or experiments</p>
+<h3 id="adr-lifecycle">ADR Lifecycle</h3>
+<ol type="1">
+<li><strong>Initiating</strong>: Problem identification</li>
+<li><strong>Researching</strong>: Gathering information and options</li>
+<li><strong>Evaluating</strong>: Analyzing alternatives</li>
+<li><strong>Implementing</strong>: Making and documenting the decision</li>
+<li><strong>Maintaining</strong>: Regular review and updates</li>
+<li><strong>Sunsetting</strong>: Deprecating when no longer relevant</li>
+</ol>
+<h2 id="example-adr-structure">Example ADR Structure</h2>
+<pre class="markdown"><code># ADR-001: Choose Database Technology
+
+## Status
+Accepted
+
+## Context
+We need to select a database technology for our new microservices application that will handle high-volume transactions and require horizontal scaling.
+
+## Decision Drivers
+- Performance requirements (sub-100ms query response)
+- Scalability needs (support for 1M+ concurrent users)
+- Team expertise and learning curve
+- Cost considerations
+- Data consistency requirements
+
+## Considered Options
+1. PostgreSQL
+2. MongoDB
+3. MySQL
+4. Cassandra
+
+## Decision Outcome
+We will use PostgreSQL as our primary database technology.
+
+## Consequences
+### Positive
+- ACID compliance for data integrity
+- Strong SQL support
+- Excellent performance for complex queries
+- Large community and ecosystem
+- Team has existing expertise
+
+### Negative
+- Requires more careful schema design
+- Scaling requires read replicas or sharding
+- More complex than NoSQL for simple use cases
+
+## Links
+- [PostgreSQL Documentation](https://www.postgresql.org/docs/)
+- [Database Performance Comparison](https://example.com/benchmarks)</code></pre>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<h3 id="not-following-adr-process-properly">❌ <strong>Not Following ADR Process Properly</strong></h3>
+<ul>
+<li><strong>Problem</strong>: Teams create ADRs but don’t follow the process consistently</li>
+<li><strong>Impact</strong>: Inconsistent documentation, missing context, poor decision quality</li>
+<li><strong>Solution</strong>: Establish clear ADR guidelines and make it part of your development workflow</li>
+</ul>
+<h3 id="forgetting-to-document-alternatives">❌ <strong>Forgetting to Document Alternatives</strong></h3>
+<ul>
+<li><strong>Problem</strong>: Only documenting the chosen solution without considering other options</li>
+<li><strong>Impact</strong>: Future teams can’t understand why other approaches were rejected</li>
+<li><strong>Solution</strong>: Always document what you considered and why you didn’t choose it</li>
+</ul>
+<h3 id="writing-adrs-after-the-fact">❌ <strong>Writing ADRs After the Fact</strong></h3>
+<ul>
+<li><strong>Problem</strong>: Creating ADRs weeks or months after decisions are made</li>
+<li><strong>Impact</strong>: Lost context, forgotten rationale, incomplete information</li>
+<li><strong>Solution</strong>: Write ADRs during the decision-making process, not after</li>
+</ul>
+<h3 id="making-adrs-too-technical">❌ <strong>Making ADRs Too Technical</strong></h3>
+<ul>
+<li><strong>Problem</strong>: Focusing only on technical details without business context</li>
+<li><strong>Impact</strong>: Non-technical stakeholders can’t understand the reasoning</li>
+<li><strong>Solution</strong>: Include business drivers, constraints, and stakeholder concerns</li>
+</ul>
+<h3 id="not-updating-adr-status">❌ <strong>Not Updating ADR Status</strong></h3>
+<ul>
+<li><strong>Problem</strong>: ADRs remain in “proposed” status indefinitely</li>
+<li><strong>Impact</strong>: Confusion about which decisions are final</li>
+<li><strong>Solution</strong>: Keep ADR status current and create new ADRs when decisions change</li>
+</ul>
+<h3 id="one-size-fits-all-approach">❌ <strong>One-Size-Fits-All Approach</strong></h3>
+<ul>
+<li><strong>Problem</strong>: Using the same ADR template for all decisions regardless of complexity</li>
+<li><strong>Impact</strong>: Over-documentation of simple decisions, under-documentation of complex ones</li>
+<li><strong>Solution</strong>: Adapt the template based on decision complexity and stakeholder needs</li>
+</ul>
+<h3 id="not-linking-related-adrs">❌ <strong>Not Linking Related ADRs</strong></h3>
+<ul>
+<li><strong>Problem</strong>: ADRs exist in isolation without connections to related decisions</li>
+<li><strong>Impact</strong>: Difficult to understand decision dependencies and evolution</li>
+<li><strong>Solution</strong>: Always link to related ADRs and reference previous decisions</li>
+</ul>
+<h3 id="ignoring-adr-maintenance">❌ <strong>Ignoring ADR Maintenance</strong></h3>
+<ul>
+<li><strong>Problem</strong>: Creating ADRs but never reviewing or updating them</li>
+<li><strong>Impact</strong>: Outdated information, missed opportunities for improvement</li>
+<li><strong>Solution</strong>: Schedule regular ADR reviews and update them when circumstances change</li>
+</ul>
+<h2 id="resources">Resources</h2>
+<ul>
+<li><a href="https://github.com/adr">ADR GitHub Organization</a></li>
+<li><a href="https://adr.github.io/madr/">MADR Project</a></li>
+<li><a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions">Michael Nygard’s ADR Template</a></li>
+<li><a href="https://github.com/arachne-framework/architecture">Arachne Framework ADR Repository</a></li>
+<li><a href="https://github.com/thomvaill/log4brains">Log4Brains Tool</a></li>
+<li><a href="https://github.com/TheoV823/mneme">Mneme HQ</a> - ADR enforcement for AI coding agents. Turns ADRs into deterministic pre-generation checks for Claude Code, Cursor, and Copilot.</li>
+<li><a href="https://github.com/archcore-ai/archcore">Archcore</a> - Git-native context engineering and spec-driven development for AI coding agents. Keeps specs, ADRs, rules, and plans in Git.</li>
+</ul>
+<h2 id="related-topics">Related Topics</h2>
+<ul>
+<li><a href="ai-architecture-patterns.html">AI Architecture Patterns</a> - RAG, agents, pipelines, and orchestration patterns</li>
+<li><a href="../05-rag/vector-stores-and-embeddings.html">Vector Stores &amp; Embeddings</a> - Storage and retrieval architecture decisions</li>
+<li><a href="../09-infraestructura/serving-and-scaling.html">Serving &amp; Scaling</a> - Inference and scaling architectural choices</li>
+<li><a href="../10-seguridad/evaluation-and-observability.html">Evaluation &amp; Observability</a> - Monitoring and testing architecture decisions</li>
+<li><a href="../10-seguridad/safety-and-security.html">Safety &amp; Security</a> - Security and safety architectural considerations</li>
+<li><a href="../06-agentes/orchestration-frameworks.html">Orchestration Frameworks</a> - Workflow and orchestration decisions</li>
+<li><a href="clean-architecture.html">Clean Architecture</a> - Organizing code with dependency inversion and separation of concerns</li>
+<li><a href="../11-proyecto/career.html">Career Guide</a> - Solution architect career development</li>
+<li><a href="../11-proyecto/interview-prep.html">Interview Prep</a> - System design and architecture interview preparation</li>
+</ul>
+<hr />
+<button class="leido-btn" type="button" data-leido-id="clase/02-patrones/architecture-decision-records.html">Marcar como leída</button><div class="paginacion"><a href="quality-attributes.html"><span class="et">← Anterior</span>Quality Attributes</a><a class="sig" href="ai-architecture-patterns.html"><span class="et">Siguiente →</span>AI Architecture Patterns</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

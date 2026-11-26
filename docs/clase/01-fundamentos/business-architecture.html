@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Architecture · M01 Fundamentos de arquitectura de software</title>
+<meta name="description" content="&gt; 📚 Part of the Awesome AI Architect../README.md knowledge base - Bridge business strategy and technology implementation through systematic business architecture practices">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Business Architecture · M01 Fundamentos de arquitectura de software">
+<meta property="og:description" content="&gt; 📚 Part of the Awesome AI Architect../README.md knowledge base - Bridge business strategy and technology implementation through systematic business architecture practices">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+<script src="../../assets/mermaid.min.js" defer></script>
+</head>
+<body data-pagina="clase/01-fundamentos/business-architecture.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#overview">Overview</a></li><li class="h2"><a href="#business-capability-modeling">Business Capability Modeling</a></li><li class="h3"><a href="#what-are-business-capabilities">What Are Business Capabilities?</a></li><li class="h3"><a href="#capability-mapping-process">Capability Mapping Process</a></li><li class="h3"><a href="#capability-heat-maps">Capability Heat Maps</a></li><li class="h2"><a href="#value-stream-mapping">Value Stream Mapping</a></li><li class="h3"><a href="#understanding-value-streams">Understanding Value Streams</a></li><li class="h3"><a href="#value-stream-analysis">Value Stream Analysis</a></li><li class="h3"><a href="#digital-value-streams">Digital Value Streams</a></li><li class="h2"><a href="#business-process-modeling">Business Process Modeling</a></li><li class="h3"><a href="#process-vs.-capability">Process vs. Capability</a></li><li class="h3"><a href="#process-modeling-techniques">Process Modeling Techniques</a></li><li class="h2"><a href="#strategic-planning">Strategic Planning</a></li><li class="h3"><a href="#technology-roadmaps">Technology Roadmaps</a></li><li class="h3"><a href="#digital-transformation-strategies">Digital Transformation Strategies</a></li><li class="h3"><a href="#business-it-alignment">Business-IT Alignment</a></li><li class="h2"><a href="#investment-prioritization">Investment Prioritization</a></li><li class="h3"><a href="#portfolio-management">Portfolio Management</a></li><li class="h2"><a href="#stakeholder-management">Stakeholder Management</a></li><li class="h3"><a href="#stakeholder-analysis">Stakeholder Analysis</a></li><li class="h3"><a href="#communication-planning">Communication Planning</a></li><li class="h2"><a href="#risk-assessment">Risk Assessment</a></li><li class="h3"><a href="#business-architecture-risks">Business Architecture Risks</a></li><li class="h3"><a href="#risk-management-framework">Risk Management Framework</a></li><li class="h2"><a href="#implementation-guidelines">Implementation Guidelines</a></li><li class="h3"><a href="#business-architecture-maturity">Business Architecture Maturity</a></li><li class="h3"><a href="#getting-started">Getting Started</a></li><li class="h2"><a href="#tools-and-resources">Tools and Resources</a></li><li class="h3"><a href="#business-architecture-tools">Business Architecture Tools</a></li><li class="h3"><a href="#frameworks-and-standards">Frameworks and Standards</a></li><li class="h2"><a href="#related-topics">Related Topics</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M01 Fundamentos de arquitectura de software</a><span>/</span><span>Business Architecture</span></div><p class="tipo-contenido">lectura original</p><h1 id="business-architecture">Business Architecture</h1>
+<blockquote>
+<p><strong>📚 Part of the <a href="../00-panorama/indice--raiz.html">Awesome AI Architect</a> knowledge base</strong> - Bridge business strategy and technology implementation through systematic business architecture practices</p>
+</blockquote>
+<figure>
+<img src="../../img/sa/business-architecture.png" alt="Business Architecture" />
+<figcaption aria-hidden="true">Business Architecture</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<p><strong>Business Architecture provides a structured view of an organization’s business capabilities, processes, and information flows.</strong> It serves as the foundation for aligning technology investments with business strategy. Think of it as the blueprint that translates “what the business needs to do” into “how technology can enable it.”</p>
+<p><strong>Key takeaway:</strong> Business architecture is about understanding the business before building the technology—it’s the critical link between strategy and execution.</p>
+<h2 id="overview">Overview</h2>
+<p>Business Architecture focuses on the business dimension of architecture, providing a structured representation of the business in terms of its capabilities, processes, organization, and information. It serves as a bridge between business strategy and enterprise architecture, ensuring that technology initiatives are aligned with business objectives.</p>
+<h2 id="business-capability-modeling">Business Capability Modeling</h2>
+<h3 id="what-are-business-capabilities">What Are Business Capabilities?</h3>
+<p>Business capabilities represent <strong>what a business does</strong> rather than <strong>how it does it</strong>. They are stable over time and form the foundation for business architecture.</p>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Business Capabilities Hierarchy&quot;
+        A[Core Business Functions]
+        B[Supporting Functions]
+        C[Management Functions]
+        
+        subgraph &quot;Core Example: Retail&quot;
+            D[Product Management]
+            E[Customer Management]
+            F[Order Management]
+            G[Inventory Management]
+        end
+        
+        subgraph &quot;Supporting Example&quot;
+            H[Human Resources]
+            I[Finance &amp; Accounting]
+            J[IT Services]
+            K[Legal &amp; Compliance]
+        end
+        
+        subgraph &quot;Management Example&quot;
+            L[Strategic Planning]
+            M[Performance Management]
+            N[Risk Management]
+            O[Governance]
+        end
+        
+        A --&gt; D
+        A --&gt; E
+        A --&gt; F
+        A --&gt; G
+        
+        B --&gt; H
+        B --&gt; I
+        B --&gt; J
+        B --&gt; K
+        
+        C --&gt; L
+        C --&gt; M
+        C --&gt; N
+        C --&gt; O
+    end</code></pre>
+<h3 id="capability-mapping-process">Capability Mapping Process</h3>
+<h4 id="capability-identification">1. <strong>Capability Identification</strong></h4>
+<p><strong>Top-Down Approach:</strong> - Start with business strategy - Identify high-level capabilities - Decompose into sub-capabilities - Stop at actionable level (usually 3-4 levels)</p>
+<p><strong>Bottom-Up Approach:</strong> - Start with current processes - Group related activities - Abstract to capabilities - Validate against strategy</p>
+<p><strong>Example Capability Decomposition:</strong></p>
+<pre><code>Customer Management
+├── Customer Acquisition
+│   ├── Lead Generation
+│   ├── Lead Qualification
+│   └── Customer Onboarding
+├── Customer Service
+│   ├── Issue Resolution
+│   ├── Account Management
+│   └── Customer Support
+└── Customer Retention
+    ├── Loyalty Programs
+    ├── Customer Analytics
+    └── Churn Prevention</code></pre>
+<h4 id="capability-assessment">2. <strong>Capability Assessment</strong></h4>
+<p><strong>Maturity Levels:</strong> - <strong>Level 1 - Initial</strong>: Ad hoc, reactive, inconsistent - <strong>Level 2 - Managed</strong>: Some processes defined, locally managed - <strong>Level 3 - Defined</strong>: Standard processes, organization-wide - <strong>Level 4 - Quantitatively Managed</strong>: Measured and controlled - <strong>Level 5 - Optimizing</strong>: Continuous improvement focus</p>
+<p><strong>Assessment Dimensions:</strong> - <strong>People</strong>: Skills, roles, organization - <strong>Process</strong>: Standardization, efficiency, effectiveness - <strong>Technology</strong>: Tools, systems, integration - <strong>Information</strong>: Quality, availability, governance</p>
+<h3 id="capability-heat-maps">Capability Heat Maps</h3>
+<p>Heat maps provide a visual representation of capability performance across multiple dimensions:</p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 21%" />
+<col style="width: 25%" />
+<col style="width: 22%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Current Maturity</th>
+<th>Strategic Importance</th>
+<th>Investment Priority</th>
+<th>Gap Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Customer Onboarding</td>
+<td>🔴 Level 2</td>
+<td>🟢 High</td>
+<td>🟠 Medium</td>
+<td>Large Gap</td>
+</tr>
+<tr>
+<td>Order Processing</td>
+<td>🟡 Level 3</td>
+<td>🟢 High</td>
+<td>🟢 High</td>
+<td>Medium Gap</td>
+</tr>
+<tr>
+<td>Inventory Management</td>
+<td>🟢 Level 4</td>
+<td>🟡 Medium</td>
+<td>🟡 Medium</td>
+<td>Small Gap</td>
+</tr>
+<tr>
+<td>Financial Reporting</td>
+<td>🟢 Level 4</td>
+<td>🟡 Medium</td>
+<td>🔴 Low</td>
+<td>No Gap</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Color Coding:</strong> - 🔴 Red: Needs immediate attention - 🟠 Orange: Requires improvement - 🟡 Yellow: Acceptable but monitor - 🟢 Green: Performing well</p>
+<h2 id="value-stream-mapping">Value Stream Mapping</h2>
+<h3 id="understanding-value-streams">Understanding Value Streams</h3>
+<p>A value stream represents the sequence of activities required to design, produce, and deliver a specific product or service to a customer.</p>
+<pre class="mermaid"><code>graph LR
+    subgraph &quot;Customer Order Value Stream&quot;
+        A[Customer Request] --&gt; B[Order Entry]
+        B --&gt; C[Credit Check]
+        C --&gt; D[Inventory Check]
+        D --&gt; E[Order Fulfillment]
+        E --&gt; F[Shipping]
+        F --&gt; G[Customer Delivery]
+        
+        subgraph &quot;Lead Times&quot;
+            H[5 min]
+            I[2 hours]
+            J[30 min]
+            K[1 day]
+            L[2 days]
+            M[1 day]
+        end
+        
+        B -.-&gt; H
+        C -.-&gt; I
+        D -.-&gt; J
+        E -.-&gt; K
+        F -.-&gt; L
+        G -.-&gt; M
+    end</code></pre>
+<h3 id="value-stream-analysis">Value Stream Analysis</h3>
+<p><strong>Key Metrics:</strong> - <strong>Lead Time</strong>: Total time from request to delivery - <strong>Process Time</strong>: Actual value-add time - <strong>Wait Time</strong>: Time spent waiting between activities - <strong>Touch Time</strong>: Time spent actively working on the request - <strong>Process Efficiency</strong>: Process Time / Lead Time</p>
+<p><strong>Common Issues Identified:</strong> - Handoff delays - Approval bottlenecks - Information gaps - System integration issues - Resource constraints</p>
+<h3 id="digital-value-streams">Digital Value Streams</h3>
+<p>In digital organizations, value streams often include technology components:</p>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Software Development Value Stream&quot;
+        A[Feature Request] --&gt; B[Analysis &amp; Design]
+        B --&gt; C[Development]
+        C --&gt; D[Testing]
+        D --&gt; E[Deployment]
+        E --&gt; F[Monitoring]
+        F --&gt; G[User Feedback]
+        G --&gt; A
+        
+        subgraph &quot;Supporting Capabilities&quot;
+            H[Requirements Management]
+            I[Source Code Management]
+            J[Test Automation]
+            K[Deployment Automation]
+            L[Observability]
+            M[Feedback Collection]
+        end
+        
+        B -.-&gt; H
+        C -.-&gt; I
+        D -.-&gt; J
+        E -.-&gt; K
+        F -.-&gt; L
+        G -.-&gt; M
+    end</code></pre>
+<h2 id="business-process-modeling">Business Process Modeling</h2>
+<h3 id="process-vs.-capability">Process vs. Capability</h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Process</th>
+<th>Capability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Focus</strong></td>
+<td>How work gets done</td>
+<td>What the business does</td>
+</tr>
+<tr>
+<td><strong>Stability</strong></td>
+<td>Changes frequently</td>
+<td>Relatively stable</td>
+</tr>
+<tr>
+<td><strong>View</strong></td>
+<td>Operational</td>
+<td>Strategic</td>
+</tr>
+<tr>
+<td><strong>Level</strong></td>
+<td>Detailed activities</td>
+<td>Outcome-oriented</td>
+</tr>
+<tr>
+<td><strong>Example</strong></td>
+<td>“Submit expense report”</td>
+<td>“Expense management”</td>
+</tr>
+</tbody>
+</table>
+<h3 id="process-modeling-techniques">Process Modeling Techniques</h3>
+<h4 id="bpmn-business-process-model-and-notation">BPMN (Business Process Model and Notation)</h4>
+<pre class="mermaid"><code>graph TD
+    A[Start: Customer Request] --&gt; B{Credit Check Required?}
+    B --&gt;|Yes| C[Perform Credit Check]
+    B --&gt;|No| D[Process Order]
+    C --&gt; E{Credit Approved?}
+    E --&gt;|Yes| D
+    E --&gt;|No| F[Reject Order]
+    D --&gt; G[Ship Product]
+    G --&gt; H[End: Order Complete]
+    F --&gt; I[End: Order Rejected]</code></pre>
+<p><strong>BPMN Elements:</strong> - <strong>Events</strong>: Start, intermediate, end points - <strong>Activities</strong>: Tasks, sub-processes - <strong>Gateways</strong>: Decision points, parallel flows - <strong>Flows</strong>: Sequence flows, message flows - <strong>Artifacts</strong>: Data objects, annotations</p>
+<h4 id="service-oriented-business-architecture-soba">Service-Oriented Business Architecture (SOBA)</h4>
+<p>SOBA aligns business services with IT services:</p>
+<p><strong>Business Service Characteristics:</strong> - Well-defined business outcome - Clear ownership - Measurable value - Technology-independent - Reusable across processes</p>
+<p><strong>Example Business Services:</strong> - Customer Validation - Payment Processing - Inventory Allocation - Shipment Tracking - Invoice Generation</p>
+<h2 id="strategic-planning">Strategic Planning</h2>
+<h3 id="technology-roadmaps">Technology Roadmaps</h3>
+<p>Technology roadmaps align technology evolution with business strategy:</p>
+<pre class="mermaid"><code>gantt
+    title Technology Roadmap Example
+    dateFormat  YYYY-MM-DD
+    section Core Systems
+    Legacy System Migration    :done,    legacy, 2024-01-01,2024-06-30
+    Cloud Platform Deployment :active,  cloud,  2024-04-01, 2024-09-30
+    section Customer Experience
+    Mobile App v2.0           :         mobile, 2024-07-01, 2024-12-31
+    AI Chatbot Integration    :         ai,     2024-10-01, 2025-03-31
+    section Data &amp; Analytics
+    Data Lake Implementation  :         data,   2024-03-01, 2024-08-31
+    Advanced Analytics        :         analytics, 2024-09-01, 2025-06-30</code></pre>
+<p><strong>Roadmap Components:</strong> - <strong>Time Horizon</strong>: Usually 12-36 months - <strong>Business Drivers</strong>: Strategic initiatives, market changes - <strong>Technology Themes</strong>: Major technology focus areas - <strong>Dependencies</strong>: Prerequisites and sequencing - <strong>Milestones</strong>: Key delivery points - <strong>Resources</strong>: Budget and team requirements</p>
+<h3 id="digital-transformation-strategies">Digital Transformation Strategies</h3>
+<h4 id="transformation-patterns">Transformation Patterns</h4>
+<p><strong>Big Bang Approach:</strong> - Replace entire systems - High risk, high reward - Suitable for simple systems - Requires significant resources</p>
+<p><strong>Strangler Fig Pattern:</strong> - Gradually replace system components - Lower risk, incremental value - Maintains business continuity - Longer overall timeline</p>
+<p><strong>API-First Modernization:</strong> - Expose legacy systems via APIs - Enable new channels and integration - Preserve existing investments - Foundation for future modernization</p>
+<h4 id="change-management-strategy">Change Management Strategy</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Kotter&#39;s 8-Step Change Model&quot;
+        A[1. Create Urgency]
+        B[2. Build Coalition]
+        C[3. Develop Vision]
+        D[4. Communicate Vision]
+        E[5. Empower Action]
+        F[6. Generate Short-term Wins]
+        G[7. Sustain Acceleration]
+        H[8. Institute Change]
+        
+        A --&gt; B
+        B --&gt; C
+        C --&gt; D
+        D --&gt; E
+        E --&gt; F
+        F --&gt; G
+        G --&gt; H
+    end</code></pre>
+<p><strong>Change Management Activities:</strong> - Stakeholder analysis and engagement - Communication planning - Training and skill development - Resistance management - Success measurement</p>
+<h3 id="business-it-alignment">Business-IT Alignment</h3>
+<h4 id="alignment-models">Alignment Models</h4>
+<p><strong>Henderson-Venkatraman Model:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Business</th>
+<th>IT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strategy</strong></td>
+<td><strong>Strategy</strong></td>
+</tr>
+<tr>
+<td>Business scope, competencies</td>
+<td>Technology scope, capabilities</td>
+</tr>
+<tr>
+<td><strong>Infrastructure</strong></td>
+<td><strong>Infrastructure</strong></td>
+</tr>
+<tr>
+<td>Organization, processes</td>
+<td>Architecture, processes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Alignment Perspectives:</strong> 1. <strong>Strategy Execution</strong>: IT implements business strategy 2. <strong>Technology Transformation</strong>: IT enables new business strategies 3. <strong>Competitive Potential</strong>: Business leverages IT for advantage 4. <strong>Service Level</strong>: IT provides efficient business services</p>
+<h4 id="alignment-metrics">Alignment Metrics</h4>
+<p><strong>Strategic Alignment:</strong> - Business-IT planning integration - Shared understanding of objectives - Communication effectiveness - Partnership quality</p>
+<p><strong>Operational Alignment:</strong> - Service level achievement - Project success rates - User satisfaction - Cost effectiveness</p>
+<h2 id="investment-prioritization">Investment Prioritization</h2>
+<h3 id="portfolio-management">Portfolio Management</h3>
+<h4 id="investment-categories">Investment Categories</h4>
+<p><strong>Strategic Investments:</strong> - New business capabilities - Competitive differentiation - Long-term positioning - High risk, high reward</p>
+<p><strong>Operational Investments:</strong> - Process improvement - Cost reduction - Risk mitigation - Moderate risk, moderate reward</p>
+<p><strong>Maintenance Investments:</strong> - System updates - Compliance requirements - Technical debt reduction - Low risk, low reward</p>
+<h4 id="prioritization-frameworks">Prioritization Frameworks</h4>
+<p><strong>Business Value vs. Implementation Effort:</strong></p>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Prioritization Matrix&quot;
+        A[High Value&lt;br/&gt;Low Effort&lt;br/&gt;QUICK WINS] 
+        B[High Value&lt;br/&gt;High Effort&lt;br/&gt;MAJOR PROJECTS]
+        C[Low Value&lt;br/&gt;Low Effort&lt;br/&gt;FILL-INS]
+        D[Low Value&lt;br/&gt;High Effort&lt;br/&gt;AVOID]
+        
+        E[Value] --&gt; F[Effort]
+        
+        style A fill:#90EE90
+        style B fill:#FFE4B5
+        style C fill:#E6E6FA
+        style D fill:#FFB6C1
+    end</code></pre>
+<p><strong>Weighted Scoring Model:</strong></p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 23%" />
+<col style="width: 13%" />
+<col style="width: 15%" />
+<col style="width: 20%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr>
+<th>Initiative</th>
+<th>Business Value (40%)</th>
+<th>Risk (20%)</th>
+<th>Effort (25%)</th>
+<th>Strategic Fit (15%)</th>
+<th>Total Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CRM Upgrade</td>
+<td>8 × 0.4 = 3.2</td>
+<td>6 × 0.2 = 1.2</td>
+<td>4 × 0.25 = 1.0</td>
+<td>9 × 0.15 = 1.35</td>
+<td>6.75</td>
+</tr>
+<tr>
+<td>Mobile App</td>
+<td>9 × 0.4 = 3.6</td>
+<td>5 × 0.2 = 1.0</td>
+<td>7 × 0.25 = 1.75</td>
+<td>8 × 0.15 = 1.2</td>
+<td>7.55</td>
+</tr>
+<tr>
+<td>Data Analytics</td>
+<td>7 × 0.4 = 2.8</td>
+<td>4 × 0.2 = 0.8</td>
+<td>6 × 0.25 = 1.5</td>
+<td>9 × 0.15 = 1.35</td>
+<td>6.45</td>
+</tr>
+</tbody>
+</table>
+<h2 id="stakeholder-management">Stakeholder Management</h2>
+<h3 id="stakeholder-analysis">Stakeholder Analysis</h3>
+<h4 id="stakeholder-categories">Stakeholder Categories</h4>
+<p><strong>Primary Stakeholders:</strong> - Business owners/sponsors - End users - Project team members - Executive leadership</p>
+<p><strong>Secondary Stakeholders:</strong> - IT support teams - Compliance/legal - Vendors/partners - External customers</p>
+<p><strong>Key Stakeholders:</strong> - Those with decision authority - Those who control resources - Those impacted by changes - Those who can influence success</p>
+<h4 id="engagement-strategy">Engagement Strategy</h4>
+<p><strong>Power-Interest Grid:</strong></p>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Stakeholder Engagement Matrix&quot;
+        A[High Power&lt;br/&gt;High Interest&lt;br/&gt;MANAGE CLOSELY]
+        B[High Power&lt;br/&gt;Low Interest&lt;br/&gt;KEEP SATISFIED]
+        C[Low Power&lt;br/&gt;High Interest&lt;br/&gt;KEEP INFORMED]
+        D[Low Power&lt;br/&gt;Low Interest&lt;br/&gt;MONITOR]
+        
+        E[Interest] --&gt; F[Power]
+        
+        style A fill:#FF6B6B
+        style B fill:#FFE66D
+        style C fill:#4ECDC4
+        style D fill:#95E1D3
+    end</code></pre>
+<p><strong>Engagement Activities:</strong> - <strong>Manage Closely</strong>: Regular meetings, detailed updates, collaborative decision-making - <strong>Keep Satisfied</strong>: Executive summaries, milestone updates, escalation path - <strong>Keep Informed</strong>: Regular communications, project status, impact assessment - <strong>Monitor</strong>: Basic updates, available for consultation</p>
+<h3 id="communication-planning">Communication Planning</h3>
+<h4 id="communication-matrix">Communication Matrix</h4>
+<table>
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 26%" />
+<col style="width: 15%" />
+<col style="width: 12%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr>
+<th>Stakeholder Group</th>
+<th>Information Needs</th>
+<th>Frequency</th>
+<th>Method</th>
+<th>Responsible</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Executive Sponsors</td>
+<td>Progress, risks, decisions</td>
+<td>Monthly</td>
+<td>Executive dashboard</td>
+<td>Project Manager</td>
+</tr>
+<tr>
+<td>Business Users</td>
+<td>Features, training, timeline</td>
+<td>Bi-weekly</td>
+<td>Newsletters, demos</td>
+<td>Business Analyst</td>
+</tr>
+<tr>
+<td>IT Teams</td>
+<td>Technical specs, dependencies</td>
+<td>Weekly</td>
+<td>Technical reviews</td>
+<td>Solution Architect</td>
+</tr>
+<tr>
+<td>Vendors</td>
+<td>Requirements, contracts</td>
+<td>As needed</td>
+<td>Formal meetings</td>
+<td>Procurement</td>
+</tr>
+</tbody>
+</table>
+<h4 id="message-tailoring">Message Tailoring</h4>
+<p><strong>Executive Level:</strong> - Focus on business value and ROI - Highlight risks and mitigation - Provide summary-level information - Emphasize strategic alignment</p>
+<p><strong>Management Level:</strong> - Focus on operational impact - Highlight resource requirements - Provide detailed timelines - Emphasize process changes</p>
+<p><strong>Operational Level:</strong> - Focus on day-to-day impact - Highlight training needs - Provide detailed functionality - Emphasize user benefits</p>
+<h2 id="risk-assessment">Risk Assessment</h2>
+<h3 id="business-architecture-risks">Business Architecture Risks</h3>
+<h4 id="strategic-risks">Strategic Risks</h4>
+<p><strong>Misalignment Risk:</strong> - Business and IT strategies diverge - Mitigation: Regular alignment reviews, shared governance</p>
+<p><strong>Capability Gap Risk:</strong> - Missing critical business capabilities - Mitigation: Comprehensive capability assessment, investment planning</p>
+<p><strong>Change Resistance Risk:</strong> - Stakeholders resist business changes - Mitigation: Change management, communication, training</p>
+<h4 id="operational-risks">Operational Risks</h4>
+<p><strong>Process Risk:</strong> - Business processes not optimized - Mitigation: Process modeling, continuous improvement</p>
+<p><strong>Information Risk:</strong> - Poor data quality or availability - Mitigation: Data governance, quality management</p>
+<p><strong>Technology Risk:</strong> - Technology doesn’t support business needs - Mitigation: Architecture governance, technology evaluation</p>
+<h3 id="risk-management-framework">Risk Management Framework</h3>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Risk Management Process&quot;
+        A[Risk Identification] --&gt; B[Risk Analysis]
+        B --&gt; C[Risk Evaluation]
+        C --&gt; D[Risk Treatment]
+        D --&gt; E[Risk Monitoring]
+        E --&gt; A
+        
+        subgraph &quot;Risk Treatment Options&quot;
+            F[Accept]
+            G[Avoid]
+            H[Transfer]
+            I[Mitigate]
+        end
+        
+        D --&gt; F
+        D --&gt; G
+        D --&gt; H
+        D --&gt; I
+    end</code></pre>
+<p><strong>Risk Assessment Criteria:</strong> - <strong>Probability</strong>: How likely is the risk to occur? - <strong>Impact</strong>: What is the potential business impact? - <strong>Urgency</strong>: How soon must we address this risk? - <strong>Detectability</strong>: How easily can we identify the risk occurring?</p>
+<h2 id="implementation-guidelines">Implementation Guidelines</h2>
+<h3 id="business-architecture-maturity">Business Architecture Maturity</h3>
+<h4 id="maturity-levels">Maturity Levels</h4>
+<p><strong>Level 1 - Ad Hoc:</strong> - No formal business architecture - Technology-driven decisions - Reactive approach - Limited stakeholder engagement</p>
+<p><strong>Level 2 - Developing:</strong> - Basic capability modeling - Some business-IT alignment - Project-level architecture - Informal governance</p>
+<p><strong>Level 3 - Defined:</strong> - Comprehensive capability model - Formal architecture processes - Enterprise-level view - Established governance</p>
+<p><strong>Level 4 - Managed:</strong> - Metrics-driven approach - Continuous improvement - Mature stakeholder engagement - Value realization focus</p>
+<p><strong>Level 5 - Optimizing:</strong> - Innovation-focused - Predictive capabilities - Ecosystem integration - Adaptive architecture</p>
+<h3 id="getting-started">Getting Started</h3>
+<h4 id="phase-1-foundation-months-1-3">Phase 1: Foundation (Months 1-3)</h4>
+<ul>
+<li>Establish business architecture team</li>
+<li>Define governance framework</li>
+<li>Create initial capability model</li>
+<li>Identify key stakeholders</li>
+</ul>
+<h4 id="phase-2-assessment-months-4-6">Phase 2: Assessment (Months 4-6)</h4>
+<ul>
+<li>Conduct capability assessment</li>
+<li>Map current value streams</li>
+<li>Analyze business processes</li>
+<li>Identify improvement opportunities</li>
+</ul>
+<h4 id="phase-3-planning-months-7-9">Phase 3: Planning (Months 7-9)</h4>
+<ul>
+<li>Develop target state vision</li>
+<li>Create transformation roadmap</li>
+<li>Prioritize investments</li>
+<li>Plan change management</li>
+</ul>
+<h4 id="phase-4-implementation-months-10">Phase 4: Implementation (Months 10+)</h4>
+<ul>
+<li>Execute transformation initiatives</li>
+<li>Monitor progress and value</li>
+<li>Continuously refine architecture</li>
+<li>Expand maturity</li>
+</ul>
+<h2 id="tools-and-resources">Tools and Resources</h2>
+<h3 id="business-architecture-tools">Business Architecture Tools</h3>
+<p><strong>Enterprise Tools:</strong> - BiZZdesign Enterprise Studio - Software AG ARIS - Sparx Systems Enterprise Architect - IBM Rational System Architect</p>
+<p><strong>Collaboration Tools:</strong> - Lucidchart - Draw.io (now diagrams.net) - Microsoft Visio - Miro/Mural</p>
+<p><strong>Specialized Tools:</strong> - Business Process Management (BPM) suites - Enterprise Portfolio Management tools - Strategy execution platforms - Value stream mapping tools</p>
+<h3 id="frameworks-and-standards">Frameworks and Standards</h3>
+<p><strong>TOGAF (The Open Group Architecture Framework):</strong> - Business Architecture domain - ADM (Architecture Development Method) - Content framework and metamodel</p>
+<p><strong>Zachman Framework:</strong> - Business perspective (row 2) - Focus on business motivation and rules</p>
+<p><strong>Business Architecture Guild:</strong> - BIZBOK (Business Architecture Body of Knowledge) - Common standards and practices</p>
+<h2 id="related-topics">Related Topics</h2>
+<ul>
+<li><a href="solution-architecture-fundamentals.html">Solution Architecture Fundamentals</a> - Core architecture principles</li>
+<li><a href="architecture-governance.html">Architecture Governance</a> - Governance frameworks and processes</li>
+<li><a href="technical-architecture.html">Technical Architecture</a> - Technical architecture patterns</li>
+<li><a href="../11-proyecto/career.html">Career Guide</a> - Business architecture career paths</li>
+<li><a href="../02-patrones/ai-architecture-patterns.html">AI Architecture</a> - Business considerations for AI</li>
+</ul>
+<hr />
+<p><em>Business architecture is about understanding the business deeply before proposing technology solutions. It’s the foundation that ensures your technical architecture actually serves business needs rather than just implementing technology for its own sake.</em></p>
+<button class="leido-btn" type="button" data-leido-id="clase/01-fundamentos/business-architecture.html">Marcar como leída</button><div class="paginacion"><a href="requirements-analysis.html"><span class="et">← Anterior</span>Análisis de requisitos</a><a class="sig" href="estimation-techniques.html"><span class="et">Siguiente →</span>Estimation Techniques</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

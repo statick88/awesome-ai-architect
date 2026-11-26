@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quality Attributes · M02 Patrones y estilos arquitectónicos</title>
+<meta name="description" content="&gt; 📚 Part of the Awesome AI Architect../README.md knowledge base - Master quality attributes and their impact on solution architecture design decisions">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Quality Attributes · M02 Patrones y estilos arquitectónicos">
+<meta property="og:description" content="&gt; 📚 Part of the Awesome AI Architect../README.md knowledge base - Master quality attributes and their impact on solution architecture design decisions">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+<script src="../../assets/mermaid.min.js" defer></script>
+</head>
+<body data-pagina="clase/02-patrones/quality-attributes.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#overview">Overview</a></li><li class="h2"><a href="#quality-attribute-categories">Quality Attribute Categories</a></li><li class="h3"><a href="#performance-efficiency">Performance Efficiency</a></li><li class="h3"><a href="#reliability">Reliability</a></li><li class="h3"><a href="#security">Security</a></li><li class="h3"><a href="#usability">Usability</a></li><li class="h3"><a href="#maintainability">Maintainability</a></li><li class="h3"><a href="#scalability">Scalability</a></li><li class="h2"><a href="#quality-attribute-scenarios">Quality Attribute Scenarios</a></li><li class="h3"><a href="#sei-scenario-format">SEI Scenario Format</a></li><li class="h3"><a href="#scenario-components">Scenario Components</a></li><li class="h3"><a href="#example-scenarios">Example Scenarios</a></li><li class="h2"><a href="#quality-attribute-tactics">Quality Attribute Tactics</a></li><li class="h3"><a href="#what-are-tactics">What Are Tactics?</a></li><li class="h3"><a href="#tactics-vs.-patterns">Tactics vs. Patterns</a></li><li class="h3"><a href="#common-tactics-by-quality-attribute">Common Tactics by Quality Attribute</a></li><li class="h2"><a href="#quality-attribute-tradeoffs">Quality Attribute Tradeoffs</a></li><li class="h3"><a href="#understanding-tradeoffs">Understanding Tradeoffs</a></li><li class="h3"><a href="#common-tradeoff-relationships">Common Tradeoff Relationships</a></li><li class="h3"><a href="#tradeoff-analysis-framework">Tradeoff Analysis Framework</a></li><li class="h2"><a href="#quality-attribute-measurement">Quality Attribute Measurement</a></li><li class="h3"><a href="#measurement-approaches">Measurement Approaches</a></li><li class="h3"><a href="#measurement-challenges">Measurement Challenges</a></li><li class="h2"><a href="#quality-attribute-testing">Quality Attribute Testing</a></li><li class="h3"><a href="#testing-strategies">Testing Strategies</a></li><li class="h2"><a href="#quality-attribute-patterns">Quality Attribute Patterns</a></li><li class="h3"><a href="#common-architectural-patterns-for-quality-attributes">Common Architectural Patterns for Quality Attributes</a></li><li class="h2"><a href="#best-practices">Best Practices</a></li><li class="h3"><a href="#start-early">1. Start Early</a></li><li class="h3"><a href="#make-them-measurable">2. Make Them Measurable</a></li><li class="h3"><a href="#consider-tradeoffs">3. Consider Tradeoffs</a></li><li class="h3"><a href="#involve-stakeholders">4. Involve Stakeholders</a></li><li class="h3"><a href="#test-continuously">5. Test Continuously</a></li><li class="h3"><a href="#monitor-in-production">6. Monitor in Production</a></li><li class="h3"><a href="#document-decisions">7. Document Decisions</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h3"><a href="#ignoring-non-functional-requirements">1. Ignoring Non-Functional Requirements</a></li><li class="h3"><a href="#vague-quality-requirements">2. Vague Quality Requirements</a></li><li class="h3"><a href="#not-considering-tradeoffs">3. Not Considering Tradeoffs</a></li><li class="h3"><a href="#testing-too-late">4. Testing Too Late</a></li><li class="h3"><a href="#one-size-fits-all-approach">5. One-Size-Fits-All Approach</a></li><li class="h2"><a href="#conclusion">Conclusion</a></li><li class="h2"><a href="#references">References</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M02 Patrones y estilos arquitectónicos</a><span>/</span><span>Quality Attributes</span></div><p class="tipo-contenido">lectura original</p><h1 id="quality-attributes">Quality Attributes</h1>
+<blockquote>
+<p><strong>📚 Part of the <a href="../00-panorama/indice--raiz.html">Awesome AI Architect</a> knowledge base</strong> - Master quality attributes and their impact on solution architecture design decisions</p>
+</blockquote>
+<figure>
+<img src="../../img/sa/quality-attributes.png" alt="Quality Attributes" />
+<figcaption aria-hidden="true">Quality Attributes</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<p><strong>Quality Attributes are the non-functional requirements that determine how well a system performs its functions.</strong> They are the primary drivers of architectural decisions and often represent the most critical aspects of system success. Unlike functional requirements that define what the system does, quality attributes define how well it does it.</p>
+<p><strong>Key takeaway:</strong> Quality attributes are the real differentiators between good and great systems—they’re what users notice when everything works seamlessly, and what they complain about when it doesn’t.</p>
+<h2 id="overview">Overview</h2>
+<p>Quality Attributes (QAs) are measurable or testable properties of a system that indicate how well the system satisfies stakeholder needs. They represent the “ilities” of software systems—performance, reliability, security, usability, and more. These attributes are crucial because they often determine the success or failure of a system, even when all functional requirements are met.</p>
+<h2 id="quality-attribute-categories">Quality Attribute Categories</h2>
+<h3 id="performance-efficiency">Performance Efficiency</h3>
+<p>Performance efficiency measures how well a system performs relative to the resources used under specific conditions.</p>
+<p><strong>Key Sub-characteristics:</strong> - <strong>Time Behavior</strong>: Response times, processing speed, throughput - <strong>Resource Utilization</strong>: CPU, memory, network, storage usage - <strong>Capacity</strong>: Maximum load the system can handle</p>
+<p><strong>Common Performance Scenarios:</strong></p>
+<pre><code>When a user submits a search request under normal load conditions,
+the search system shall return results within 2 seconds
+for 95% of requests with 1000 concurrent users.</code></pre>
+<p><strong>Performance Tactics:</strong> - <strong>Control Resource Demand</strong>: Reduce computational overhead, manage event rate, control sampling frequency - <strong>Manage Resources</strong>: Increase resources, introduce concurrency, maintain multiple copies of computations - <strong>Control Resource Usage</strong>: Bound execution times, bound queue sizes, bound resources used</p>
+<h3 id="reliability">Reliability</h3>
+<p>Reliability refers to the degree to which a system performs its specified functions under specific conditions for a specified period.</p>
+<p><strong>Key Sub-characteristics:</strong> - <strong>Maturity</strong>: Absence of failures due to faults in the software - <strong>Availability</strong>: System is operational and accessible when required - <strong>Fault Tolerance</strong>: System continues operating despite component failures - <strong>Recoverability</strong>: System can restore to a consistent state after failure</p>
+<p><strong>Reliability Tactics:</strong> - <strong>Fault Prevention</strong>: Remove from service, transactions, predictive model - <strong>Fault Detection</strong>: Ping/echo, heartbeat, exception, voting, checksums - <strong>Fault Recovery</strong>: Active redundancy, passive redundancy, spare, rollback, retry</p>
+<h3 id="security">Security</h3>
+<p>Security refers to the degree to which a product or system protects information and data to ensure only authorized persons or systems have appropriate access.</p>
+<p><strong>Key Sub-characteristics:</strong> - <strong>Confidentiality</strong>: Data is accessible only to authorized users - <strong>Integrity</strong>: Data cannot be modified without authorization - <strong>Non-repudiation</strong>: Actions cannot be denied by the user - <strong>Accountability</strong>: Actions can be traced to users - <strong>Authenticity</strong>: Users and systems are who they claim to be</p>
+<p><strong>Security Tactics:</strong> - <strong>Detect Attacks</strong>: Intrusion detection, service denial detection, message integrity checking - <strong>Resist Attacks</strong>: Authenticate actors, authorize actors, encrypt data, limit exposure - <strong>React to Attacks</strong>: Revoke access, lock computer, inform actors - <strong>Recover from Attacks</strong>: Maintain audit trail, restore system state</p>
+<h3 id="usability">Usability</h3>
+<p>Usability indicates how well users can use a product or system to effectively, efficiently, and satisfactorily achieve specific goals.</p>
+<p><strong>Key Sub-characteristics:</strong> - <strong>Appropriateness</strong>: System is suitable for the task - <strong>Recognizability</strong>: Users can recognize what the system does - <strong>Learnability</strong>: Users can learn to use the system - <strong>Operability</strong>: Users can control the system - <strong>User Error Protection</strong>: System prevents user errors - <strong>User Interface Aesthetics</strong>: Interface is visually appealing - <strong>Accessibility</strong>: System is usable by people with disabilities</p>
+<p><strong>Usability Tactics:</strong> - <strong>Support User Initiative</strong>: Cancel, undo, aggregate, multiple views - <strong>Support System Initiative</strong>: Maintain task model, maintain user model, maintain system model</p>
+<h3 id="maintainability">Maintainability</h3>
+<p>Maintainability is the degree of effectiveness and efficiency with which a product or system can be modified to improve, correct, or adapt to changes.</p>
+<p><strong>Key Sub-characteristics:</strong> - <strong>Modularity</strong>: System is composed of discrete components - <strong>Reusability</strong>: Components can be used in multiple contexts - <strong>Analysability</strong>: System can be analyzed for problems - <strong>Modifiability</strong>: System can be changed easily - <strong>Testability</strong>: System can be tested effectively</p>
+<p><strong>Maintainability Tactics:</strong> - <strong>Localize Changes</strong>: Semantic coherence, anticipate expected changes, generalize module, limit possible options - <strong>Prevent Ripple Effects</strong>: Hide information, maintain existing interfaces, restrict communication paths, use an intermediary - <strong>Defer Binding Time</strong>: Runtime registration, configuration files, polymorphism, component replacement</p>
+<h3 id="scalability">Scalability</h3>
+<p>Scalability is the system’s ability to handle increased load by adding resources.</p>
+<p><strong>Types of Scalability:</strong> - <strong>Horizontal Scaling</strong>: Adding more servers/nodes - <strong>Vertical Scaling</strong>: Adding more power to existing servers - <strong>Elastic Scaling</strong>: Automatic scaling based on demand</p>
+<p><strong>Scalability Tactics:</strong> - <strong>Distribute Load</strong>: Load balancing, workload distribution - <strong>Replicate Data</strong>: Data replication, caching - <strong>Partition Data</strong>: Functional partitioning, data partitioning</p>
+<h2 id="quality-attribute-scenarios">Quality Attribute Scenarios</h2>
+<h3 id="sei-scenario-format">SEI Scenario Format</h3>
+<p>Quality attribute scenarios provide a structured way to specify non-functional requirements:</p>
+<pre><code>When &lt;source&gt; &lt;stimulus&gt; under &lt;environment&gt;,
+the &lt;artifact&gt; shall &lt;response&gt; within &lt;response measure&gt;</code></pre>
+<h3 id="scenario-components">Scenario Components</h3>
+<ol type="1">
+<li><strong>Source</strong>: Who or what generates the stimulus</li>
+<li><strong>Stimulus</strong>: What triggers the scenario</li>
+<li><strong>Environment</strong>: System conditions when stimulus occurs</li>
+<li><strong>Artifact</strong>: What part of the system is affected</li>
+<li><strong>Response</strong>: How the system should respond</li>
+<li><strong>Response Measure</strong>: How to measure success</li>
+</ol>
+<h3 id="example-scenarios">Example Scenarios</h3>
+<h4 id="performance-scenario">Performance Scenario</h4>
+<pre><code>When a user submits a search request under normal load conditions,
+the search system shall return results within 2 seconds
+for 95% of requests with 1000 concurrent users.</code></pre>
+<h4 id="availability-scenario">Availability Scenario</h4>
+<pre><code>When a server fails under normal operations,
+the system shall continue processing requests
+within 30 seconds with 99.9% availability.</code></pre>
+<h4 id="security-scenario">Security Scenario</h4>
+<pre><code>When an unauthorized user attempts to access sensitive data
+under normal operations,
+the system shall deny access and log the attempt
+within 1 second with 100% accuracy.</code></pre>
+<h2 id="quality-attribute-tactics">Quality Attribute Tactics</h2>
+<h3 id="what-are-tactics">What Are Tactics?</h3>
+<p>Tactics are design decisions that influence the achievement of a quality attribute response. They directly affect the system’s response to some stimulus and provide a means to achieve quality attribute requirements.</p>
+<h3 id="tactics-vs.-patterns">Tactics vs. Patterns</h3>
+<ul>
+<li><strong>Tactics</strong>: Focus on a single quality attribute</li>
+<li><strong>Patterns</strong>: Address multiple quality attributes with inherent tradeoffs</li>
+</ul>
+<h3 id="common-tactics-by-quality-attribute">Common Tactics by Quality Attribute</h3>
+<h4 id="performance-tactics">Performance Tactics</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Performance Tactics&quot;
+        A[Control Resource Demand]
+        B[Manage Resources]
+        C[Control Resource Usage]
+        
+        A --&gt; A1[Reduce Computational Overhead]
+        A --&gt; A2[Manage Event Rate]
+        A --&gt; A3[Control Sampling Frequency]
+        
+        B --&gt; B1[Increase Resources]
+        B --&gt; B2[Introduce Concurrency]
+        B --&gt; B3[Maintain Multiple Copies]
+        
+        C --&gt; C1[Bound Execution Times]
+        C --&gt; C2[Bound Queue Sizes]
+        C --&gt; C3[Bound Resource Usage]
+    end</code></pre>
+<h4 id="reliability-tactics">Reliability Tactics</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Reliability Tactics&quot;
+        A[Fault Prevention]
+        B[Fault Detection]
+        C[Fault Recovery]
+        
+        A --&gt; A1[Remove from Service]
+        A --&gt; A2[Transactions]
+        A --&gt; A3[Predictive Model]
+        
+        B --&gt; B1[Ping/Echo]
+        B --&gt; B2[Heartbeat]
+        B --&gt; B3[Exception Handling]
+        
+        C --&gt; C1[Active Redundancy]
+        C --&gt; C2[Passive Redundancy]
+        C --&gt; C3[Rollback]
+    end</code></pre>
+<h2 id="quality-attribute-tradeoffs">Quality Attribute Tradeoffs</h2>
+<h3 id="understanding-tradeoffs">Understanding Tradeoffs</h3>
+<p>Quality attributes are interconnected and never exist in isolation. Achieving excellence in one quality attribute often comes at the cost of another.</p>
+<h3 id="common-tradeoff-relationships">Common Tradeoff Relationships</h3>
+<h4 id="performance-vs.-security">Performance vs. Security</h4>
+<ul>
+<li><strong>Positive</strong>: Caching can improve both performance and security</li>
+<li><strong>Negative</strong>: Encryption adds computational overhead</li>
+</ul>
+<h4 id="performance-vs.-maintainability">Performance vs. Maintainability</h4>
+<ul>
+<li><strong>Positive</strong>: Good modularity can improve both</li>
+<li><strong>Negative</strong>: Optimizations can reduce code clarity</li>
+</ul>
+<h4 id="availability-vs.-performance">Availability vs. Performance</h4>
+<ul>
+<li><strong>Positive</strong>: Load balancing improves both</li>
+<li><strong>Negative</strong>: Redundancy adds overhead</li>
+</ul>
+<h4 id="security-vs.-usability">Security vs. Usability</h4>
+<ul>
+<li><strong>Positive</strong>: Single sign-on improves both</li>
+<li><strong>Negative</strong>: Complex authentication reduces usability</li>
+</ul>
+<h3 id="tradeoff-analysis-framework">Tradeoff Analysis Framework</h3>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Tradeoff Analysis Process&quot;
+        A[Identify Conflicting QAs]
+        B[Analyze Impact of Each Option]
+        C[Consider Stakeholder Priorities]
+        D[Evaluate Business Context]
+        E[Make Informed Decision]
+        F[Document Rationale]
+    end
+    
+    A --&gt; B
+    B --&gt; C
+    C --&gt; D
+    D --&gt; E
+    E --&gt; F</code></pre>
+<h2 id="quality-attribute-measurement">Quality Attribute Measurement</h2>
+<h3 id="measurement-approaches">Measurement Approaches</h3>
+<h4 id="quantitative-measures">Quantitative Measures</h4>
+<ul>
+<li><strong>Performance</strong>: Response time, throughput, resource utilization</li>
+<li><strong>Reliability</strong>: MTBF, MTTR, availability percentage</li>
+<li><strong>Security</strong>: Number of security incidents, time to detect breaches</li>
+</ul>
+<h4 id="qualitative-measures">Qualitative Measures</h4>
+<ul>
+<li><strong>Usability</strong>: User satisfaction surveys, task completion rates</li>
+<li><strong>Maintainability</strong>: Code complexity metrics, change impact analysis</li>
+<li><strong>Scalability</strong>: Load testing results, resource scaling efficiency</li>
+</ul>
+<h3 id="measurement-challenges">Measurement Challenges</h3>
+<ol type="1">
+<li><strong>Interdependencies</strong>: Quality attributes affect each other</li>
+<li><strong>Context Dependency</strong>: Measures vary by application domain</li>
+<li><strong>Stakeholder Differences</strong>: Different stakeholders value different attributes</li>
+<li><strong>Dynamic Nature</strong>: Quality attributes change over time</li>
+</ol>
+<h2 id="quality-attribute-testing">Quality Attribute Testing</h2>
+<h3 id="testing-strategies">Testing Strategies</h3>
+<h4 id="performance-testing">Performance Testing</h4>
+<ul>
+<li><strong>Load Testing</strong>: Normal expected load</li>
+<li><strong>Stress Testing</strong>: Beyond normal capacity</li>
+<li><strong>Volume Testing</strong>: Large amounts of data</li>
+<li><strong>Spike Testing</strong>: Sudden load increases</li>
+</ul>
+<h4 id="security-testing">Security Testing</h4>
+<ul>
+<li><strong>Penetration Testing</strong>: Simulated attacks</li>
+<li><strong>Vulnerability Scanning</strong>: Automated security checks</li>
+<li><strong>Code Review</strong>: Security-focused code analysis</li>
+<li><strong>Compliance Testing</strong>: Regulatory requirement validation</li>
+</ul>
+<h4 id="usability-testing">Usability Testing</h4>
+<ul>
+<li><strong>User Testing</strong>: Real users performing tasks</li>
+<li><strong>A/B Testing</strong>: Comparing different interfaces</li>
+<li><strong>Accessibility Testing</strong>: Compliance with accessibility standards</li>
+<li><strong>Heuristic Evaluation</strong>: Expert review against usability principles</li>
+</ul>
+<h2 id="quality-attribute-patterns">Quality Attribute Patterns</h2>
+<h3 id="common-architectural-patterns-for-quality-attributes">Common Architectural Patterns for Quality Attributes</h3>
+<h4 id="performance-patterns">Performance Patterns</h4>
+<ul>
+<li><strong>Caching</strong>: Improve response times</li>
+<li><strong>Load Balancing</strong>: Distribute load across servers</li>
+<li><strong>Connection Pooling</strong>: Reuse database connections</li>
+<li><strong>Asynchronous Processing</strong>: Non-blocking operations</li>
+</ul>
+<h4 id="reliability-patterns">Reliability Patterns</h4>
+<ul>
+<li><strong>Circuit Breaker</strong>: Prevent cascade failures</li>
+<li><strong>Retry</strong>: Handle transient failures</li>
+<li><strong>Bulkhead</strong>: Isolate failures</li>
+<li><strong>Health Checks</strong>: Monitor system health</li>
+</ul>
+<h4 id="security-patterns">Security Patterns</h4>
+<ul>
+<li><strong>Authentication</strong>: Verify user identity</li>
+<li><strong>Authorization</strong>: Control access to resources</li>
+<li><strong>Encryption</strong>: Protect data confidentiality</li>
+<li><strong>Audit Logging</strong>: Track system activities</li>
+</ul>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="start-early">1. Start Early</h3>
+<p>Address quality attributes from the beginning of the design process, not as an afterthought.</p>
+<h3 id="make-them-measurable">2. Make Them Measurable</h3>
+<p>Use quality attribute scenarios to make requirements specific and testable.</p>
+<h3 id="consider-tradeoffs">3. Consider Tradeoffs</h3>
+<p>Explicitly analyze and document tradeoffs between different quality attributes.</p>
+<h3 id="involve-stakeholders">4. Involve Stakeholders</h3>
+<p>Ensure all stakeholders understand the importance of quality attributes.</p>
+<h3 id="test-continuously">5. Test Continuously</h3>
+<p>Implement continuous testing for quality attributes throughout development.</p>
+<h3 id="monitor-in-production">6. Monitor in Production</h3>
+<p>Track quality attribute performance in production environments.</p>
+<h3 id="document-decisions">7. Document Decisions</h3>
+<p>Record architectural decisions related to quality attributes and their rationale.</p>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<h3 id="ignoring-non-functional-requirements">1. Ignoring Non-Functional Requirements</h3>
+<p>Focusing only on functional requirements leads to systems that work but don’t meet quality expectations.</p>
+<h3 id="vague-quality-requirements">2. Vague Quality Requirements</h3>
+<p>Requirements like “system should be fast” are not actionable or measurable.</p>
+<h3 id="not-considering-tradeoffs">3. Not Considering Tradeoffs</h3>
+<p>Failing to analyze tradeoffs between quality attributes leads to suboptimal designs.</p>
+<h3 id="testing-too-late">4. Testing Too Late</h3>
+<p>Waiting until the end to test quality attributes makes fixes expensive and difficult.</p>
+<h3 id="one-size-fits-all-approach">5. One-Size-Fits-All Approach</h3>
+<p>Different systems have different quality attribute priorities.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Quality attributes are the foundation of successful solution architecture. They determine how well a system performs its functions and often represent the difference between a good system and a great one. By understanding the different types of quality attributes, using structured scenarios to specify them, and carefully considering tradeoffs, architects can design systems that truly meet stakeholder needs.</p>
+<p>Remember: Quality attributes are not optional—they’re essential. Invest the time to understand them, specify them properly, and design for them from the start. Your users will thank you, and your systems will be more successful.</p>
+<hr />
+<h2 id="references">References</h2>
+<ul>
+<li>Software Engineering Institute (SEI) - Quality Attribute Scenarios</li>
+<li>“Software Architecture in Practice” by Len Bass, Paul Clements, and Rick Kazman</li>
+<li>ISO/IEC 25010 - Software Quality Model</li>
+<li>“Designing Software Architectures” by Humberto Cervantes and Rick Kazman</li>
+<li>“Patterns of Enterprise Application Architecture” by Martin Fowler</li>
+<li>“Building Microservices” by Sam Newman</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/02-patrones/quality-attributes.html">Marcar como leída</button><div class="paginacion"><a href="clean-architecture.html"><span class="et">← Anterior</span>Clean Architecture</a><a class="sig" href="architecture-decision-records.html"><span class="et">Siguiente →</span>Architecture Decision Records (ADRs)</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

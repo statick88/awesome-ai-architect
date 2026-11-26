@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Agent Coding Workflows · M08 SDD y desarrollo asistido por IA</title>
+<meta name="description" content="Coordinate specialized AI agents with explicit handoffs, phase gates, and human decisions">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Multi-Agent Coding Workflows · M08 SDD y desarrollo asistido por IA">
+<meta property="og:description" content="Coordinate specialized AI agents with explicit handoffs, phase gates, and human decisions">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+<script src="../../assets/mermaid.min.js" defer></script>
+</head>
+<body data-pagina="clase/08-sdd/multi-agent-coding-workflows.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#quickstart-do-this-now">Quickstart (Do this now)</a></li><li class="h2"><a href="#the-idea-slightly-deeper">The Idea (Slightly deeper)</a></li><li class="h2"><a href="#deep-dive">Deep Dive</a></li><li class="h2"><a href="#core-skills">Core Skills</a></li><li class="h2"><a href="#when-to-use-this">When to Use This</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h2"><a href="#resources-links">Resources &amp;amp; Links</a></li><li class="h2"><a href="#next-steps">Next Steps</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M08 SDD y desarrollo asistido por IA</a><span>/</span><span>Multi-Agent Coding Workflows</span></div><p class="tipo-contenido">lectura original</p><h1 id="multi-agent-coding-workflows">Multi-Agent Coding Workflows</h1>
+<blockquote>
+<p>Specialize agents by responsibility, then make every handoff visible and reviewable.</p>
+</blockquote>
+<figure>
+<img src="../../img/multi-agent-coding-workflows.png" alt="Multi-agent coding workflows" />
+<figcaption aria-hidden="true">Multi-agent coding workflows</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li>Use multiple agents only when they need distinct goals, context, tools, policies, or evaluation criteria.</li>
+<li>Assign one clear responsibility per agent and exchange file-based artifacts instead of copying long outputs through prompts.</li>
+<li>Put humans at critical decision points: root cause, plan approval, security, release, and irreversible actions.</li>
+</ul>
+<h2 id="quickstart-do-this-now">Quickstart (Do this now)</h2>
+<ol type="1">
+<li>Choose one workflow, such as defect triage, and map its evidence and decision points.</li>
+<li>Split it into narrow roles: researcher, verifier, planner, implementer, and reviewer.</li>
+<li>Define a file artifact for every handoff, for example <code>research.md</code> or <code>implementation-plan.md</code>.</li>
+<li>Add a human checkpoint before planning and before implementation.</li>
+<li>Measure whether the workflow reduces cycle time <em>and</em> improves defect escape rate.</li>
+</ol>
+<h2 id="the-idea-slightly-deeper">The Idea (Slightly deeper)</h2>
+<p>Multi-agent systems are orchestration systems, not a way to multiply unverified guesses. A good workflow uses explicit state, bounded tool access, file-based artifacts, and sequential phase gates. The controller should coordinate, review evidence, and route work; it need not write every line of code.</p>
+<p>The architect–editor pattern is a useful default: use a capable planner to investigate and design, then give a focused implementation agent an approved artifact. This protects expensive reasoning time and prevents implementation from silently redefining requirements.</p>
+<h2 id="deep-dive">Deep Dive</h2>
+<pre class="mermaid"><code>flowchart LR
+  A[Bug report or feature spec] --&gt; B[Research agent]
+  B --&gt; C[Verifier]
+  C --&gt; D{Human: evidence correct?}
+  D -- Yes --&gt; E[Planner]
+  E --&gt; F{Human: plan approved?}
+  F -- Yes --&gt; G[Implementer]
+  G --&gt; H[Tests + reviewer]
+  D -- No --&gt; B
+  F -- No --&gt; E</code></pre>
+<p>Use a multi-agent pattern only when specialization earns its coordination cost. <strong>Prompt chaining</strong> fits linear work; <strong>routing</strong> sends tasks to a specialist; <strong>parallelization</strong> helps independent research; <strong>orchestrator–workers</strong> fits dynamic work allocation; <strong>evaluator–optimizer</strong> improves bounded artifacts through a feedback loop. For simple step decomposition, a normal workflow or function is usually clearer.</p>
+<h2 id="core-skills">Core Skills</h2>
+<ul>
+<li><strong>Role design</strong>: one responsibility, purpose-built context, and specific output for each agent.</li>
+<li><strong>Artifact handoffs</strong>: durable files for research, decisions, plans, and test evidence.</li>
+<li><strong>Checkpoint design</strong>: human approval where incorrect work would be costly or irreversible.</li>
+<li><strong>Workflow evaluation</strong>: assess end-to-end outcome, not agent activity volume.</li>
+</ul>
+<h2 id="when-to-use-this">When to Use This</h2>
+<ul>
+<li><strong>Use when</strong>: a task combines investigation, planning, implementation, and independent verification.</li>
+<li><strong>Use when</strong>: specialist contexts or policies differ—such as security review versus documentation.</li>
+<li><strong>Do not use when</strong>: one bounded edit can be completed and tested by a single agent or developer.</li>
+</ul>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<ul>
+<li><strong>Too many agents</strong>: coordination overhead can erase speed gains.</li>
+<li><strong>Role overlap</strong>: define the artifact and decision rights for each role.</li>
+<li><strong>Prompt-pasted handoffs</strong>: files are cheaper to reference and easier to audit.</li>
+<li><strong>No stopping rule</strong>: enforce iteration, step, cost, and time limits.</li>
+</ul>
+<h2 id="resources-links">Resources &amp; Links</h2>
+<ul>
+<li><strong><a href="https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-custom-agents">GitHub Copilot custom agents</a></strong> — specialized agent profiles for recurring work.</li>
+<li><strong><a href="https://code.claude.com/docs/en/sub-agents">Claude Code subagents</a></strong> — isolated specialist subagents and context control.</li>
+<li><strong><a href="https://langchain-ai.github.io/langgraph/concepts/multi_agent/">LangGraph multi-agent concepts</a></strong> — orchestration patterns and trade-offs.</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li>Connect agents safely through <a href="../07-skills-mcp/model-context-protocol.html">Model Context Protocol</a>.</li>
+<li>Bring the architecture controls together in <a href="../07-skills-mcp/agentic-systems-architecture.html">Agentic Systems Architecture &amp; Frameworks</a>.</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/08-sdd/multi-agent-coding-workflows.html">Marcar como leída</button><div class="paginacion"><a href="secure-model-selection-and-skills.html"><span class="et">← Anterior</span>Secure Model Selection, Privacy &amp; AI Skills</a><a class="sig" href="../09-infraestructura/indice.html"><span class="et">Siguiente →</span>Módulo 09 · Infraestructura y escalabilidad</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

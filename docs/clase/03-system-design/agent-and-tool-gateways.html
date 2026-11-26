@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent &amp; Tool Gateways · M03 System Design y sistemas distribuidos</title>
+<meta name="description" content="A single governed choke point for agent tool access: authentication, policy, rate limits, approvals, and audit">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Agent &amp; Tool Gateways · M03 System Design y sistemas distribuidos">
+<meta property="og:description" content="A single governed choke point for agent tool access: authentication, policy, rate limits, approvals, and audit">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/03-system-design/agent-and-tool-gateways.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#quickstart-do-this-now">Quickstart (Do this now)</a></li><li class="h2"><a href="#the-idea-slightly-deeper">The Idea (Slightly deeper)</a></li><li class="h2"><a href="#diagram">Diagram</a></li><li class="h2"><a href="#key-concepts">Key Concepts</a></li><li class="h2"><a href="#when-to-use-this">When to Use This</a></li><li class="h2"><a href="#real-world-examples">Real-World Examples</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h2"><a href="#deep-dives-why-its-awesome">Deep Dives &amp;amp; “Why it’s awesome”</a></li><li class="h2"><a href="#next-steps">Next Steps</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M03 System Design y sistemas distribuidos</a><span>/</span><span>Agent &amp; Tool Gateways</span></div><p class="tipo-contenido">lectura original</p><h1 id="agent-tool-gateways">Agent &amp; Tool Gateways</h1>
+<blockquote>
+<p>Put one governed gate between agents and the tools they use, so every action is authenticated, authorized, limited, and logged - no matter which agent or framework asks.</p>
+</blockquote>
+<figure>
+<img src="../../img/system-design/agent-and-tool-gateways.png" alt="agent and tool gateways" />
+<figcaption aria-hidden="true">agent and tool gateways</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li><strong>A tool gateway</strong> is like airport security for agent actions - every request passes one checkpoint before reaching the gate.</li>
+<li><strong>Tool allowlists</strong> are like a restaurant menu - agents can only order what is listed, not walk into the pantry.</li>
+<li><strong>Policy and approvals</strong> are like a manager’s signature on large purchases - routine actions flow, risky ones wait for a human.</li>
+<li><strong>Audit trails</strong> are like security camera footage - when something goes wrong, you can replay exactly who did what.</li>
+</ul>
+<h2 id="quickstart-do-this-now">Quickstart (Do this now)</h2>
+<ol type="1">
+<li><strong>Inventory tools</strong>: List every API, database, and MCP server agents can reach today, with read/write classification</li>
+<li><strong>Route through one gateway</strong>: Make agents call tools only via a proxy that you control</li>
+<li><strong>Define per-agent allowlists</strong>: Grant each agent the minimum tools, scopes, and argument ranges it needs</li>
+<li><strong>Add approval for risky actions</strong>: Require human confirmation for writes, spend, deletes, and external messages</li>
+<li><strong>Log and meter</strong>: Record every call with identity, arguments, result, latency, and cost</li>
+</ol>
+<h2 id="the-idea-slightly-deeper">The Idea (Slightly deeper)</h2>
+<p>Agents turn text into side effects. Without a gateway, each agent embeds credentials, calls APIs directly, and invents its own safeguards - producing inconsistent controls and an unauditable sprawl. A <strong>tool gateway</strong> (often an MCP gateway or API gateway extended for agents) centralizes cross-cutting concerns so tool owners and security teams enforce them once.</p>
+<p>The gateway sits between the <strong>agent runtime</strong> and <strong>tool servers</strong>. On each call it does five things. <strong>Identify</strong>: verify the agent and the end user it acts for (see authentication and delegation). <strong>Authorize</strong>: check the tool, action, and arguments against policy, since argument-level rules matter more than tool-level ones (“refund up to $50” versus “refund”). <strong>Constrain</strong>: apply rate limits, budgets, timeouts, and schema validation. <strong>Protect</strong>: scan inputs and outputs for secrets, PII, and prompt injection in tool results. <strong>Record</strong>: emit traces and audit events.</p>
+<p>It also solves <strong>discovery and sprawl</strong>: a registry of approved tools with owners, versions, and risk tiers, so agents see a curated catalog instead of the whole internet. Keep the gateway <strong>thin and fast</strong> - heavy reasoning belongs in the agent. Watch for a new single point of failure: deploy it redundantly and decide fail-closed for writes and fail-open (or degrade) for low-risk reads. A sibling <strong>model gateway</strong> handles LLM traffic; the two often share a platform but have different policies.</p>
+<h2 id="diagram">Diagram</h2>
+<figure>
+<img src="../../img/diagrams/system-design/agent-and-tool-gateways.png" alt="Agent and Tool Gateways" />
+<figcaption aria-hidden="true">Agent and Tool Gateways</figcaption>
+</figure>
+<h2 id="key-concepts">Key Concepts</h2>
+<ul>
+<li><strong>MCP Gateway / Tool Proxy</strong>: A mediating server exposing tools to agents under central control</li>
+<li><strong>Tool Registry / Catalog</strong>: Approved tools with owners, schemas, versions, and risk tiers</li>
+<li><strong>Argument-Level Policy</strong>: Rules over parameters (amounts, recipients, scopes), not only tool names</li>
+<li><strong>Human-in-the-Loop Approval</strong>: Pausing risky calls until a person confirms</li>
+<li><strong>Tool Result Sanitization</strong>: Treating tool output as untrusted input to the model</li>
+<li><strong>Budgets &amp; Quotas</strong>: Per-agent, per-user limits on calls, spend, and blast radius</li>
+<li><strong>Fail-Closed vs Fail-Open</strong>: Deciding what happens when the gateway or policy engine is unavailable</li>
+</ul>
+<h2 id="when-to-use-this">When to Use This</h2>
+<ul>
+<li><strong>Use when</strong>: Multiple agents or teams share tools and credentials</li>
+<li><strong>Use when</strong>: Tools can write data, move money, send messages, or run code</li>
+<li><strong>Use when</strong>: You need audit evidence for who authorized which action</li>
+<li><strong>Don’t use when</strong>: One read-only tool is used by a single trusted prototype</li>
+<li><strong>Consider alternatives</strong>: Embedded SDK-level guardrails when you have one agent and a few low-risk tools</li>
+</ul>
+<h2 id="real-world-examples">Real-World Examples</h2>
+<ul>
+<li><strong>Docker MCP Gateway</strong>: Run and govern MCP servers centrally → <a href="https://github.com/docker/mcp-gateway">docker/mcp-gateway</a> (isolates tool servers in containers behind a single endpoint)</li>
+<li><strong>Envoy AI Gateway</strong>: Open-source gateway for AI traffic → <a href="https://aigateway.envoyproxy.io/">Envoy AI Gateway</a> (extends a proven proxy with AI-aware routing and policy)</li>
+<li><strong>Kong AI Gateway</strong>: API gateway plugins for AI → <a href="https://docs.konghq.com/gateway/latest/ai-gateway/">Kong AI Gateway</a> (applies familiar API management controls to LLM and tool traffic)</li>
+<li><strong>Azure API Management GenAI capabilities</strong>: Gateway features for AI APIs → <a href="https://learn.microsoft.com/en-us/azure/api-management/genai-gateway-capabilities">GenAI gateway capabilities</a> (token limits, semantic caching, and policy in an enterprise gateway)</li>
+<li><strong>LiteLLM</strong>: Proxy with virtual keys and budgets → <a href="https://docs.litellm.ai/">LiteLLM docs</a> (per-key spend control and routing, with MCP tool support)</li>
+</ul>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<ul>
+<li><strong>Bypass paths</strong>: Agents keep direct credentials, so the gateway is optional in practice</li>
+<li><strong>Tool-level only policy</strong>: “Can call payments” without limiting amounts or recipients</li>
+<li><strong>Trusting tool output</strong>: Injected instructions in a fetched page or ticket steer the agent</li>
+<li><strong>Over-broad tokens</strong>: The gateway forwards one powerful credential rather than per-user scoped tokens</li>
+<li><strong>No kill switch</strong>: You cannot disable a misbehaving tool or agent quickly</li>
+</ul>
+<h2 id="deep-dives-why-its-awesome">Deep Dives &amp; “Why it’s awesome”</h2>
+<ul>
+<li><strong><a href="https://modelcontextprotocol.io/specification/2025-06-18">Model Context Protocol specification</a></strong> - The protocol most tool gateways proxy and govern</li>
+<li><strong><a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for LLM Applications</a></strong> - Excessive agency and insecure plugin risks a gateway helps contain</li>
+<li><strong><a href="https://www.openpolicyagent.org/docs">Open Policy Agent</a></strong> - Policy-as-code engine suited to argument-level rules</li>
+<li><strong><a href="https://learn.microsoft.com/en-us/azure/architecture/microservices/design/gateway">Microsoft: API gateway pattern</a></strong> - The architectural basis for a single controlled entry point</li>
+<li><strong><a href="https://developers.cloudflare.com/ai-gateway/">Cloudflare AI Gateway</a></strong> - Managed observability, limits, and caching for AI calls</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><strong>Learn more</strong>: <a href="authn-authz-for-ai.html">AuthN &amp; AuthZ for AI</a> - Identity and delegation the gateway enforces</li>
+<li><strong>Learn more</strong>: <a href="ai-request-path-and-gateways.html">AI Request Path &amp; Gateways</a> - The model-side gateway and overall request path</li>
+<li><strong>Dive deeper</strong>: <a href="rate-limiting-and-throughput.html">Rate Limiting &amp; Throughput</a> - Budgets and quotas per agent and tenant</li>
+<li><strong>Dive deeper</strong>: <a href="skills-mcp-rag-capability-layers.html">Skills, MCP &amp; RAG Capability Layers</a> - How tools fit with skills and retrieval</li>
+<li><strong>Connect</strong>: <a href="../10-seguridad/guardrails.html">Guardrails</a> - Input and output controls around agent actions</li>
+<li><strong>Connect</strong>: <a href="../06-agentes/ai-agents.html">AI Agents</a> - Agent design that the gateway governs</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/03-system-design/agent-and-tool-gateways.html">Marcar como leída</button><div class="paginacion"><a href="evaluacion.html"><span class="et">← Anterior</span>Evaluación M03 · System Design y sistemas distribuidos</a><a class="sig" href="agent-loop-and-harness.html"><span class="et">Siguiente →</span>Agent Loop &amp; Harness</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

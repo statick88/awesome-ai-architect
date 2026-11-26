@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 05 · RAG y gestión del conocimiento · M05 RAG y gestión del conocimiento</title>
+<meta name="description" content="&gt; Material pedagógico propio. Primera unidad panorámica e introductoria de profundización Etapas B y C; no es una traducción.">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Módulo 05 · RAG y gestión del conocimiento · M05 RAG y gestión del conocimiento">
+<meta property="og:description" content="&gt; Material pedagógico propio. Primera unidad panorámica e introductoria de profundización Etapas B y C; no es una traducción.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+<script src="../../assets/mermaid.min.js" defer></script>
+</head>
+<body data-pagina="clase/05-rag/indice.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#pregunta-introductoria">1. Pregunta introductoria</a></li><li class="h2"><a href="#objetivos-de-aprendizaje">2. Objetivos de aprendizaje</a></li><li class="h2"><a href="#prerrequisitos">3. Prerrequisitos</a></li><li class="h2"><a href="#explicación-sencilla">4. Explicación sencilla</a></li><li class="h2"><a href="#analogía">5. Analogía</a></li><li class="h2"><a href="#fundamentos-técnicos">6. Fundamentos técnicos</a></li><li class="h2"><a href="#diagrama-de-arquitectura-con-fondo-blanco">7. Diagrama de arquitectura con fondo blanco</a></li><li class="h2"><a href="#casos-de-uso">8. Casos de uso</a></li><li class="h2"><a href="#ventajas-y-desventajas">9. Ventajas y desventajas</a></li><li class="h2"><a href="#comparación-con-alternativas">10. Comparación con alternativas</a></li><li class="h2"><a href="#criterios-de-decisión-arquitectónica">11. Criterios de decisión arquitectónica</a></li><li class="h2"><a href="#laboratorio-práctico">12. Laboratorio práctico</a></li><li class="h2"><a href="#errores-frecuentes">13. Errores frecuentes</a></li><li class="h2"><a href="#evaluación-formativa">14. Evaluación formativa</a></li><li class="h2"><a href="#reflexión-crítica">15. Reflexión crítica</a></li><li class="h2"><a href="#conclusiones">16. Conclusiones</a></li><li class="h2"><a href="#referencias-verificables">17. Referencias verificables</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M05 RAG y gestión del conocimiento</a><span>/</span><span>Módulo 05 · RAG y gestión del conocimiento</span></div><p class="tipo-contenido">introducción propia</p><h1 id="módulo-05-rag-y-gestión-del-conocimiento">Módulo 05 · RAG y gestión del conocimiento</h1>
+<blockquote>
+<p><strong>Material pedagógico propio.</strong> Primera unidad panorámica e introductoria de profundización (Etapas B y C); no es una traducción.</p>
+<p><strong>Cobertura declarada:</strong> introduce decisiones de RAG (<em>retrieval-augmented generation</em>, generación aumentada por recuperación), procedencia y retención. Se orienta por <a href="advanced-rag.html"><code>advanced-rag.md</code></a>, <a href="vector-stores-and-embeddings.html"><code>vector-stores-and-embeddings.md</code></a>, <a href="data-lakes-and-marts.html"><code>data-lakes-and-marts.md</code></a>, <a href="databases-for-ai.html"><code>databases-for-ai.md</code></a>, <a href="genetic-memory.html"><code>genetic-memory.md</code></a> y <a href="data-scraping.html"><code>data-scraping.md</code></a>. No cubre su implementación, comparativas de proveedores, GraphRAG, feature stores ni extracción web; requieren unidades posteriores y autorización específica.</p>
+</blockquote>
+<h2 id="pregunta-introductoria">1. Pregunta introductoria</h2>
+<p>Una universidad ficticia de Loja quiere responder preguntas sobre becas usando documentos aprobados. ¿Cuándo basta una búsqueda con enlaces y cuándo se justifica añadir RAG?</p>
+<h2 id="objetivos-de-aprendizaje">2. Objetivos de aprendizaje</h2>
+<ul>
+<li>Decidir si una consulta requiere recuperación, una respuesta estática o derivación humana.</li>
+<li>Diseñar un flujo mínimo que conserve fuente, vigencia y límites de acceso.</li>
+<li>Justificar una política inicial de retención y una prueba de recuperación antes de usar un modelo.</li>
+</ul>
+<h2 id="prerrequisitos">3. Prerrequisitos</h2>
+<p>Completar M03 y M04, o distinguir estado durable, evidencia y una salida probabilística. Se usa Markdown y Python 3 estándar, sin red, modelos, cuentas ni datos personales.</p>
+<h2 id="explicación-sencilla">4. Explicación sencilla</h2>
+<p>RAG busca fragmentos autorizados antes de pedir a un modelo que redacte una respuesta. No vuelve verdadera una salida: la calidad depende de qué documento se admitió, cómo se dividió, cómo se recuperó y si se muestra la fuente. Para un conjunto pequeño y estable, una página con búsqueda convencional puede ser más simple y verificable.</p>
+<h2 id="analogía">5. Analogía</h2>
+<p>Una bibliotecaria no responde una norma de memoria: localiza la versión vigente, indica de dónde la obtuvo y reconoce cuando el archivo no alcanza. RAG cumple el papel de catálogo y selección; no reemplaza a la fuente oficial.</p>
+<h2 id="fundamentos-técnicos">6. Fundamentos técnicos</h2>
+<ul>
+<li><strong>Corpus autorizado:</strong> documentos con propietario, permiso y fecha de vigencia conocidos.</li>
+<li><strong>Fragmento (<em>chunk</em>):</strong> porción recuperable que conserva identificador, fuente y versión.</li>
+<li><strong>Embedding y almacén vectorial:</strong> representación y búsqueda por similitud; complementan, no sustituyen, filtros de metadatos.</li>
+<li><strong>Metadatos y procedencia:</strong> permiten filtrar por audiencia, fecha y fuente, y citar el resultado.</li>
+<li><strong>Evaluación:</strong> casos con respuesta esperada, fuente esperada y casos donde se debe abstener.</li>
+<li><strong>Retención:</strong> define qué conservar, revisar o eliminar; evita conocimiento obsoleto y acumulación innecesaria.</li>
+</ul>
+<h2 id="diagrama-de-arquitectura-con-fondo-blanco">7. Diagrama de arquitectura con fondo blanco</h2>
+<pre class="mermaid"><code>%%{init: {&#39;theme&#39;:&#39;base&#39;,&#39;themeVariables&#39;:{&#39;background&#39;:&#39;#ffffff&#39;,&#39;primaryColor&#39;:&#39;#eef2ff&#39;,&#39;primaryTextColor&#39;:&#39;#172554&#39;,&#39;primaryBorderColor&#39;:&#39;#334155&#39;,&#39;lineColor&#39;:&#39;#334155&#39;}}}%%
+flowchart LR
+    D[Documento aprobado + versión] --&gt; I[Fragmentar y registrar metadatos]
+    I --&gt; X[(Índice de recuperación)]
+    Q[Pregunta] --&gt; F[Filtro de permiso y vigencia]
+    F --&gt; X
+    X --&gt; C[Fragmentos con fuente]
+    C --&gt; R[Respuesta o abstención]
+    R --&gt; U[Persona usuaria: cita y fecha]</code></pre>
+<h2 id="casos-de-uso">8. Casos de uso</h2>
+<ul>
+<li>Consultar un reglamento ficticio de becas y devolver solo pasajes vigentes con enlace interno.</li>
+<li>Ayudar al personal a localizar procedimientos aprobados sin convertir la herramienta en autoridad decisora.</li>
+<li>Rechazar una pregunta sin fuente recuperada y derivarla al canal responsable.</li>
+</ul>
+<h2 id="ventajas-y-desventajas">9. Ventajas y desventajas</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Ventaja</th>
+<th>Costo o límite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Página o búsqueda por palabras</td>
+<td>Simple, auditable</td>
+<td>Maneja peor variaciones de lenguaje</td>
+</tr>
+<tr>
+<td>RAG mínimo con metadatos</td>
+<td>Aporta contexto y trazabilidad</td>
+<td>Requiere curación y evaluación</td>
+</tr>
+<tr>
+<td>Recuperación compleja</td>
+<td>Puede atender relaciones difíciles</td>
+<td>Añade latencia, costo y más fallos</td>
+</tr>
+<tr>
+<td>Memoria sin retención</td>
+<td>Conserva historial</td>
+<td>Expone datos obsoletos o innecesarios</td>
+</tr>
+</tbody>
+</table>
+<h2 id="comparación-con-alternativas">10. Comparación con alternativas</h2>
+<p>Una FAQ estática conviene cuando las preguntas y reglas cambian poco. La búsqueda por palabras es preferible si el vocabulario es exacto y el corpus es pequeño. RAG se justifica cuando el lenguaje varía y hay evidencia autorizada que recuperar; si no hay fuente suficiente, la alternativa segura es abstenerse o derivar, no completar con una afirmación plausible.</p>
+<h2 id="criterios-de-decisión-arquitectónica">11. Criterios de decisión arquitectónica</h2>
+<ol type="1">
+<li>Identifica propietario, licencia, audiencia y fecha de revisión de cada fuente.</li>
+<li>Empieza con la recuperación más simple que pueda comparar contra casos definidos.</li>
+<li>Exige que cada respuesta cite fragmento, documento y versión; sin evidencia, abstiene.</li>
+<li>Separa datos transaccionales de índices de búsqueda y limita acceso por metadatos.</li>
+<li>Define retención, eliminación y señal de revisión, como una fuente vencida o una cita ausente.</li>
+</ol>
+<h2 id="laboratorio-práctico">12. Laboratorio práctico</h2>
+<p><strong>Objetivo:</strong> diseñar un RAG ficticio y verificable, no conectarse a un modelo ni recolectar sitios.</p>
+<ol type="1">
+<li>Crea <code>plan-rag.md</code> con <code>CASO:</code>, <code>FUENTE:</code>, <code>VERSION:</code>, <code>PERMISO:</code>, <code>FRAGMENTO:</code>, <code>FILTRO:</code>, <code>CITA:</code>, <code>ABSTENCION:</code>, <code>RETENCION:</code> y <code>EVALUACION:</code>. Usa únicamente el reglamento ficticio de becas.</li>
+<li>Declara una pregunta, la fuente y versión que aceptarías, una condición para abstenerte y dos casos de evaluación: uno recuperable y uno sin fuente.</li>
+<li>Ejecuta en ese directorio:</li>
+</ol>
+<pre class="sh"><code>python3 - &lt;&lt;&#39;PY&#39;
+from pathlib import Path
+texto = Path(&#39;plan-rag.md&#39;).read_text(encoding=&#39;utf-8&#39;)
+etiquetas = (&#39;CASO:&#39;, &#39;FUENTE:&#39;, &#39;VERSION:&#39;, &#39;PERMISO:&#39;, &#39;FRAGMENTO:&#39;,
+             &#39;FILTRO:&#39;, &#39;CITA:&#39;, &#39;ABSTENCION:&#39;, &#39;RETENCION:&#39;, &#39;EVALUACION:&#39;)
+faltan = [x for x in etiquetas if x not in texto]
+if faltan or &#39;[&#39; in texto or &#39;]&#39; in texto:
+    raise SystemExit(&#39;Corrige etiquetas faltantes o marcadores: &#39; + &#39;, &#39;.join(faltan))
+print(&#39;Verificación estructural aprobada: 10 etiquetas presentes.&#39;)
+PY</code></pre>
+<p><strong>Entrega:</strong> <code>plan-rag.md</code> y la salida indicada. El script solo revisa estructura; no prueba relevancia, permisos, sesgo ni exactitud de una respuesta.</p>
+<h2 id="errores-frecuentes">13. Errores frecuentes</h2>
+<ul>
+<li>Indexar documentos sin conocer permiso, propietario o vigencia.</li>
+<li>Presentar similitud como prueba de verdad.</li>
+<li>Omitir la cita o mezclar fuentes de audiencias distintas.</li>
+<li>Conservar recuerdos indefinidamente sin política de revisión o eliminación.</li>
+<li>Hacer extracción automatizada sin revisar reglas del sitio y licencia.</li>
+</ul>
+<h2 id="evaluación-formativa">14. Evaluación formativa</h2>
+<p>Completa la <a href="evaluacion.html">evaluación M05</a>, de <strong>100 puntos</strong>, después del laboratorio. La rúbrica y soluciones están separadas en material docente no publicado en el sitio estudiantil.</p>
+<h2 id="reflexión-crítica">15. Reflexión crítica</h2>
+<p>Si la respuesta parece útil pero la única fuente recuperada está vencida, ¿qué debe hacer el sistema y qué evidencia permitiría volver a responder?</p>
+<h2 id="conclusiones">16. Conclusiones</h2>
+<p>RAG es una decisión de recuperación gobernada por fuentes, permisos, vigencia y evaluación, no un atajo para afirmar conocimiento. Esta unidad introductoria cubre el flujo mínimo y sus límites; no acredita una implementación productiva.</p>
+<h2 id="referencias-verificables">17. Referencias verificables</h2>
+<ul>
+<li><a href="advanced-rag.html">Fuentes de alcance M05: Advanced RAG</a>, <a href="vector-stores-and-embeddings.html">Vector Stores &amp; Embeddings</a>, <a href="data-lakes-and-marts.html">Data Lakes &amp; Marts</a>, <a href="databases-for-ai.html">Databases for AI</a>, <a href="genetic-memory.html">Genetic Memory</a> y <a href="data-scraping.html">Data Scraping Guidelines</a>.</li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI RMF</a> — gestión de riesgos de IA.</li>
+<li><a href="https://www.w3.org/TR/prov-overview/">W3C PROV</a> — procedencia de información.</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/05-rag/indice.html">Marcar como leída</button><div class="paginacion"><a href="../04-fundamentos-ia/evaluacion.html"><span class="et">← Anterior</span>Evaluación M04 · Fundamentos de inteligencia artificial</a><a class="sig" href="evaluacion.html"><span class="et">Siguiente →</span>Evaluación M05 · RAG y gestión del conocimiento</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

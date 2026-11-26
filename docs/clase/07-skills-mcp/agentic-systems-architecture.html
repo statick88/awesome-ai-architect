@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic Systems Architecture &amp; Frameworks · M07 Skills, MCP e ingeniería de contexto</title>
+<meta name="description" content="Design agentic software with explicit state, bounded autonomy, safe tools, evidence, and reusable engineering workflows">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Agentic Systems Architecture &amp; Frameworks · M07 Skills, MCP e ingeniería de contexto">
+<meta property="og:description" content="Design agentic software with explicit state, bounded autonomy, safe tools, evidence, and reusable engineering workflows">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+<script src="../../assets/mermaid.min.js" defer></script>
+</head>
+<body data-pagina="clase/07-skills-mcp/agentic-systems-architecture.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#quickstart-do-this-now">Quickstart (Do this now)</a></li><li class="h2"><a href="#the-idea-slightly-deeper">The Idea (Slightly deeper)</a></li><li class="h2"><a href="#deep-dive">Deep Dive</a></li><li class="h3"><a href="#architecture-principles">Architecture principles</a></li><li class="h3"><a href="#bmad-method-and-superpowers">BMAD Method and Superpowers</a></li><li class="h2"><a href="#core-skills">Core Skills</a></li><li class="h2"><a href="#when-to-use-this">When to Use This</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h2"><a href="#resources-links">Resources &amp;amp; Links</a></li><li class="h2"><a href="#next-steps">Next Steps</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M07 Skills, MCP e ingeniería de contexto</a><span>/</span><span>Agentic Systems Architecture &amp; Frameworks</span></div><p class="tipo-contenido">lectura original</p><h1 id="agentic-systems-architecture-frameworks">Agentic Systems Architecture &amp; Frameworks</h1>
+<blockquote>
+<p>Put deterministic controls around probabilistic decisions so an agent can be useful without becoming ungovernable.</p>
+</blockquote>
+<figure>
+<img src="../../img/agentic-systems-architecture.png" alt="Agentic systems architecture and frameworks" />
+<figcaption aria-hidden="true">Agentic systems architecture and frameworks</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li>An agentic product is more than a model: it includes context, tools, state, policy, evaluation, UX, and operations.</li>
+<li>Persist goals, plans, approvals, actions, artifacts, and outcomes; prompts are not durable workflow state.</li>
+<li>Give agents bounded authority and make high-impact actions reversible, observable, and approved.</li>
+<li>Frameworks such as BMAD Method and Superpowers can structure delivery, but one workflow must own the implementation loop.</li>
+</ul>
+<h2 id="quickstart-do-this-now">Quickstart (Do this now)</h2>
+<ol type="1">
+<li>Map one agent action from user intent to authorized, observable, reversible business outcome.</li>
+<li>Define the agent’s scope: data, tools, time, spend, action count, and approval requirements.</li>
+<li>Persist run state and artifacts outside the prompt.</li>
+<li>Start in suggest or draft mode, then promote autonomy only after evaluation evidence.</li>
+<li>Choose one delivery framework for implementation and document how it coexists with repository instructions.</li>
+</ol>
+<h2 id="the-idea-slightly-deeper">The Idea (Slightly deeper)</h2>
+<p>The reliable shape is a <strong>probabilistic core with a deterministic shell</strong>. The model can select among actions that code and policy have already allowed. Schemas, authorization, budgets, deadlines, idempotency, audit trails, approval states, and kill switches sit outside the model.</p>
+<p>Separate a control plane from a runtime plane. The control plane versions agents, prompts, policies, models, tools, evaluation status, and rollout cohorts. The runtime plane resolves the current user’s authority, builds minimal authorized context, executes a bounded plan, checkpoints material steps, and records evidence.</p>
+<h2 id="deep-dive">Deep Dive</h2>
+<pre class="mermaid"><code>flowchart TB
+  A[Experience: user intent + tenant context] --&gt; B[Control plane\nversions, policy, evaluations, rollout]
+  B --&gt; C[Runtime plane\ncontext, plan, checkpoints, state]
+  C --&gt; D[Trust plane\nauth, delegation, budgets, audit]
+  C --&gt; E[Tool plane\nMCP gateway, sandbox, secrets]
+  E --&gt; F[Domain APIs and data]
+  F --&gt; G[Evidence, telemetry, compensating actions]
+  G --&gt; B</code></pre>
+<h3 id="architecture-principles">Architecture principles</h3>
+<ul>
+<li><strong>Capability over model</strong>: build the durable context, tools, policy, and evaluation around interchangeable providers.</li>
+<li><strong>Evidence before fluency</strong>: attach sources, confidence, and artifact lineage to decisions.</li>
+<li><strong>Evaluation is architecture</strong>: use offline golden cases, sandbox/shadow runs, canaries, online signals, and human review as release gates.</li>
+<li><strong>Reversibility by design</strong>: prefer drafts, previews, compensating actions, and approval gates over direct irreversible writes.</li>
+<li><strong>Assume model churn</strong>: version model, prompt, policy, and tool schema independently behind a capability contract.</li>
+</ul>
+<h3 id="bmad-method-and-superpowers">BMAD Method and Superpowers</h3>
+<p><strong>BMAD Method</strong> is helpful for upstream phases—idea shaping, requirements, architecture, and stories—using specialized agents and right-sized tracks. <strong>Superpowers</strong> is a skill-based development methodology centered on disciplined workflows such as brainstorming, planning, test-driven development, debugging, and two-stage review. They can coexist, but both can try to own implementation. Choose one phase-four owner and state the precedence in <code>AGENTS.md</code> or equivalent repository guidance.</p>
+<h2 id="core-skills">Core Skills</h2>
+<ul>
+<li><strong>Agent-run design</strong>: explicit lifecycle, state machine, budgets, retry and compensation semantics.</li>
+<li><strong>Delegated authorization</strong>: every tool call carries actor, tenant, purpose, scope, and expiry.</li>
+<li><strong>Evaluation engineering</strong>: test task quality, safety, cost, recovery, and business effect before expanding autonomy.</li>
+<li><strong>Workflow-framework selection</strong>: adopt the smallest framework that addresses the actual delivery bottleneck.</li>
+</ul>
+<h2 id="when-to-use-this">When to Use This</h2>
+<ul>
+<li><strong>Use when</strong>: an AI system can act on behalf of a user, call tools, or affect durable business state.</li>
+<li><strong>Use when</strong>: teams are moving from isolated agents to a platform with shared security and operations.</li>
+<li><strong>Do not use</strong>: a complex multi-agent platform merely because a straightforward workflow or service will do.</li>
+</ul>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<ul>
+<li><strong>Prompt as database</strong>: persist lifecycle and approval state in durable storage.</li>
+<li><strong>Unlimited autonomy</strong>: enforce time, spend, scope, and action ceilings in code.</li>
+<li><strong>Framework collision</strong>: explicitly select which method owns each delivery phase.</li>
+<li><strong>Model lock-in</strong>: separate capability contracts from model vendor details.</li>
+</ul>
+<h2 id="resources-links">Resources &amp; Links</h2>
+<ul>
+<li><strong><a href="https://docs.bmad-method.org/">BMAD Method documentation</a></strong> — specialized agents and guided AI development workflows.</li>
+<li><strong><a href="https://github.com/obra/superpowers">Superpowers</a></strong> — composable agent skills and a disciplined development methodology.</li>
+<li><strong><a href="https://modelcontextprotocol.io/">Model Context Protocol</a></strong> — interoperable tool connectivity; pair it with policy controls.</li>
+<li><strong><a href="https://airc.nist.gov/AI_RMF_Knowledge_Base/Playbook">NIST AI RMF Playbook</a></strong> — operational AI-risk actions and governance practices.</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li>Apply the controls to tool integration with <a href="model-context-protocol.html">Model Context Protocol</a>.</li>
+<li>Design implementation roles in <a href="../08-sdd/multi-agent-coding-workflows.html">Multi-Agent Coding Workflows</a>.</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/07-skills-mcp/agentic-systems-architecture.html">Marcar como leída</button><div class="paginacion"><a href="model-context-protocol.html"><span class="et">← Anterior</span>Model Context Protocol (MCP)</a><a class="sig" href="SKILL.html"><span class="et">Siguiente →</span>Map Legacy Codebase</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

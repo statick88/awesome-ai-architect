@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Cost &amp; Token Economics · M03 System Design y sistemas distribuidos</title>
+<meta name="description" content="Model, measure, and cut the cost of LLM systems with caching, routing, batching, and token budgets">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="AI Cost &amp; Token Economics · M03 System Design y sistemas distribuidos">
+<meta property="og:description" content="Model, measure, and cut the cost of LLM systems with caching, routing, batching, and token budgets">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/03-system-design/ai-cost-and-token-economics.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#quickstart-do-this-now">Quickstart (Do this now)</a></li><li class="h2"><a href="#the-idea-slightly-deeper">The Idea (Slightly deeper)</a></li><li class="h2"><a href="#diagram">Diagram</a></li><li class="h2"><a href="#key-concepts">Key Concepts</a></li><li class="h2"><a href="#when-to-use-this">When to Use This</a></li><li class="h2"><a href="#real-world-examples">Real-World Examples</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h2"><a href="#deep-dives-why-its-awesome">Deep Dives &amp;amp; “Why it’s awesome”</a></li><li class="h2"><a href="#cost-control-checklist">Cost Control Checklist</a></li><li class="h2"><a href="#next-steps">Next Steps</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M03 System Design y sistemas distribuidos</a><span>/</span><span>AI Cost &amp; Token Economics</span></div><p class="tipo-contenido">lectura original</p><h1 id="ai-cost-token-economics">AI Cost &amp; Token Economics</h1>
+<blockquote>
+<p>Know what every answer costs, and design the system so quality goes up while the bill stays flat.</p>
+</blockquote>
+<figure>
+<img src="../../img/system-design/ai-cost-and-token-economics.png" alt="AI cost and token economics" />
+<figcaption aria-hidden="true">AI cost and token economics</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Tokens</strong> are like taxi meters - input and output both tick, and output ticks faster.</li>
+<li><strong>Prompt caching</strong> is like a pre-paid pass for text you keep repeating - reused prefixes cost a fraction.</li>
+<li><strong>Model routing</strong> is like sending simple errands to a bike courier and heavy cargo to a truck.</li>
+<li><strong>Batch APIs</strong> are like overnight shipping - slower, but significantly cheaper for non-urgent work.</li>
+<li><strong>Agents multiply cost</strong> - every loop iteration re-sends context, so cost grows with steps, not just users.</li>
+</ul>
+<h2 id="quickstart-do-this-now">Quickstart (Do this now)</h2>
+<ol type="1">
+<li><strong>Meter everything</strong>: Log input, output, cached tokens, model, and feature per request</li>
+<li><strong>Compute cost per outcome</strong>: Cost per resolved ticket or per accepted answer, not per call</li>
+<li><strong>Put stable content first</strong>: Order prompts so system text and documents form a cacheable prefix</li>
+<li><strong>Route by difficulty</strong>: Cheap model by default, escalate on low confidence or failed checks</li>
+<li><strong>Batch offline work</strong>: Evals, enrichment, and summarization through batch endpoints</li>
+<li><strong>Set budgets and alerts</strong>: Per user, per feature, and per agent run, with hard caps</li>
+</ol>
+<h2 id="the-idea-slightly-deeper">The Idea (Slightly deeper)</h2>
+<p>LLM cost is roughly <strong>tokens in x input price + tokens out x output price</strong>, summed across every call a feature makes. Output tokens are typically priced several times higher than input and are generated sequentially, so they also drive latency. For agents, the dominant factor is <strong>context re-sending</strong>: each step includes the growing history, so a 20-step task can cost far more than 20 times a single call unless caching and compaction are used.</p>
+<p>The levers fall into five groups. <strong>Reduce tokens</strong>: concise prompts, trimmed retrieval, structured output, compaction. <strong>Reuse tokens</strong>: prompt and semantic caching. <strong>Right-size the model</strong>: routing, cascades, and distillation to small models. <strong>Shift timing</strong>: batch and off-peak processing. <strong>Control behavior</strong>: step limits, early stopping, and budgets enforced outside the model.</p>
+<p>Cost is a quality attribute, so optimize against an eval, not in isolation. A cheaper model that fails 10% more tasks may cost more once retries and human review are counted. Track <strong>cost per successful outcome</strong> and the <strong>quality-cost frontier</strong> across model options.</p>
+<h2 id="diagram">Diagram</h2>
+<figure>
+<img src="../../img/diagrams/system-design/ai-cost-and-token-economics.png" alt="AI Cost and Token Economics" />
+<figcaption aria-hidden="true">AI Cost and Token Economics</figcaption>
+</figure>
+<h2 id="key-concepts">Key Concepts</h2>
+<ul>
+<li><strong>Input vs Output Tokens</strong>: Billed separately; output is usually pricier and slower</li>
+<li><strong>Prompt Caching</strong>: Discounted reads for repeated prompt prefixes</li>
+<li><strong>Semantic Caching</strong>: Reusing answers to similar questions, with similarity thresholds</li>
+<li><strong>Model Cascade / Routing</strong>: Try cheap first, escalate when needed</li>
+<li><strong>Batch Processing</strong>: Asynchronous jobs at a lower price for non-interactive tasks</li>
+<li><strong>Context Compaction</strong>: Summarizing history so agents re-send fewer tokens</li>
+<li><strong>Unit Economics</strong>: Cost per user, per task, and per successful outcome</li>
+<li><strong>Reasoning Tokens</strong>: Hidden thinking tokens that are billed like output</li>
+</ul>
+<h2 id="when-to-use-this">When to Use This</h2>
+<ul>
+<li><strong>Use when</strong>: Usage is growing and the bill is becoming a product constraint</li>
+<li><strong>Use when</strong>: Agents or RAG send large, repeated contexts</li>
+<li><strong>Use when</strong>: Choosing between vendors, tiers, self-hosting, and tuning</li>
+<li><strong>Don’t use when</strong>: Optimizing before you have measured - prototypes should buy quality first</li>
+<li><strong>Consider alternatives</strong>: Self-hosted open models when volume is high and predictable (see serving articles)</li>
+</ul>
+<h2 id="real-world-examples">Real-World Examples</h2>
+<ul>
+<li><strong>Anthropic Prompt Caching</strong>: Cached prefix reads at reduced price → <a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching">Prompt Caching Docs</a> (explicit cache breakpoints and clear pricing mechanics)</li>
+<li><strong>OpenAI Prompt Caching and Batch</strong>: Automatic caching and discounted async jobs → <a href="https://platform.openai.com/docs/guides/prompt-caching">Prompt Caching</a> and <a href="https://platform.openai.com/docs/guides/batch">Batch API</a> (low-effort savings for repeated and offline workloads)</li>
+<li><strong>RouteLLM</strong>: Learned routing between strong and weak models → <a href="https://github.com/lm-sys/RouteLLM">RouteLLM</a> (open-source framework showing large cost cuts at similar quality)</li>
+<li><strong>LiteLLM</strong>: Gateway with spend tracking and budgets → <a href="https://docs.litellm.ai/">LiteLLM Docs</a> (unified API, per-key budgets, and fallbacks across providers)</li>
+</ul>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<ul>
+<li><strong>Measuring per call, not per outcome</strong>: Retries and agent loops hide the real cost</li>
+<li><strong>Cache-busting prompts</strong>: Timestamps or user IDs at the start of a prompt destroy cache hits</li>
+<li><strong>Bloated retrieval</strong>: Sending 20 chunks when 4 suffice</li>
+<li><strong>Ignoring output length</strong>: Unbounded generations and verbose reasoning inflate spend and latency</li>
+<li><strong>Cost-only optimization</strong>: Downgrading models without a regression eval</li>
+<li><strong>No kill switch</strong>: Runaway agent loops or abusive users with no budget cap</li>
+<li><strong>Forgetting hidden costs</strong>: Embeddings, reranking, vector storage, tracing, and egress</li>
+</ul>
+<h2 id="deep-dives-why-its-awesome">Deep Dives &amp; “Why it’s awesome”</h2>
+<ul>
+<li><strong><a href="https://arxiv.org/abs/2305.05176">FrugalGPT</a></strong> - Cascades and approximation strategies that cut cost while holding accuracy</li>
+<li><strong><a href="https://arxiv.org/abs/2406.18665">RouteLLM paper</a></strong> - Preference-data-trained routers and measured savings</li>
+<li><strong><a href="https://www.anthropic.com/pricing">Anthropic Pricing</a></strong> - Reference for input, output, cache, and batch price structure</li>
+<li><strong><a href="https://openai.com/api/pricing/">OpenAI API Pricing</a></strong> - Compare tiers and cached-input discounts</li>
+<li><strong><a href="https://langfuse.com/docs/model-usage-and-cost">Langfuse Token and Cost Tracking</a></strong> - Attribute spend to traces, users, and features</li>
+<li><strong><a href="https://docs.anthropic.com/en/docs/build-with-claude/batch-processing">Anthropic Batch Processing</a></strong> - Asynchronous bulk workloads at reduced cost</li>
+</ul>
+<h2 id="cost-control-checklist">Cost Control Checklist</h2>
+<ul>
+<li><strong>Visibility</strong>: Per-feature and per-tenant cost dashboards</li>
+<li><strong>Prefix hygiene</strong>: Stable system prompt and documents first, dynamic content last</li>
+<li><strong>Routing</strong>: Default small model with measured escalation rules</li>
+<li><strong>Limits</strong>: Max output tokens, max agent steps, per-run and per-user budgets</li>
+<li><strong>Review</strong>: Monthly cost-versus-quality review against the eval suite</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><strong>Learn more</strong>: <a href="eval-recipes-and-llm-judge.html">Eval Recipes and LLM-as-Judge</a> - Prove savings do not hurt quality</li>
+<li><strong>Learn more</strong>: <a href="agent-loop-and-harness.html">Agent Loop and Harness</a> - Where loop limits and compaction live</li>
+<li><strong>Go deeper</strong>: <a href="../09-infraestructura/model-routing.html">Model Routing</a> - Cascades and routers in detail</li>
+<li><strong>Go deeper</strong>: <a href="../09-infraestructura/serving-and-scaling.html">Serving and Scaling</a> - Self-hosting economics and batching</li>
+<li><strong>Plan it</strong>: <a href="../01-fundamentos/estimation-techniques.html">Estimation Techniques</a> - Forecasting AI run costs</li>
+<li><strong>Try it</strong>: <a href="https://github.com/openai/tiktoken">tiktoken</a> - Count tokens before you pay for them</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/03-system-design/ai-cost-and-token-economics.html">Marcar como leída</button><div class="paginacion"><a href="agent-memory-architecture.html"><span class="et">← Anterior</span>Agent Memory Architecture</a><a class="sig" href="ai-request-path-and-gateways.html"><span class="et">Siguiente →</span>AI Request Path &amp; Gateways</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

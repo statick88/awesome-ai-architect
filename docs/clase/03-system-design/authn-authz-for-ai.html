@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AuthN &amp; AuthZ for AI · M03 System Design y sistemas distribuidos</title>
+<meta name="description" content="Identity for users, agents, and tools: OAuth/OIDC flows, delegated agent identity, and fine-grained authorization over data and actions">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="AuthN &amp; AuthZ for AI · M03 System Design y sistemas distribuidos">
+<meta property="og:description" content="Identity for users, agents, and tools: OAuth/OIDC flows, delegated agent identity, and fine-grained authorization over data and actions">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/03-system-design/authn-authz-for-ai.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#quickstart-do-this-now">Quickstart (Do this now)</a></li><li class="h2"><a href="#the-idea-slightly-deeper">The Idea (Slightly deeper)</a></li><li class="h2"><a href="#diagram">Diagram</a></li><li class="h2"><a href="#key-concepts">Key Concepts</a></li><li class="h2"><a href="#when-to-use-this">When to Use This</a></li><li class="h2"><a href="#real-world-examples">Real-World Examples</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h2"><a href="#deep-dives-why-its-awesome">Deep Dives &amp;amp; “Why it’s awesome”</a></li><li class="h2"><a href="#next-steps">Next Steps</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M03 System Design y sistemas distribuidos</a><span>/</span><span>AuthN &amp; AuthZ for AI</span></div><p class="tipo-contenido">lectura original</p><h1 id="authn-authz-for-ai">AuthN &amp; AuthZ for AI</h1>
+<blockquote>
+<p>Make sure every model call, retrieval, and tool action runs as the right identity with the least privilege - so an agent can never do more than the human it acts for.</p>
+</blockquote>
+<figure>
+<img src="../../img/system-design/authn-authz-for-ai.png" alt="authn and authz for ai" />
+<figcaption aria-hidden="true">authn and authz for ai</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Authentication (AuthN)</strong> is like showing your badge at the door - it proves who or what is calling.</li>
+<li><strong>Authorization (AuthZ)</strong> is like which rooms your badge opens - being inside the building does not mean you can enter the vault.</li>
+<li><strong>Agent identity</strong> is like a valet key - the agent gets a limited, expiring key that acts on your behalf, not your master key.</li>
+<li><strong>Fine-grained authorization</strong> is like per-document access stickers - retrieval returns only the pages the asker is allowed to read.</li>
+</ul>
+<h2 id="quickstart-do-this-now">Quickstart (Do this now)</h2>
+<ol type="1">
+<li><strong>Authenticate users with OIDC</strong>: Use your identity provider for sign-in and carry the user identity into every AI request</li>
+<li><strong>Give agents their own identity</strong>: Issue workload credentials, separate from the human, with an explicit owner</li>
+<li><strong>Use delegation, not shared secrets</strong>: Exchange the user token for a short-lived, narrowly scoped token per tool call</li>
+<li><strong>Filter retrieval by permission</strong>: Apply ACL checks at query time, before chunks reach the prompt</li>
+<li><strong>Log decisions</strong>: Record who (user + agent), what, which resource, and allow or deny for every action</li>
+</ol>
+<h2 id="the-idea-slightly-deeper">The Idea (Slightly deeper)</h2>
+<p>AI changes the security model because the <strong>caller is not the actor</strong>. A user asks, an LLM decides, an agent calls a tool, and the tool touches data. If the agent uses a powerful service account, any prompt injection or model mistake inherits that power - the classic <strong>confused deputy</strong> problem. The principle is to always carry <strong>two identities</strong>: the <em>subject</em> (the human or system that requested the work) and the <em>actor</em> (the agent or service performing it), and to authorize against the <strong>intersection</strong> of their permissions.</p>
+<p><strong>Authentication</strong> layers: users sign in with <strong>OpenID Connect</strong> on top of <strong>OAuth 2.0</strong>; services and agents authenticate with workload identities (managed identity, SPIFFE, client credentials). For tool access, <strong>OAuth token exchange</strong> or on-behalf-of flows produce short-lived tokens with minimal scopes. The <strong>Model Context Protocol</strong> authorization spec builds on OAuth so that tool servers can demand tokens bound to their own audience.</p>
+<p><strong>Authorization</strong> has to be fine-grained because AI touches unstructured data. Role-based checks are not enough when a vector search could surface any chunk. Use <strong>relationship-based (ReBAC)</strong> or <strong>attribute/policy-based (ABAC)</strong> engines to answer “can this user read this document?” and enforce it as a <strong>pre-filter</strong> on retrieval. For risky actions (payments, deletes, external emails) add <strong>human approval</strong> and <strong>step-up authentication</strong>. Prompts are not a security boundary: enforce policy in code outside the model.</p>
+<h2 id="diagram">Diagram</h2>
+<figure>
+<img src="../../img/diagrams/system-design/authn-authz-for-ai.png" alt="AuthN and AuthZ for AI" />
+<figcaption aria-hidden="true">AuthN and AuthZ for AI</figcaption>
+</figure>
+<h2 id="key-concepts">Key Concepts</h2>
+<ul>
+<li><strong>OIDC / OAuth 2.0</strong>: Standards for user sign-in and delegated, scoped access tokens</li>
+<li><strong>Token Exchange (RFC 8693)</strong>: Swap one token for a narrower, audience-specific token for a downstream tool</li>
+<li><strong>Workload / Agent Identity</strong>: Non-human identity with its own credentials, owner, and lifecycle</li>
+<li><strong>Confused Deputy</strong>: A privileged agent tricked into using its authority for an unauthorized requester</li>
+<li><strong>ReBAC / ABAC / PBAC</strong>: Authorization by relationships, attributes, or declarative policies</li>
+<li><strong>Permission-Aware Retrieval</strong>: Filtering search results by the caller’s access rights before generation</li>
+<li><strong>Least Privilege &amp; Short TTL</strong>: Minimal scopes and expiring credentials per task</li>
+</ul>
+<h2 id="when-to-use-this">When to Use This</h2>
+<ul>
+<li><strong>Use when</strong>: Agents call internal APIs, databases, or SaaS tools on behalf of users</li>
+<li><strong>Use when</strong>: RAG indexes mix documents with different audiences or classifications</li>
+<li><strong>Use when</strong>: You must prove who triggered what for audit or compliance</li>
+<li><strong>Don’t use when</strong>: A single-user local prototype touches only your own data (still keep secrets out of prompts)</li>
+<li><strong>Consider alternatives</strong>: Read-only, pre-approved tool sets when full delegation is too risky</li>
+</ul>
+<h2 id="real-world-examples">Real-World Examples</h2>
+<ul>
+<li><strong>MCP authorization</strong>: OAuth-based protection for tool servers → <a href="https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization">MCP Authorization</a> (standardizes how agents obtain tokens for tools)</li>
+<li><strong>OpenFGA</strong>: Open-source ReBAC engine inspired by Google Zanzibar → <a href="https://openfga.dev/docs">OpenFGA</a> (practical per-document permission checks for RAG filters)</li>
+<li><strong>Cedar</strong>: Policy language and engine → <a href="https://www.cedarpolicy.com/">Cedar</a> (readable, analyzable policies for agent actions)</li>
+<li><strong>Open Policy Agent</strong>: General policy engine → <a href="https://www.openpolicyagent.org/docs">OPA docs</a> (decouples authorization logic from application and agent code)</li>
+<li><strong>SPIFFE/SPIRE</strong>: Workload identity → <a href="https://spiffe.io/docs/latest/spiffe-about/overview/">SPIFFE</a> (cryptographic identity for services and agents without static secrets)</li>
+</ul>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<ul>
+<li><strong>Shared service account</strong>: One powerful key for all agent actions erases per-user accountability</li>
+<li><strong>Authorization in the prompt</strong>: “Only show allowed data” instructions are trivially bypassed</li>
+<li><strong>Post-filtering retrieval</strong>: Fetching everything and filtering after generation leaks via the answer</li>
+<li><strong>Long-lived tokens in context</strong>: Credentials placed in prompts or logs are one injection away from exfiltration</li>
+<li><strong>Stale permissions in indexes</strong>: Document ACL changes that never propagate to the vector store</li>
+</ul>
+<h2 id="deep-dives-why-its-awesome">Deep Dives &amp; “Why it’s awesome”</h2>
+<ul>
+<li><strong><a href="https://datatracker.ietf.org/doc/html/rfc6749">OAuth 2.0 (RFC 6749)</a></strong> - The base framework behind delegated access</li>
+<li><strong><a href="https://datatracker.ietf.org/doc/html/rfc8693">OAuth 2.0 Token Exchange (RFC 8693)</a></strong> - The standard for acting on behalf of a user with narrowed scope</li>
+<li><strong><a href="https://openid.net/specs/openid-connect-core-1_0.html">OpenID Connect Core</a></strong> - The identity layer for authenticating end users</li>
+<li><strong><a href="https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/">Zanzibar paper</a></strong> - Origin of relationship-based authorization at scale</li>
+<li><strong><a href="https://genai.owasp.org/llm-top-10/">OWASP Top 10 for LLM Applications</a></strong> - Excessive agency and sensitive disclosure risks tied to weak authorization</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><strong>Learn more</strong>: <a href="agent-and-tool-gateways.html">Agent &amp; Tool Gateways</a> - Enforce identity and policy at a single choke point</li>
+<li><strong>Learn more</strong>: <a href="multi-tenancy-for-ai.html">Multi-Tenancy for AI</a> - Tenant isolation as the outer authorization boundary</li>
+<li><strong>Dive deeper</strong>: <a href="multi-agent-and-agent-protocols.html">Multi-Agent &amp; Agent Protocols</a> - Identity propagation across agent-to-agent calls</li>
+<li><strong>Dive deeper</strong>: <a href="skills-mcp-rag-capability-layers.html">Skills, MCP &amp; RAG Capability Layers</a> - Where tool and retrieval access are exposed</li>
+<li><strong>Connect</strong>: <a href="../10-seguridad/safety-and-security.html">Safety &amp; Security</a> - Threat models for prompt injection and data exfiltration</li>
+<li><strong>Connect</strong>: <a href="../10-seguridad/security-compliance.html">Security &amp; Compliance</a> - Audit and regulatory controls</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/03-system-design/authn-authz-for-ai.html">Marcar como leída</button><div class="paginacion"><a href="ai-request-path-and-gateways.html"><span class="et">← Anterior</span>AI Request Path &amp; Gateways</a><a class="sig" href="background-jobs-and-durable-workflows.html"><span class="et">Siguiente →</span>Background Jobs &amp; Durable Workflows</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

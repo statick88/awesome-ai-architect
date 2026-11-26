@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture Modeling · M01 Fundamentos de arquitectura de software</title>
+<meta name="description" content="&gt; 📚 Part of the Awesome AI Architect../README.md knowledge base - Master architecture modeling techniques and notations for effective communication and documentation">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Architecture Modeling · M01 Fundamentos de arquitectura de software">
+<meta property="og:description" content="&gt; 📚 Part of the Awesome AI Architect../README.md knowledge base - Master architecture modeling techniques and notations for effective communication and documentation">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+<script src="../../assets/mermaid.min.js" defer></script>
+</head>
+<body data-pagina="clase/01-fundamentos/architecture-modeling.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#overview">Overview</a></li><li class="h2"><a href="#types-of-architecture-models">Types of Architecture Models</a></li><li class="h3"><a href="#structural-models">Structural Models</a></li><li class="h3"><a href="#behavioral-models">Behavioral Models</a></li><li class="h3"><a href="#cross-cutting-models">Cross-Cutting Models</a></li><li class="h2"><a href="#modeling-notations">Modeling Notations</a></li><li class="h3"><a href="#unified-modeling-language-uml">Unified Modeling Language (UML)</a></li><li class="h3"><a href="#business-process-model-and-notation-bpmn">Business Process Model and Notation (BPMN)</a></li><li class="h3"><a href="#c4-model">C4 Model</a></li><li class="h3"><a href="#archimate">ArchiMate</a></li><li class="h2"><a href="#flowcharts-and-mind-maps">Flowcharts and Mind Maps</a></li><li class="h3"><a href="#flowcharts">Flowcharts</a></li><li class="h3"><a href="#mind-maps">Mind Maps</a></li><li class="h2"><a href="#best-drawing-practices">Best Drawing Practices</a></li><li class="h3"><a href="#general-principles">General Principles</a></li><li class="h3"><a href="#diagram-layout">Diagram Layout</a></li><li class="h3"><a href="#color-and-styling">Color and Styling</a></li><li class="h2"><a href="#architecture-modeling-tools">Architecture Modeling Tools</a></li><li class="h3"><a href="#enterprise-architecture-tools">Enterprise Architecture Tools</a></li><li class="h3"><a href="#cloud-architecture-tools">Cloud Architecture Tools</a></li><li class="h3"><a href="#general-purpose-tools">General Purpose Tools</a></li><li class="h2"><a href="#modeling-best-practices">Modeling Best Practices</a></li><li class="h3"><a href="#start-with-the-big-picture">1. Start with the Big Picture</a></li><li class="h3"><a href="#use-multiple-views">2. Use Multiple Views</a></li><li class="h3"><a href="#keep-models-current">3. Keep Models Current</a></li><li class="h3"><a href="#validate-with-stakeholders">4. Validate with Stakeholders</a></li><li class="h3"><a href="#use-appropriate-detail-level">5. Use Appropriate Detail Level</a></li><li class="h3"><a href="#document-assumptions">6. Document Assumptions</a></li><li class="h3"><a href="#version-control">7. Version Control</a></li><li class="h3"><a href="#link-to-implementation">8. Link to Implementation</a></li><li class="h2"><a href="#common-modeling-mistakes">Common Modeling Mistakes</a></li><li class="h3"><a href="#over-modeling">1. Over-Modeling</a></li><li class="h3"><a href="#under-modeling">2. Under-Modeling</a></li><li class="h3"><a href="#inconsistent-notation">3. Inconsistent Notation</a></li><li class="h3"><a href="#poor-layout">4. Poor Layout</a></li><li class="h3"><a href="#outdated-models">5. Outdated Models</a></li><li class="h3"><a href="#missing-context">6. Missing Context</a></li><li class="h3"><a href="#tool-overuse">7. Tool Overuse</a></li><li class="h2"><a href="#architecture-views-and-viewpoints">Architecture Views and Viewpoints</a></li><li class="h3"><a href="#architectural-view-model">4+1 Architectural View Model</a></li><li class="h3"><a href="#togaf-architecture-views">TOGAF Architecture Views</a></li><li class="h2"><a href="#conclusion">Conclusion</a></li><li class="h2"><a href="#references">References</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M01 Fundamentos de arquitectura de software</a><span>/</span><span>Architecture Modeling</span></div><p class="tipo-contenido">lectura original</p><h1 id="architecture-modeling">Architecture Modeling</h1>
+<blockquote>
+<p><strong>📚 Part of the <a href="../00-panorama/indice--raiz.html">Awesome AI Architect</a> knowledge base</strong> - Master architecture modeling techniques and notations for effective communication and documentation</p>
+</blockquote>
+<figure>
+<img src="../../img/sa/architecture-modeling.png" alt="Architecture Modeling" />
+<figcaption aria-hidden="true">Architecture Modeling</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<p><strong>Architecture modeling is the art of creating visual representations of system architecture to communicate design decisions, facilitate understanding, and guide implementation.</strong> Effective modeling uses appropriate notations, follows best practices, and serves the needs of different stakeholders.</p>
+<p><strong>Key takeaway:</strong> Good architecture models are not just pretty pictures—they’re communication tools that help stakeholders understand, validate, and implement architectural decisions.</p>
+<h2 id="overview">Overview</h2>
+<p>Architecture modeling involves creating visual representations of system architecture using various notations and diagrams. These models serve multiple purposes: communication with stakeholders, documentation of design decisions, analysis of system properties, and guidance for implementation teams. The choice of modeling notation depends on the audience, purpose, and level of detail required.</p>
+<h2 id="types-of-architecture-models">Types of Architecture Models</h2>
+<h3 id="structural-models">Structural Models</h3>
+<p>Structural models show the static organization of system components and their relationships.</p>
+<p><strong>Common Types:</strong> - <strong>Component Diagrams</strong>: Show system components and their interfaces - <strong>Class Diagrams</strong>: Show object-oriented design - <strong>Package Diagrams</strong>: Show logical organization - <strong>Deployment Diagrams</strong>: Show physical deployment</p>
+<h3 id="behavioral-models">Behavioral Models</h3>
+<p>Behavioral models show how the system behaves over time and responds to events.</p>
+<p><strong>Common Types:</strong> - <strong>Sequence Diagrams</strong>: Show interactions between components - <strong>Activity Diagrams</strong>: Show business processes and workflows - <strong>State Diagrams</strong>: Show system state changes - <strong>Use Case Diagrams</strong>: Show user interactions</p>
+<h3 id="cross-cutting-models">Cross-Cutting Models</h3>
+<p>Cross-cutting models address concerns that span multiple components.</p>
+<p><strong>Common Types:</strong> - <strong>Security Models</strong>: Show security boundaries and controls - <strong>Performance Models</strong>: Show performance characteristics - <strong>Deployment Models</strong>: Show physical architecture - <strong>Integration Models</strong>: Show system integration points</p>
+<h2 id="modeling-notations">Modeling Notations</h2>
+<h3 id="unified-modeling-language-uml">Unified Modeling Language (UML)</h3>
+<p>UML is the most widely used modeling language for software architecture.</p>
+<h4 id="component-diagrams">Component Diagrams</h4>
+<p>Show the structure of system components and their relationships.</p>
+<p><strong>Key Elements:</strong> - <strong>Components</strong>: Rectangular boxes representing system parts - <strong>Interfaces</strong>: Circles or lollipops showing provided/required interfaces - <strong>Dependencies</strong>: Dashed arrows showing relationships - <strong>Ports</strong>: Connection points on components</p>
+<p><strong>Example:</strong></p>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;E-Commerce System&quot;
+        A[Web Interface]
+        B[Order Service]
+        C[Payment Service]
+        D[Inventory Service]
+        E[Database]
+        
+        A --&gt; B
+        A --&gt; C
+        B --&gt; D
+        B --&gt; E
+        C --&gt; E
+        D --&gt; E
+    end</code></pre>
+<h4 id="sequence-diagrams">Sequence Diagrams</h4>
+<p>Show interactions between components over time.</p>
+<p><strong>Key Elements:</strong> - <strong>Lifelines</strong>: Vertical lines representing components - <strong>Messages</strong>: Arrows showing interactions - <strong>Activation Boxes</strong>: Show when components are active - <strong>Return Messages</strong>: Show responses</p>
+<p><strong>Example:</strong></p>
+<pre class="mermaid"><code>sequenceDiagram
+    participant U as User
+    participant W as Web Interface
+    participant O as Order Service
+    participant P as Payment Service
+    participant D as Database
+    
+    U-&gt;&gt;W: Place Order
+    W-&gt;&gt;O: Create Order
+    O-&gt;&gt;D: Save Order
+    O-&gt;&gt;P: Process Payment
+    P-&gt;&gt;D: Update Payment Status
+    P--&gt;&gt;O: Payment Result
+    O--&gt;&gt;W: Order Confirmation
+    W--&gt;&gt;U: Order Placed</code></pre>
+<h4 id="class-diagrams">Class Diagrams</h4>
+<p>Show object-oriented design with classes, attributes, and methods.</p>
+<p><strong>Key Elements:</strong> - <strong>Classes</strong>: Rectangles with name, attributes, and methods - <strong>Relationships</strong>: Inheritance, association, composition, aggregation - <strong>Visibility</strong>: Public (+), Private (-), Protected (#) - <strong>Multiplicity</strong>: One-to-one, one-to-many relationships</p>
+<h4 id="state-diagrams">State Diagrams</h4>
+<p>Show how system states change in response to events.</p>
+<p><strong>Key Elements:</strong> - <strong>States</strong>: Rounded rectangles representing system states - <strong>Transitions</strong>: Arrows showing state changes - <strong>Events</strong>: Triggers for state changes - <strong>Actions</strong>: Activities performed during transitions</p>
+<h3 id="business-process-model-and-notation-bpmn">Business Process Model and Notation (BPMN)</h3>
+<p>BPMN is specifically designed for modeling business processes.</p>
+<h4 id="key-elements">Key Elements</h4>
+<p><strong>Flow Objects:</strong> - <strong>Events</strong>: Circles representing start, intermediate, and end events - <strong>Activities</strong>: Rectangles representing tasks or processes - <strong>Gateways</strong>: Diamonds representing decision points</p>
+<p><strong>Connecting Objects:</strong> - <strong>Sequence Flows</strong>: Solid arrows showing process flow - <strong>Message Flows</strong>: Dashed arrows showing message exchange - <strong>Associations</strong>: Dotted lines showing relationships</p>
+<p><strong>Swimlanes:</strong> - <strong>Pools</strong>: Represent different organizations or systems - <strong>Lanes</strong>: Represent different roles or departments</p>
+<p><strong>Example:</strong></p>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Order Processing Pool&quot;
+        subgraph &quot;Customer Lane&quot;
+            A[Place Order]
+            B[Receive Confirmation]
+        end
+        
+        subgraph &quot;System Lane&quot;
+            C[Validate Order]
+            D[Process Payment]
+            E[Update Inventory]
+            F[Send Confirmation]
+        end
+        
+        A --&gt; C
+        C --&gt; D
+        D --&gt; E
+        E --&gt; F
+        F --&gt; B
+    end</code></pre>
+<h3 id="c4-model">C4 Model</h3>
+<p>The C4 model provides a hierarchical approach to software architecture modeling.</p>
+<h4 id="levels-of-detail">Levels of Detail</h4>
+<p><strong>Level 1 - System Context:</strong> - Shows the system in its environment - Identifies users and external systems - High-level view for stakeholders</p>
+<p><strong>Level 2 - Container Diagram:</strong> - Shows the high-level shape of the architecture - Identifies major containers and their responsibilities - Shows how containers communicate</p>
+<p><strong>Level 3 - Component Diagram:</strong> - Shows how a container is made up of components - Shows the responsibilities of each component - Shows the technology choices</p>
+<p><strong>Level 4 - Code Diagram:</strong> - Shows how components are implemented - Shows classes and their relationships - Most detailed level</p>
+<h4 id="example-c4-diagrams">Example C4 Diagrams</h4>
+<p><strong>System Context:</strong></p>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;E-Commerce System Context&quot;
+        U[Customer]
+        A[E-Commerce System]
+        B[Payment Gateway]
+        C[Inventory System]
+        D[Email Service]
+        
+        U --&gt; A
+        A --&gt; B
+        A --&gt; C
+        A --&gt; D
+    end</code></pre>
+<p><strong>Container Diagram:</strong></p>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;E-Commerce System Containers&quot;
+        A[Web Application]
+        B[API Gateway]
+        C[Order Service]
+        D[Payment Service]
+        E[Database]
+        
+        A --&gt; B
+        B --&gt; C
+        B --&gt; D
+        C --&gt; E
+        D --&gt; E
+    end</code></pre>
+<h3 id="archimate">ArchiMate</h3>
+<p>ArchiMate is an enterprise architecture modeling language.</p>
+<h4 id="core-layers">Core Layers</h4>
+<p><strong>Business Layer:</strong> - Business actors, roles, and processes - Business services and functions - Business objects and data</p>
+<p>** Application Layer:** - Application components and interfaces - Application services and functions - Data objects</p>
+<p><strong>Technology Layer:</strong> - Technology components and interfaces - Technology services and functions - Artifacts and data</p>
+<h4 id="key-elements-1">Key Elements</h4>
+<p><strong>Active Structure Elements:</strong> - Actors, roles, components, nodes - Represent who or what performs behavior</p>
+<p><strong>Behavior Elements:</strong> - Processes, functions, services, events - Represent what happens</p>
+<p><strong>Passive Structure Elements:</strong> - Objects, data objects, artifacts - Represent what is acted upon</p>
+<h2 id="flowcharts-and-mind-maps">Flowcharts and Mind Maps</h2>
+<h3 id="flowcharts">Flowcharts</h3>
+<p>Flowcharts show the flow of control through a process or algorithm.</p>
+<p><strong>Key Elements:</strong> - <strong>Start/End</strong>: Ovals or rounded rectangles - <strong>Process</strong>: Rectangles - <strong>Decision</strong>: Diamonds - <strong>Input/Output</strong>: Parallelograms - <strong>Connectors</strong>: Arrows</p>
+<p><strong>Best Practices:</strong> - Use standard symbols - Keep it simple and clear - Use consistent formatting - Include decision criteria - Show all possible paths</p>
+<h3 id="mind-maps">Mind Maps</h3>
+<p>Mind maps show hierarchical information and relationships.</p>
+<p><strong>Key Elements:</strong> - <strong>Central Topic</strong>: Main subject in the center - <strong>Branches</strong>: Main categories radiating out - <strong>Sub-branches</strong>: Detailed topics - <strong>Keywords</strong>: Key concepts and ideas</p>
+<p><strong>Benefits:</strong> - Visual organization of information - Easy to understand relationships - Flexible and adaptable - Good for brainstorming</p>
+<h2 id="best-drawing-practices">Best Drawing Practices</h2>
+<h3 id="general-principles">General Principles</h3>
+<h4 id="know-your-audience">1. Know Your Audience</h4>
+<ul>
+<li><strong>Executives</strong>: High-level, business-focused diagrams</li>
+<li><strong>Developers</strong>: Technical, detailed diagrams</li>
+<li><strong>Operations</strong>: Infrastructure and deployment diagrams</li>
+<li><strong>Users</strong>: User experience and workflow diagrams</li>
+</ul>
+<h4 id="use-consistent-notation">2. Use Consistent Notation</h4>
+<ul>
+<li>Stick to one notation per diagram</li>
+<li>Use standard symbols and conventions</li>
+<li>Maintain consistent formatting</li>
+<li>Include a legend when needed</li>
+</ul>
+<h4 id="keep-it-simple">3. Keep It Simple</h4>
+<ul>
+<li>Focus on essential information</li>
+<li>Avoid unnecessary details</li>
+<li>Use clear, readable text</li>
+<li>Maintain good visual hierarchy</li>
+</ul>
+<h4 id="make-it-readable">4. Make It Readable</h4>
+<ul>
+<li>Use appropriate font sizes</li>
+<li>Ensure good contrast</li>
+<li>Avoid overcrowding</li>
+<li>Use white space effectively</li>
+</ul>
+<h3 id="diagram-layout">Diagram Layout</h3>
+<h4 id="logical-flow">1. Logical Flow</h4>
+<ul>
+<li>Arrange elements in logical order</li>
+<li>Use consistent direction (top-to-bottom, left-to-right)</li>
+<li>Group related elements together</li>
+<li>Show clear relationships</li>
+</ul>
+<h4 id="visual-hierarchy">2. Visual Hierarchy</h4>
+<ul>
+<li>Use size to show importance</li>
+<li>Use color to show categories</li>
+<li>Use position to show relationships</li>
+<li>Use emphasis to highlight key points</li>
+</ul>
+<h4 id="clarity">3. Clarity</h4>
+<ul>
+<li>Use descriptive labels</li>
+<li>Avoid abbreviations when possible</li>
+<li>Include necessary context</li>
+<li>Remove unnecessary elements</li>
+</ul>
+<h3 id="color-and-styling">Color and Styling</h3>
+<h4 id="color-usage">1. Color Usage</h4>
+<ul>
+<li>Use color purposefully</li>
+<li>Maintain consistency across diagrams</li>
+<li>Consider colorblind accessibility</li>
+<li>Use color to show categories or status</li>
+</ul>
+<h4 id="typography">2. Typography</h4>
+<ul>
+<li>Use readable fonts</li>
+<li>Maintain consistent font sizes</li>
+<li>Use bold for emphasis</li>
+<li>Avoid too many font styles</li>
+</ul>
+<h4 id="visual-elements">3. Visual Elements</h4>
+<ul>
+<li>Use appropriate line weights</li>
+<li>Maintain consistent spacing</li>
+<li>Use shapes to show different types</li>
+<li>Include visual cues for relationships</li>
+</ul>
+<h2 id="architecture-modeling-tools">Architecture Modeling Tools</h2>
+<h3 id="enterprise-architecture-tools">Enterprise Architecture Tools</h3>
+<h4 id="sparx-systems-enterprise-architect">Sparx Systems Enterprise Architect</h4>
+<ul>
+<li>Comprehensive UML modeling</li>
+<li>Code generation and reverse engineering</li>
+<li>Team collaboration features</li>
+<li>Integration with development tools</li>
+</ul>
+<h4 id="archi">Archi</h4>
+<ul>
+<li>Free, open-source ArchiMate modeling</li>
+<li>Cross-platform compatibility</li>
+<li>Plugin architecture</li>
+<li>Active community support</li>
+</ul>
+<h4 id="orbus-software-iserver">Orbus Software iServer</h4>
+<ul>
+<li>Enterprise architecture management</li>
+<li>Integration with Microsoft Office</li>
+<li>Collaborative modeling</li>
+<li>Governance and compliance</li>
+</ul>
+<h3 id="cloud-architecture-tools">Cloud Architecture Tools</h3>
+<h4 id="aws-architecture-center">AWS Architecture Center</h4>
+<ul>
+<li>Pre-built architecture diagrams</li>
+<li>Best practice guidance</li>
+<li>Integration with AWS services</li>
+<li>Free to use</li>
+</ul>
+<h4 id="azure-architecture-center">Azure Architecture Center</h4>
+<ul>
+<li>Microsoft Azure reference architectures</li>
+<li>Solution templates</li>
+<li>Best practice guidance</li>
+<li>Integration with Azure services</li>
+</ul>
+<h4 id="google-cloud-architecture-center">Google Cloud Architecture Center</h4>
+<ul>
+<li>Google Cloud reference architectures</li>
+<li>Solution patterns</li>
+<li>Best practice guidance</li>
+<li>Integration with Google Cloud</li>
+</ul>
+<h3 id="general-purpose-tools">General Purpose Tools</h3>
+<h4 id="lucidchart">Lucidchart</h4>
+<ul>
+<li>Web-based diagramming</li>
+<li>Real-time collaboration</li>
+<li>Extensive template library</li>
+<li>Integration with popular tools</li>
+</ul>
+<h4 id="draw.io-now-diagrams.net">Draw.io (now diagrams.net)</h4>
+<ul>
+<li>Free, web-based tool</li>
+<li>Offline capability</li>
+<li>Extensive shape libraries</li>
+<li>Integration with Google Drive</li>
+</ul>
+<h4 id="microsoft-visio">Microsoft Visio</h4>
+<ul>
+<li>Professional diagramming</li>
+<li>Integration with Office 365</li>
+<li>Extensive template library</li>
+<li>Advanced formatting options</li>
+</ul>
+<h4 id="miro">Miro</h4>
+<ul>
+<li>Collaborative whiteboarding</li>
+<li>Real-time collaboration</li>
+<li>Template library</li>
+<li>Integration with popular tools</li>
+</ul>
+<h2 id="modeling-best-practices">Modeling Best Practices</h2>
+<h3 id="start-with-the-big-picture">1. Start with the Big Picture</h3>
+<p>Begin with high-level models and drill down into details.</p>
+<h3 id="use-multiple-views">2. Use Multiple Views</h3>
+<p>Create different models for different concerns and stakeholders.</p>
+<h3 id="keep-models-current">3. Keep Models Current</h3>
+<p>Update models as the system evolves.</p>
+<h3 id="validate-with-stakeholders">4. Validate with Stakeholders</h3>
+<p>Ensure models accurately represent stakeholder understanding.</p>
+<h3 id="use-appropriate-detail-level">5. Use Appropriate Detail Level</h3>
+<p>Match the level of detail to the audience and purpose.</p>
+<h3 id="document-assumptions">6. Document Assumptions</h3>
+<p>Include assumptions and constraints in model documentation.</p>
+<h3 id="version-control">7. Version Control</h3>
+<p>Use version control for model artifacts.</p>
+<h3 id="link-to-implementation">8. Link to Implementation</h3>
+<p>Maintain traceability between models and code.</p>
+<h2 id="common-modeling-mistakes">Common Modeling Mistakes</h2>
+<h3 id="over-modeling">1. Over-Modeling</h3>
+<p>Including too much detail for the intended audience.</p>
+<h3 id="under-modeling">2. Under-Modeling</h3>
+<p>Not including enough detail to be useful.</p>
+<h3 id="inconsistent-notation">3. Inconsistent Notation</h3>
+<p>Mixing different notations in the same diagram.</p>
+<h3 id="poor-layout">4. Poor Layout</h3>
+<p>Making diagrams difficult to read and understand.</p>
+<h3 id="outdated-models">5. Outdated Models</h3>
+<p>Not keeping models current with system changes.</p>
+<h3 id="missing-context">6. Missing Context</h3>
+<p>Not providing enough context for understanding.</p>
+<h3 id="tool-overuse">7. Tool Overuse</h3>
+<p>Focusing on tool features rather than communication.</p>
+<h2 id="architecture-views-and-viewpoints">Architecture Views and Viewpoints</h2>
+<h3 id="architectural-view-model">4+1 Architectural View Model</h3>
+<p>The 4+1 view model provides a comprehensive approach to architecture modeling.</p>
+<h4 id="logical-view">Logical View</h4>
+<ul>
+<li>Shows the system’s functional requirements</li>
+<li>Uses class diagrams, sequence diagrams</li>
+<li>Focuses on business logic and data</li>
+</ul>
+<h4 id="process-view">Process View</h4>
+<ul>
+<li>Shows the system’s dynamic behavior</li>
+<li>Uses activity diagrams, sequence diagrams</li>
+<li>Focuses on concurrency and synchronization</li>
+</ul>
+<h4 id="physical-view">Physical View</h4>
+<ul>
+<li>Shows the system’s deployment</li>
+<li>Uses deployment diagrams</li>
+<li>Focuses on hardware and software mapping</li>
+</ul>
+<h4 id="development-view">Development View</h4>
+<ul>
+<li>Shows the system’s static organization</li>
+<li>Uses package diagrams, component diagrams</li>
+<li>Focuses on software organization</li>
+</ul>
+<h4 id="use-case-view">Use Case View</h4>
+<ul>
+<li>Shows the system’s functionality</li>
+<li>Uses use case diagrams</li>
+<li>Focuses on user interactions</li>
+</ul>
+<h3 id="togaf-architecture-views">TOGAF Architecture Views</h3>
+<h4 id="business-architecture-view">Business Architecture View</h4>
+<ul>
+<li>Business processes and capabilities</li>
+<li>Organizational structure</li>
+<li>Business services and functions</li>
+</ul>
+<h4 id="information-systems-architecture-view">Information Systems Architecture View</h4>
+<ul>
+<li>Application architecture</li>
+<li>Data architecture</li>
+<li>Integration architecture</li>
+</ul>
+<h4 id="technology-architecture-view">Technology Architecture View</h4>
+<ul>
+<li>Technology components</li>
+<li>Infrastructure services</li>
+<li>Technology standards</li>
+</ul>
+<h2 id="conclusion">Conclusion</h2>
+<p>Architecture modeling is a critical skill for solution architects. It provides a means to communicate complex architectural concepts, document design decisions, and guide implementation teams. The key to effective modeling is choosing the right notation for the right audience and purpose, following best practices for clarity and consistency, and keeping models current with system evolution.</p>
+<p>Remember that models are communication tools, not ends in themselves. Focus on creating models that serve their intended purpose and audience, and don’t be afraid to iterate and improve them as your understanding of the system evolves.</p>
+<hr />
+<h2 id="references">References</h2>
+<ul>
+<li>“Software Architecture in Practice” by Len Bass, Paul Clements, and Rick Kazman</li>
+<li>“The C4 Model for Software Architecture” by Simon Brown</li>
+<li>“UML Distilled” by Martin Fowler</li>
+<li>“BPMN 2.0 Handbook” by Bruce Silver</li>
+<li>“ArchiMate 3.0 Specification” by The Open Group</li>
+<li>“Visualizing Software Architecture” by Simon Brown</li>
+<li>“Documenting Software Architectures” by Paul Clements, Felix Bachmann, and Len Bass</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/01-fundamentos/architecture-modeling.html">Marcar como leída</button><div class="paginacion"><a href="presales-architecture.html"><span class="et">← Anterior</span>Presales Architecture</a><a class="sig" href="technical-architecture.html"><span class="et">Siguiente →</span>Technical Architecture</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

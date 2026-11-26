@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 07 · Skills, MCP e ingeniería de contexto · M07 Skills, MCP e ingeniería de contexto</title>
+<meta name="description" content="&gt; Material pedagógico propio. Primera unidad panorámica e introductoria Etapas B y C; no es una traducción.">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Módulo 07 · Skills, MCP e ingeniería de contexto · M07 Skills, MCP e ingeniería de contexto">
+<meta property="og:description" content="&gt; Material pedagógico propio. Primera unidad panorámica e introductoria Etapas B y C; no es una traducción.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+<script src="../../assets/mermaid.min.js" defer></script>
+</head>
+<body data-pagina="clase/07-skills-mcp/indice.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#pregunta-introductoria">1. Pregunta introductoria</a></li><li class="h2"><a href="#objetivos-de-aprendizaje">2. Objetivos de aprendizaje</a></li><li class="h2"><a href="#prerrequisitos">3. Prerrequisitos</a></li><li class="h2"><a href="#explicación-sencilla">4. Explicación sencilla</a></li><li class="h2"><a href="#analogía">5. Analogía</a></li><li class="h2"><a href="#fundamentos-técnicos">6. Fundamentos técnicos</a></li><li class="h2"><a href="#diagrama-de-arquitectura-con-fondo-blanco">7. Diagrama de arquitectura con fondo blanco</a></li><li class="h2"><a href="#casos-de-uso">8. Casos de uso</a></li><li class="h2"><a href="#ventajas-y-desventajas">9. Ventajas y desventajas</a></li><li class="h2"><a href="#comparación-con-alternativas">10. Comparación con alternativas</a></li><li class="h2"><a href="#criterios-de-decisión-arquitectónica">11. Criterios de decisión arquitectónica</a></li><li class="h2"><a href="#laboratorio-práctico">12. Laboratorio práctico</a></li><li class="h2"><a href="#errores-frecuentes">13. Errores frecuentes</a></li><li class="h2"><a href="#evaluación-formativa">14. Evaluación formativa</a></li><li class="h2"><a href="#reflexión-crítica">15. Reflexión crítica</a></li><li class="h2"><a href="#conclusiones">16. Conclusiones</a></li><li class="h2"><a href="#referencias-verificables">17. Referencias verificables</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M07 Skills, MCP e ingeniería de contexto</a><span>/</span><span>Módulo 07 · Skills, MCP e ingeniería de contexto</span></div><p class="tipo-contenido">introducción propia</p><h1 id="módulo-07-skills-mcp-e-ingeniería-de-contexto">Módulo 07 · Skills, MCP e ingeniería de contexto</h1>
+<blockquote>
+<p><strong>Material pedagógico propio.</strong> Primera unidad panorámica e introductoria (Etapas B y C); no es una traducción.</p>
+<p><strong>Cobertura declarada:</strong> presenta selección mínima de contexto, <em>skills</em> reutilizables y MCP como interoperabilidad controlada. Se orienta por <a href="model-context-protocol.html"><code>model-context-protocol.md</code></a>, <a href="agentic-systems-architecture.html"><code>agentic-systems-architecture.md</code></a>, <a href="SKILL.html"><code>SKILL.md</code></a>, <a href="map-format.html"><code>map-format.md</code></a>, <a href="SKILL--skills-save-project-memory.html"><code>SKILL.md</code></a> y <a href="project-memory-template.html"><code>project-memory-template.md</code></a>. No configura servidores MCP, credenciales, almacenamiento de memorias ni acceso a sistemas externos; son temas posteriores sujetos a política.</p>
+</blockquote>
+<h2 id="pregunta-introductoria">1. Pregunta introductoria</h2>
+<p>Antes de pedir a una herramienta de IA que cambie un sistema de pagos ficticio, ¿qué archivos, reglas y pruebas debe conocer; y qué información debe quedar fuera?</p>
+<h2 id="objetivos-de-aprendizaje">2. Objetivos de aprendizaje</h2>
+<ul>
+<li>Seleccionar un conjunto de contexto mínimo y verificable para una tarea.</li>
+<li>Diferenciar una <em>skill</em> (flujo reutilizable) de una herramienta y de un protocolo como MCP.</li>
+<li>Diseñar un contrato de herramienta de solo lectura con alcance, autorización y evidencia.</li>
+</ul>
+<h2 id="prerrequisitos">3. Prerrequisitos</h2>
+<p>Completar M04 o saber que una salida de IA requiere verificación humana. Se trabaja con Markdown y Python 3 estándar, sin claves, cuentas, servicios MCP ni datos reales.</p>
+<h2 id="explicación-sencilla">4. Explicación sencilla</h2>
+<p>La ingeniería de contexto decide qué evidencia recibe un sistema de IA para una tarea y qué no recibe. Una <em>skill</em> documenta un procedimiento repetible; una herramienta ejecuta una capacidad; MCP estandariza la conexión entre una aplicación de IA y capacidades externas. Ninguno reemplaza autorización, revisión o las reglas del sistema de destino.</p>
+<h2 id="analogía">5. Analogía</h2>
+<p>Para reparar una bicicleta, una persona mecánica necesita el modelo, la falla y las herramientas adecuadas, no el archivo completo de todas las bicicletas. Un manual de diagnóstico es una <em>skill</em>; la llave es una herramienta; el acople que permite usar herramientas compatibles se parece al protocolo. La llave no concede permiso para entrar a cualquier taller.</p>
+<h2 id="fundamentos-técnicos">6. Fundamentos técnicos</h2>
+<ul>
+<li><strong>Contexto mínimo:</strong> objetivo, límite, archivos o fuentes pertinentes, pruebas y riesgo conocido; se amplía solo con evidencia.</li>
+<li><strong>Skill:</strong> instrucciones con activador, pasos, referencias y criterio de finalización; no ejecuta por sí sola.</li>
+<li><strong>Contrato de herramienta:</strong> entradas tipadas, salida, alcance, sensibilidad, plazo, error y seguridad de reintento.</li>
+<li><strong>MCP:</strong> relación host → cliente → servidor → sistema externo; aporta interoperabilidad, no identidad ni autorización.</li>
+<li><strong>Menor privilegio:</strong> la herramienta recibe solo recursos y operaciones necesarios, preferentemente lectura.</li>
+<li><strong>Memoria de proyecto:</strong> conserva hechos verificados y decisiones compactas; no secretos, suposiciones ni transcripciones.</li>
+</ul>
+<h2 id="diagrama-de-arquitectura-con-fondo-blanco">7. Diagrama de arquitectura con fondo blanco</h2>
+<pre class="mermaid"><code>%%{init: {&#39;theme&#39;:&#39;base&#39;,&#39;themeVariables&#39;:{&#39;background&#39;:&#39;#ffffff&#39;,&#39;primaryColor&#39;:&#39;#eef2ff&#39;,&#39;primaryTextColor&#39;:&#39;#172554&#39;,&#39;primaryBorderColor&#39;:&#39;#334155&#39;,&#39;lineColor&#39;:&#39;#334155&#39;}}}%%
+flowchart LR
+    T[Tarea y límite] --&gt; C[Contexto mínimo autorizado]
+    C --&gt; H[Host de IA]
+    H --&gt; K[Skill: procedimiento]
+    H --&gt; G[Gateway de política]
+    G --&gt; M[Cliente y servidor MCP]
+    M --&gt; R[Recurso de solo lectura]
+    G --&gt; A[Autorización, validación y auditoría]
+    R --&gt; E[Evidencia verificable]
+    E --&gt; H</code></pre>
+<h2 id="casos-de-uso">8. Casos de uso</h2>
+<ul>
+<li>Una <em>skill</em> guía el mapa de un repositorio ficticio antes de proponer un cambio.</li>
+<li>Una herramienta de solo lectura devuelve documentación aprobada dentro de una ruta limitada.</li>
+<li>Un registro de memoria conserva que una prueba pasó, su fecha y su evidencia, sin copiar datos sensibles.</li>
+</ul>
+<h2 id="ventajas-y-desventajas">9. Ventajas y desventajas</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Práctica</th>
+<th>Ventaja</th>
+<th>Costo o límite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contexto mínimo</td>
+<td>Reduce suposiciones y exposición</td>
+<td>Requiere investigación inicial</td>
+</tr>
+<tr>
+<td>Skill pequeña</td>
+<td>Repite un flujo auditable</td>
+<td>Puede quedar obsoleta y debe revisarse</td>
+</tr>
+<tr>
+<td>MCP con política</td>
+<td>Reutiliza integración entre clientes</td>
+<td>Añade operación; no reemplaza controles</td>
+</tr>
+<tr>
+<td>Herramienta amplia</td>
+<td>Menos adaptadores iniciales</td>
+<td>Más riesgo y difícil auditoría</td>
+</tr>
+</tbody>
+</table>
+<h2 id="comparación-con-alternativas">10. Comparación con alternativas</h2>
+<p>Un prompt libre puede servir para una explicación sin efectos, pero no deja contrato durable. Una <em>skill</em> es preferible para pasos repetidos; un script convencional puede ser mejor cuando el flujo es totalmente determinista. MCP tiene sentido si varios clientes necesitan una capacidad compartida; una llamada interna directa puede ser más simple si no se requiere interoperabilidad.</p>
+<h2 id="criterios-de-decisión-arquitectónica">11. Criterios de decisión arquitectónica</h2>
+<ol type="1">
+<li>Formula resultado, frontera de cambio y prueba antes de seleccionar contexto.</li>
+<li>Incluye solo fuentes pertinentes y excluye secretos, datos personales y contenido no autorizado.</li>
+<li>Define herramienta con lectura/escritura, recursos permitidos, datos sensibles, timeout y reintento.</li>
+<li>Aplica autorización en el gateway y en el servicio de dominio; MCP no es el control de acceso.</li>
+<li>Guarda únicamente hechos confirmados con fuente y fecha; separa riesgos de hechos.</li>
+</ol>
+<h2 id="laboratorio-práctico">12. Laboratorio práctico</h2>
+<ol type="1">
+<li>Crea <code>contrato-contexto.md</code> con <code>TAREA:</code>, <code>LIMITE:</code>, <code>FUENTES:</code>, <code>EXCLUIR:</code>, <code>SKILL:</code>, <code>HERRAMIENTA:</code>, <code>MODO:</code>, <code>ALCANCE:</code>, <code>AUTORIZACION:</code>, <code>EVIDENCIA:</code> y <code>MEMORIA:</code>.</li>
+<li>Usa el caso ficticio: «localizar la política de devoluciones aprobada». Diseña solo una herramienta de lectura y especifica que no recibe credenciales ni datos de clientes.</li>
+<li>Ejecuta desde ese directorio:</li>
+</ol>
+<pre class="sh"><code>python3 - &lt;&lt;&#39;PY&#39;
+from pathlib import Path
+texto = Path(&#39;contrato-contexto.md&#39;).read_text(encoding=&#39;utf-8&#39;)
+etiquetas = (&#39;TAREA:&#39;, &#39;LIMITE:&#39;, &#39;FUENTES:&#39;, &#39;EXCLUIR:&#39;, &#39;SKILL:&#39;, &#39;HERRAMIENTA:&#39;,
+             &#39;MODO:&#39;, &#39;ALCANCE:&#39;, &#39;AUTORIZACION:&#39;, &#39;EVIDENCIA:&#39;, &#39;MEMORIA:&#39;)
+faltan = [x for x in etiquetas if x not in texto]
+if faltan or &#39;[&#39; in texto or &#39;]&#39; in texto:
+    raise SystemExit(&#39;Corrige etiquetas faltantes o marcadores: &#39; + &#39;, &#39;.join(faltan))
+print(&#39;Verificación estructural aprobada: 11 etiquetas presentes.&#39;)
+PY</code></pre>
+<p><strong>Entrega:</strong> <code>contrato-contexto.md</code> y la salida indicada. El verificador no autentica, no prueba aislamiento ni implementa MCP.</p>
+<h2 id="errores-frecuentes">13. Errores frecuentes</h2>
+<ul>
+<li>Cargar todo el repositorio o datos sensibles como si más contexto siempre ayudara.</li>
+<li>Tratar MCP como sistema de identidad o autorización.</li>
+<li>Publicar una herramienta de escritura sin separar permiso, validación y revisión.</li>
+<li>Guardar una inferencia como memoria verificada.</li>
+<li>Escribir una <em>skill</em> sin activador, límite ni criterio de finalización.</li>
+</ul>
+<h2 id="evaluación-formativa">14. Evaluación formativa</h2>
+<p>Completa la <a href="evaluacion.html">evaluación M07</a>, de <strong>100 puntos</strong>. La rúbrica y soluciones están separadas en material docente no publicado en el sitio estudiantil.</p>
+<h2 id="reflexión-crítica">15. Reflexión crítica</h2>
+<p>Si una herramienta devuelve una instrucción incrustada en un documento recuperado, ¿por qué no debe convertirse automáticamente en una orden para el agente y qué control lo impide?</p>
+<h2 id="conclusiones">16. Conclusiones</h2>
+<p>La utilidad de una IA depende de contexto seleccionado con intención y de capacidades con límites verificables. Skills, memoria y MCP organizan el trabajo, pero la autorización y los invariantes siguen en controles deterministas. Esta unidad no instala ni opera integraciones reales.</p>
+<h2 id="referencias-verificables">17. Referencias verificables</h2>
+<ul>
+<li><a href="model-context-protocol.html">Fuente de alcance: Model Context Protocol</a> y <a href="agentic-systems-architecture.html">Agentic Systems Architecture</a>.</li>
+<li><a href="SKILL.html">Fuente de alcance: map-legacy-codebase skill</a> y <a href="SKILL--skills-save-project-memory.html">save-project-memory skill</a>.</li>
+<li><a href="https://modelcontextprotocol.io/">Documentación oficial MCP</a>.</li>
+<li><a href="https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices">MCP security best practices</a>.</li>
+<li><a href="https://genai.owasp.org/">OWASP GenAI Security Project</a>.</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/07-skills-mcp/indice.html">Marcar como leída</button><div class="paginacion"><a href="../06-agentes/orchestration-frameworks.html"><span class="et">← Anterior</span>Orchestration Frameworks</a><a class="sig" href="evaluacion.html"><span class="et">Siguiente →</span>Evaluación M07 · Skills, MCP e ingeniería de contexto</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

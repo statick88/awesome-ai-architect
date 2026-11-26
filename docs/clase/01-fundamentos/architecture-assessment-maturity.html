@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture Assessment &amp; Maturity · M01 Fundamentos de arquitectura de software</title>
+<meta name="description" content="&gt; 📚 Part of the Awesome AI Architect../README.md knowledge base - Evaluate, measure, and continuously improve architectural capabilities and organizational maturity">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Architecture Assessment &amp; Maturity · M01 Fundamentos de arquitectura de software">
+<meta property="og:description" content="&gt; 📚 Part of the Awesome AI Architect../README.md knowledge base - Evaluate, measure, and continuously improve architectural capabilities and organizational maturity">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+<script src="../../assets/mermaid.min.js" defer></script>
+</head>
+<body data-pagina="clase/01-fundamentos/architecture-assessment-maturity.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#overview">Overview</a></li><li class="h2"><a href="#architecture-assessment">Architecture Assessment</a></li><li class="h3"><a href="#assessment-frameworks">Assessment Frameworks</a></li><li class="h3"><a href="#assessment-methods">Assessment Methods</a></li><li class="h3"><a href="#technology-assessment">Technology Assessment</a></li><li class="h3"><a href="#risk-assessment">Risk Assessment</a></li><li class="h2"><a href="#maturity-models">Maturity Models</a></li><li class="h3"><a href="#architecture-maturity-assessment">Architecture Maturity Assessment</a></li><li class="h3"><a href="#cmmi-for-architecture">CMMI for Architecture</a></li><li class="h3"><a href="#digital-transformation-maturity">Digital Transformation Maturity</a></li><li class="h2"><a href="#benchmarking-best-practices">Benchmarking &amp;amp; Best Practices</a></li><li class="h3"><a href="#industry-benchmarking">Industry Benchmarking</a></li><li class="h3"><a href="#best-practice-identification">Best Practice Identification</a></li><li class="h2"><a href="#assessment-tools-techniques">Assessment Tools &amp;amp; Techniques</a></li><li class="h3"><a href="#assessment-questionnaires">Assessment Questionnaires</a></li><li class="h3"><a href="#automated-assessment-tools">Automated Assessment Tools</a></li><li class="h3"><a href="#assessment-reporting">Assessment Reporting</a></li><li class="h2"><a href="#implementation-guidelines">Implementation Guidelines</a></li><li class="h3"><a href="#assessment-planning">Assessment Planning</a></li><li class="h3"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h3"><a href="#continuous-improvement">Continuous Improvement</a></li><li class="h2"><a href="#related-topics">Related Topics</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M01 Fundamentos de arquitectura de software</a><span>/</span><span>Architecture Assessment &amp; Maturity</span></div><p class="tipo-contenido">lectura original</p><h1 id="architecture-assessment-maturity">Architecture Assessment &amp; Maturity</h1>
+<blockquote>
+<p><strong>📚 Part of the <a href="../00-panorama/indice--raiz.html">Awesome AI Architect</a> knowledge base</strong> - Evaluate, measure, and continuously improve architectural capabilities and organizational maturity</p>
+</blockquote>
+<figure>
+<img src="../../img/sa/architecture-assessment.png" alt="Architecture Assessment" />
+<figcaption aria-hidden="true">Architecture Assessment</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<p><strong>Architecture Assessment &amp; Maturity frameworks provide systematic approaches to evaluate current architectural capabilities, identify improvement opportunities, and guide transformation initiatives.</strong> They help organizations understand where they are, where they need to go, and how to get there. Think of it as a GPS for your architectural journey.</p>
+<p><strong>Key takeaway:</strong> You can’t improve what you don’t measure—assessment and maturity models provide the foundation for systematic architectural improvement.</p>
+<h2 id="overview">Overview</h2>
+<p>Architecture Assessment &amp; Maturity encompasses the methods, tools, and frameworks used to evaluate architectural capabilities across people, processes, technology, and governance dimensions. It provides objective, measurable insights into architectural effectiveness and guides improvement investments.</p>
+<h2 id="architecture-assessment">Architecture Assessment</h2>
+<h3 id="assessment-frameworks">Assessment Frameworks</h3>
+<h4 id="capability-based-assessment">Capability-Based Assessment</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Architecture Capability Model&quot;
+        A[Strategy &amp; Planning]
+        B[Design &amp; Development]
+        C[Implementation &amp; Delivery]
+        D[Operations &amp; Maintenance]
+        E[Governance &amp; Compliance]
+        
+        subgraph &quot;Assessment Dimensions&quot;
+            F[People &amp; Skills]
+            G[Process &amp; Methods]
+            H[Tools &amp; Technology]
+            I[Culture &amp; Organization]
+        end
+        
+        A -.-&gt; F
+        A -.-&gt; G
+        A -.-&gt; H
+        A -.-&gt; I
+        
+        B -.-&gt; F
+        B -.-&gt; G
+        B -.-&gt; H
+        B -.-&gt; I
+        
+        C -.-&gt; F
+        C -.-&gt; G
+        C -.-&gt; H
+        C -.-&gt; I
+        
+        D -.-&gt; F
+        D -.-&gt; G
+        D -.-&gt; H
+        D -.-&gt; I
+        
+        E -.-&gt; F
+        E -.-&gt; G
+        E -.-&gt; H
+        E -.-&gt; I
+    end</code></pre>
+<p><strong>Assessment Methodology:</strong> 1. <strong>Current State Analysis</strong>: Where are we now? 2. <strong>Target State Definition</strong>: Where do we want to be? 3. <strong>Gap Analysis</strong>: What’s the difference? 4. <strong>Roadmap Development</strong>: How do we get there? 5. <strong>Implementation Planning</strong>: What’s our action plan?</p>
+<h4 id="multi-dimensional-assessment">Multi-Dimensional Assessment</h4>
+<p><strong>Technical Architecture Assessment:</strong> - System architecture quality - Technology stack appropriateness - Integration architecture effectiveness - Performance and scalability - Security and compliance</p>
+<p><strong>Business Architecture Assessment:</strong> - Business-IT alignment - Capability model maturity - Value stream optimization - Stakeholder engagement - Strategic planning effectiveness</p>
+<p><strong>Information Architecture Assessment:</strong> - Data quality and governance - Information flow optimization - Master data management - Analytics capabilities - Knowledge management</p>
+<p><strong>Application Architecture Assessment:</strong> - Application portfolio health - Modernization needs - Integration complexity - Redundancy and gaps - Lifecycle management</p>
+<h3 id="assessment-methods">Assessment Methods</h3>
+<h4 id="quantitative-assessment">Quantitative Assessment</h4>
+<p><strong>Metrics-Based Evaluation:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Metric</th>
+<th>Target</th>
+<th>Current</th>
+<th>Gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Performance</strong></td>
+<td>System Response Time</td>
+<td>&lt;200ms</td>
+<td>350ms</td>
+<td>-150ms</td>
+</tr>
+<tr>
+<td><strong>Availability</strong></td>
+<td>System Uptime</td>
+<td>99.9%</td>
+<td>97.5%</td>
+<td>-2.4%</td>
+</tr>
+<tr>
+<td><strong>Security</strong></td>
+<td>Vulnerabilities</td>
+<td>0 Critical</td>
+<td>3 Critical</td>
+<td>-3</td>
+</tr>
+<tr>
+<td><strong>Compliance</strong></td>
+<td>Standards Adherence</td>
+<td>95%</td>
+<td>78%</td>
+<td>-17%</td>
+</tr>
+<tr>
+<td><strong>Cost</strong></td>
+<td>Architecture Debt</td>
+<td>&lt;15%</td>
+<td>28%</td>
+<td>-13%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Scoring Models:</strong></p>
+<pre class="mermaid"><code>graph LR
+    subgraph &quot;Weighted Scoring Model&quot;
+        A[Criterion 1&lt;br/&gt;Weight: 30%] --&gt; E[Total Score]
+        B[Criterion 2&lt;br/&gt;Weight: 25%] --&gt; E
+        C[Criterion 3&lt;br/&gt;Weight: 25%] --&gt; E
+        D[Criterion 4&lt;br/&gt;Weight: 20%] --&gt; E
+        
+        A1[Score: 8/10&lt;br/&gt;Weighted: 2.4] --&gt; A
+        B1[Score: 6/10&lt;br/&gt;Weighted: 1.5] --&gt; B
+        C1[Score: 7/10&lt;br/&gt;Weighted: 1.75] --&gt; C
+        D1[Score: 9/10&lt;br/&gt;Weighted: 1.8] --&gt; D
+        
+        E --&gt; F[Final Score: 7.45/10]
+    end</code></pre>
+<h4 id="qualitative-assessment">Qualitative Assessment</h4>
+<p><strong>Stakeholder Interviews:</strong> - Executive leadership perspectives - Technical team feedback - Business user experiences - External partner insights</p>
+<p><strong>Workshop-Based Assessments:</strong> - Facilitated group sessions - Collaborative problem identification - Consensus building on priorities - Action planning workshops</p>
+<p><strong>Document and Artifact Reviews:</strong> - Architecture documentation quality - Standards compliance verification - Decision rationale evaluation - Process adherence assessment</p>
+<h4 id="assessment-tools-and-techniques">Assessment Tools and Techniques</h4>
+<p><strong>Architecture Review Checklists:</strong></p>
+<pre class="markdown"><code># Technical Architecture Review Checklist
+
+## Scalability
+- [ ] Horizontal scaling capabilities defined
+- [ ] Load balancing strategy documented
+- [ ] Caching strategy implemented
+- [ ] Database scaling approach defined
+
+## Security
+- [ ] Authentication mechanism implemented
+- [ ] Authorization controls in place
+- [ ] Data encryption at rest and in transit
+- [ ] Security monitoring capabilities
+
+## Reliability
+- [ ] Fault tolerance mechanisms
+- [ ] Disaster recovery procedures
+- [ ] Monitoring and alerting systems
+- [ ] SLA requirements defined
+
+## Maintainability
+- [ ] Code quality standards followed
+- [ ] Documentation current and complete
+- [ ] Test coverage adequate
+- [ ] Change management process defined</code></pre>
+<p><strong>Automated Assessment Tools:</strong> - Static code analysis (SonarQube, CodeClimate) - Architecture conformance tools (ArchUnit, NDepend) - Security scanning (Checkmarx, Veracode) - Performance testing (JMeter, Gatling) - Infrastructure scanning (Terraform Sentinel, AWS Config)</p>
+<h3 id="technology-assessment">Technology Assessment</h3>
+<h4 id="technology-portfolio-analysis">Technology Portfolio Analysis</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Technology Assessment Matrix&quot;
+        A[Strategic Value&lt;br/&gt;High] --&gt; B[Invest/Differentiate]
+        A --&gt; C[Watch/Experiment]
+        
+        D[Strategic Value&lt;br/&gt;Low] --&gt; E[Maintain/Commodity]
+        D --&gt; F[Divest/Legacy]
+        
+        G[Technical Health&lt;br/&gt;Good]
+        H[Technical Health&lt;br/&gt;Poor]
+        
+        G --&gt; B
+        H --&gt; C
+        G --&gt; E
+        H --&gt; F
+    end</code></pre>
+<p><strong>Assessment Criteria:</strong></p>
+<p><strong>Strategic Value:</strong> - Business criticality - Competitive advantage - Innovation potential - Future readiness</p>
+<p><strong>Technical Health:</strong> - Vendor support status - Security vulnerability exposure - Performance characteristics - Integration capabilities - Skill availability</p>
+<h4 id="technology-lifecycle-assessment">Technology Lifecycle Assessment</h4>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 18%" />
+<col style="width: 20%" />
+<col style="width: 21%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr>
+<th>Technology</th>
+<th>Current Stage</th>
+<th>Strategic Value</th>
+<th>Technical Health</th>
+<th>Recommended Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Java 8</strong></td>
+<td>Mature</td>
+<td>High</td>
+<td>Good</td>
+<td>Maintain, plan upgrade</td>
+</tr>
+<tr>
+<td><strong>Legacy Mainframe</strong></td>
+<td>Declining</td>
+<td>Medium</td>
+<td>Poor</td>
+<td>Modernize/Replace</td>
+</tr>
+<tr>
+<td><strong>Kubernetes</strong></td>
+<td>Growth</td>
+<td>High</td>
+<td>Good</td>
+<td>Expand usage</td>
+</tr>
+<tr>
+<td><strong>Machine Learning</strong></td>
+<td>Emerging</td>
+<td>High</td>
+<td>Good</td>
+<td>Invest/Experiment</td>
+</tr>
+<tr>
+<td><strong>Flash Storage</strong></td>
+<td>Commodity</td>
+<td>Medium</td>
+<td>Good</td>
+<td>Standard deployment</td>
+</tr>
+</tbody>
+</table>
+<h3 id="risk-assessment">Risk Assessment</h3>
+<h4 id="architecture-risk-framework">Architecture Risk Framework</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Risk Assessment Dimensions&quot;
+        A[Technical Risks]
+        B[Business Risks]
+        C[Operational Risks]
+        D[Security Risks]
+        E[Compliance Risks]
+        
+        subgraph &quot;Risk Analysis&quot;
+            F[Risk Identification]
+            G[Risk Analysis]
+            H[Risk Evaluation]
+            I[Risk Treatment]
+            J[Risk Monitoring]
+        end
+        
+        A --&gt; F
+        B --&gt; F
+        C --&gt; F
+        D --&gt; F
+        E --&gt; F
+        
+        F --&gt; G
+        G --&gt; H
+        H --&gt; I
+        I --&gt; J
+        J --&gt; F
+    end</code></pre>
+<p><strong>Risk Assessment Template:</strong></p>
+<table>
+<colgroup>
+<col style="width: 9%" />
+<col style="width: 18%" />
+<col style="width: 10%" />
+<col style="width: 13%" />
+<col style="width: 8%" />
+<col style="width: 12%" />
+<col style="width: 19%" />
+<col style="width: 7%" />
+</colgroup>
+<thead>
+<tr>
+<th>Risk ID</th>
+<th>Risk Description</th>
+<th>Category</th>
+<th>Probability</th>
+<th>Impact</th>
+<th>Risk Score</th>
+<th>Mitigation Strategy</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AR-001</td>
+<td>Legacy system failure</td>
+<td>Technical</td>
+<td>High</td>
+<td>High</td>
+<td>9</td>
+<td>Accelerate modernization</td>
+<td>CTO</td>
+</tr>
+<tr>
+<td>AR-002</td>
+<td>Skill shortage</td>
+<td>Operational</td>
+<td>Medium</td>
+<td>High</td>
+<td>6</td>
+<td>Training program</td>
+<td>HR</td>
+</tr>
+<tr>
+<td>AR-003</td>
+<td>Vendor lock-in</td>
+<td>Strategic</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>4</td>
+<td>Multi-vendor strategy</td>
+<td>Architect</td>
+</tr>
+<tr>
+<td>AR-004</td>
+<td>Data breach</td>
+<td>Security</td>
+<td>Low</td>
+<td>High</td>
+<td>3</td>
+<td>Security controls</td>
+<td>CISO</td>
+</tr>
+</tbody>
+</table>
+<h4 id="performance-assessment">Performance Assessment</h4>
+<p><strong>Performance Benchmarking:</strong></p>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Performance Assessment Framework&quot;
+        A[Response Time] --&gt; D[User Experience Impact]
+        B[Throughput] --&gt; E[Business Capacity Impact]
+        C[Resource Utilization] --&gt; F[Cost Impact]
+        
+        subgraph &quot;Assessment Methods&quot;
+            G[Load Testing]
+            H[Stress Testing]
+            I[Endurance Testing]
+            J[Scalability Testing]
+        end
+        
+        D --&gt; G
+        E --&gt; H
+        F --&gt; I
+        D --&gt; J
+    end</code></pre>
+<p><strong>Performance Metrics:</strong></p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>System Component</th>
+<th>Metric</th>
+<th>Current</th>
+<th>Target</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Web Application</strong></td>
+<td>Response Time (95th percentile)</td>
+<td>850ms</td>
+<td>200ms</td>
+<td>🔴 Needs Attention</td>
+</tr>
+<tr>
+<td><strong>API Gateway</strong></td>
+<td>Requests per second</td>
+<td>500 RPS</td>
+<td>1000 RPS</td>
+<td>🟡 Moderate Performance</td>
+</tr>
+<tr>
+<td><strong>Database</strong></td>
+<td>Query response time</td>
+<td>50ms</td>
+<td>100ms</td>
+<td>🟢 Good Performance</td>
+</tr>
+<tr>
+<td><strong>Message Queue</strong></td>
+<td>Message throughput</td>
+<td>2000/sec</td>
+<td>5000/sec</td>
+<td>🟡 Moderate Performance</td>
+</tr>
+</tbody>
+</table>
+<h2 id="maturity-models">Maturity Models</h2>
+<h3 id="architecture-maturity-assessment">Architecture Maturity Assessment</h3>
+<h4 id="togaf-architecture-maturity-model">TOGAF Architecture Maturity Model</h4>
+<pre class="mermaid"><code>graph LR
+    subgraph &quot;Architecture Maturity Levels&quot;
+        A[Level 0&lt;br/&gt;None] --&gt; B[Level 1&lt;br/&gt;Initial]
+        B --&gt; C[Level 2&lt;br/&gt;Developing]
+        C --&gt; D[Level 3&lt;br/&gt;Defined]
+        D --&gt; E[Level 4&lt;br/&gt;Managed]
+        E --&gt; F[Level 5&lt;br/&gt;Optimizing]
+    end
+    
+    subgraph &quot;Maturity Characteristics&quot;
+        G[Process]
+        H[Skills]
+        I[Tools]
+        J[Governance]
+        K[Culture]
+    end</code></pre>
+<p><strong>Maturity Level Descriptions:</strong></p>
+<p><strong>Level 0 - None:</strong> - No formal architecture capability - Ad hoc approach to system design - Technology decisions made in isolation - No architecture documentation</p>
+<p><strong>Level 1 - Initial:</strong> - Basic awareness of architecture needs - Some informal architecture activities - Limited architecture documentation - Reactive approach to problems</p>
+<p><strong>Level 2 - Developing:</strong> - Architecture process under development - Some architecture standards defined - Basic governance structures forming - Project-level architecture focus</p>
+<p><strong>Level 3 - Defined:</strong> - Formal architecture process established - Architecture standards documented - Governance structure in place - Enterprise-wide architecture view</p>
+<p><strong>Level 4 - Managed:</strong> - Architecture metrics and KPIs defined - Continuous process improvement - Performance measurement systems - Quantitative decision making</p>
+<p><strong>Level 5 - Optimizing:</strong> - Continuous innovation and improvement - Adaptive architecture practices - Predictive capabilities - Industry leadership position</p>
+<h4 id="custom-maturity-model">Custom Maturity Model</h4>
+<p><strong>Domain-Specific Assessment:</strong></p>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Capability Area</th>
+<th>Level 1</th>
+<th>Level 2</th>
+<th>Level 3</th>
+<th>Level 4</th>
+<th>Level 5</th>
+<th>Current</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strategy Alignment</strong></td>
+<td>Ad hoc</td>
+<td>Project-level</td>
+<td>Enterprise view</td>
+<td>Measured alignment</td>
+<td>Predictive alignment</td>
+<td>Level 2</td>
+</tr>
+<tr>
+<td><strong>Design Quality</strong></td>
+<td>No standards</td>
+<td>Basic patterns</td>
+<td>Formal standards</td>
+<td>Quality metrics</td>
+<td>Continuous optimization</td>
+<td>Level 3</td>
+</tr>
+<tr>
+<td><strong>Technology Management</strong></td>
+<td>Reactive</td>
+<td>Basic portfolio</td>
+<td>Strategic portfolio</td>
+<td>Measured outcomes</td>
+<td>Adaptive portfolio</td>
+<td>Level 3</td>
+</tr>
+<tr>
+<td><strong>Skills Development</strong></td>
+<td>Individual learning</td>
+<td>Team training</td>
+<td>Formal programs</td>
+<td>Competency management</td>
+<td>Innovation culture</td>
+<td>Level 2</td>
+</tr>
+<tr>
+<td><strong>Governance</strong></td>
+<td>No governance</td>
+<td>Informal review</td>
+<td>Formal process</td>
+<td>Measured compliance</td>
+<td>Adaptive governance</td>
+<td>Level 2</td>
+</tr>
+</tbody>
+</table>
+<h3 id="cmmi-for-architecture">CMMI for Architecture</h3>
+<h4 id="cmmi-capability-levels">CMMI Capability Levels</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;CMMI Capability Levels&quot;
+        A[Level 0&lt;br/&gt;Incomplete]
+        B[Level 1&lt;br/&gt;Performed]
+        C[Level 2&lt;br/&gt;Managed]
+        D[Level 3&lt;br/&gt;Defined]
+        E[Level 4&lt;br/&gt;Quantitatively Managed]
+        F[Level 5&lt;br/&gt;Optimizing]
+        
+        A --&gt; B
+        B --&gt; C
+        C --&gt; D
+        D --&gt; E
+        E --&gt; F
+    end
+    
+    subgraph &quot;Process Areas&quot;
+        G[Requirements Development]
+        H[Technical Solution]
+        I[Product Integration]
+        J[Verification]
+        K[Validation]
+    end</code></pre>
+<p><strong>CMMI Architecture Process Areas:</strong></p>
+<p><strong>Requirements Development:</strong> - Stakeholder needs analysis - Requirements elicitation and analysis - Requirements specification - Requirements validation</p>
+<p><strong>Technical Solution:</strong> - Alternative solution analysis - Technical architecture design - Product component design - Technical data management</p>
+<p><strong>Product Integration:</strong> - Integration environment preparation - Component integration - Product assembly and delivery - Interface management</p>
+<h3 id="digital-transformation-maturity">Digital Transformation Maturity</h3>
+<h4 id="digital-maturity-framework">Digital Maturity Framework</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Digital Transformation Maturity&quot;
+        A[Digital Novice]
+        B[Digital Explorer]
+        C[Digital Adopter]
+        D[Digital Transformer]
+        E[Digital Native]
+        
+        A --&gt; B
+        B --&gt; C
+        C --&gt; D
+        D --&gt; E
+        
+        subgraph &quot;Assessment Dimensions&quot;
+            F[Digital Strategy]
+            G[Customer Experience]
+            H[Operations &amp; Technology]
+            I[Culture &amp; Organization]
+            J[Data &amp; Analytics]
+        end
+    end</code></pre>
+<p><strong>Maturity Assessment Criteria:</strong></p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 16%" />
+<col style="width: 18%" />
+<col style="width: 17%" />
+<col style="width: 21%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Digital Novice</th>
+<th>Digital Explorer</th>
+<th>Digital Adopter</th>
+<th>Digital Transformer</th>
+<th>Digital Native</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strategy</strong></td>
+<td>No digital strategy</td>
+<td>Experimenting</td>
+<td>Focused initiatives</td>
+<td>Integrated strategy</td>
+<td>Native digital</td>
+</tr>
+<tr>
+<td><strong>Customer</strong></td>
+<td>Traditional channels</td>
+<td>Some digital touchpoints</td>
+<td>Omnichannel approach</td>
+<td>Customer-centric design</td>
+<td>Real-time personalization</td>
+</tr>
+<tr>
+<td><strong>Operations</strong></td>
+<td>Manual processes</td>
+<td>Basic automation</td>
+<td>Integrated systems</td>
+<td>Intelligent automation</td>
+<td>Autonomous operations</td>
+</tr>
+<tr>
+<td><strong>Culture</strong></td>
+<td>Resistance to change</td>
+<td>Cautious adoption</td>
+<td>Embracing change</td>
+<td>Innovation-driven</td>
+<td>Digital-first mindset</td>
+</tr>
+<tr>
+<td><strong>Analytics</strong></td>
+<td>Basic reporting</td>
+<td>Descriptive analytics</td>
+<td>Predictive analytics</td>
+<td>Prescriptive analytics</td>
+<td>AI-driven insights</td>
+</tr>
+</tbody>
+</table>
+<h2 id="benchmarking-best-practices">Benchmarking &amp; Best Practices</h2>
+<h3 id="industry-benchmarking">Industry Benchmarking</h3>
+<h4 id="benchmarking-framework">Benchmarking Framework</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Benchmarking Process&quot;
+        A[Planning] --&gt; B[Analysis]
+        B --&gt; C[Integration]
+        C --&gt; D[Action]
+        D --&gt; E[Maturity]
+        E --&gt; A
+        
+        subgraph &quot;Benchmarking Types&quot;
+            F[Internal Benchmarking]
+            G[Competitive Benchmarking]
+            H[Functional Benchmarking]
+            I[Generic Benchmarking]
+        end
+    end</code></pre>
+<p><strong>Benchmarking Categories:</strong></p>
+<p><strong>Internal Benchmarking:</strong> - Compare across business units - Historical performance comparison - Best practice identification - Resource optimization</p>
+<p><strong>Competitive Benchmarking:</strong> - Direct competitor comparison - Market position analysis - Competitive advantage identification - Strategic gap analysis</p>
+<p><strong>Functional Benchmarking:</strong> - Similar function comparison - Cross-industry learning - Process improvement opportunities - Innovation identification</p>
+<p><strong>Generic Benchmarking:</strong> - Best-in-class comparison - Breakthrough improvement - Paradigm shifting - Revolutionary change</p>
+<h4 id="benchmarking-metrics">Benchmarking Metrics</h4>
+<p><strong>Architecture Efficiency Metrics:</strong></p>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 23%" />
+<col style="width: 18%" />
+<col style="width: 22%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Industry Average</th>
+<th>Top Quartile</th>
+<th>Our Performance</th>
+<th>Gap to Top Quartile</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Project Success Rate</strong></td>
+<td>65%</td>
+<td>85%</td>
+<td>72%</td>
+<td>-13%</td>
+</tr>
+<tr>
+<td><strong>Time to Market</strong></td>
+<td>9 months</td>
+<td>6 months</td>
+<td>12 months</td>
+<td>-6 months</td>
+</tr>
+<tr>
+<td><strong>Architecture Debt Ratio</strong></td>
+<td>25%</td>
+<td>15%</td>
+<td>32%</td>
+<td>-17%</td>
+</tr>
+<tr>
+<td><strong>Standards Compliance</strong></td>
+<td>78%</td>
+<td>92%</td>
+<td>68%</td>
+<td>-24%</td>
+</tr>
+<tr>
+<td><strong>Cost per Capability</strong></td>
+<td>$150K</td>
+<td>$100K</td>
+<td>$180K</td>
+<td>-$80K</td>
+</tr>
+</tbody>
+</table>
+<h3 id="best-practice-identification">Best Practice Identification</h3>
+<h4 id="best-practice-framework">Best Practice Framework</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Best Practice Management&quot;
+        A[Identification] --&gt; B[Validation]
+        B --&gt; C[Documentation]
+        C --&gt; D[Dissemination]
+        D --&gt; E[Implementation]
+        E --&gt; F[Measurement]
+        F --&gt; A
+        
+        subgraph &quot;Practice Categories&quot;
+            G[Technical Practices]
+            H[Process Practices]
+            I[Organizational Practices]
+            J[Cultural Practices]
+        end
+    end</code></pre>
+<p><strong>Best Practice Criteria:</strong> - Measurable impact on outcomes - Repeatable across contexts - Supported by evidence - Aligned with strategic objectives - Feasible for implementation</p>
+<p><strong>Practice Documentation Template:</strong></p>
+<pre class="markdown"><code># Best Practice: [Name]
+
+## Context
+When and where this practice applies
+
+## Description
+What the practice involves
+
+## Benefits
+- Quantifiable benefits
+- Qualitative improvements
+- Success metrics
+
+## Implementation
+- Prerequisites
+- Step-by-step approach
+- Resource requirements
+- Timeline
+
+## Lessons Learned
+- Common pitfalls
+- Success factors
+- Adaptation considerations
+
+## Metrics
+- How to measure success
+- KPIs and targets
+- Monitoring approach</code></pre>
+<h2 id="assessment-tools-techniques">Assessment Tools &amp; Techniques</h2>
+<h3 id="assessment-questionnaires">Assessment Questionnaires</h3>
+<h4 id="architecture-capability-self-assessment">Architecture Capability Self-Assessment</h4>
+<p><strong>Strategy &amp; Planning Assessment:</strong></p>
+<ol type="1">
+<li><strong>Architecture Vision</strong>
+<ul class="task-list">
+<li><label><input type="checkbox" />Clear architecture vision exists and is communicated</label></li>
+<li><label><input type="checkbox" />Vision aligns with business strategy</label></li>
+<li><label><input type="checkbox" />Vision is regularly reviewed and updated</label></li>
+<li><label><input type="checkbox" />Stakeholders understand and support vision</label></li>
+</ul></li>
+<li><strong>Strategic Planning</strong>
+<ul class="task-list">
+<li><label><input type="checkbox" />Architecture roadmap is developed and maintained</label></li>
+<li><label><input type="checkbox" />Roadmap aligns with business roadmap</label></li>
+<li><label><input type="checkbox" />Dependencies are identified and managed</label></li>
+<li><label><input type="checkbox" />Regular roadmap reviews are conducted</label></li>
+</ul></li>
+</ol>
+<p><strong>Rating Scale:</strong> - 1 = Not at all - 2 = Partially - 3 = Mostly - 4 = Completely</p>
+<h4 id="stakeholder-assessment-survey">Stakeholder Assessment Survey</h4>
+<p><strong>Business Stakeholder Perspective:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Rating (1-5)</th>
+<th>Comments</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How well does IT architecture support business objectives?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>How satisfied are you with system performance?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>How well are integration requirements met?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>How effectively are changes managed?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>How confident are you in system security?</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="automated-assessment-tools">Automated Assessment Tools</h3>
+<h4 id="code-quality-assessment">Code Quality Assessment</h4>
+<pre class="python"><code># Example: Architecture Conformance Testing with ArchUnit
+
+@Test
+def test_services_should_not_depend_on_controllers():
+    &quot;&quot;&quot;Services should not have dependencies on controllers.&quot;&quot;&quot;
+    assert_that(classes()
+        .that(reside_in_a_package(&quot;..service..&quot;))
+        .should(not_depend_on_classes()
+            .that(reside_in_a_package(&quot;..controller..&quot;)))) \
+        .check()
+
+@Test
+def test_repositories_should_only_be_accessed_by_services():
+    &quot;&quot;&quot;Repository layer should only be accessed by service layer.&quot;&quot;&quot;
+    assert_that(classes()
+        .that(reside_in_a_package(&quot;..repository..&quot;))
+        .should(only_be_accessed_by_classes()
+            .that(reside_in_a_package(&quot;..service..&quot;)))) \
+        .check()</code></pre>
+<h4 id="infrastructure-assessment">Infrastructure Assessment</h4>
+<pre class="yaml"><code># Example: Terraform Policy as Code with Sentinel
+
+import &quot;tfplan&quot;
+
+# Policy: Ensure all EC2 instances have proper tagging
+main = rule {
+    all tfplan.resource_changes as _, rc {
+        rc.type is &quot;aws_instance&quot; and
+        rc.change.after.tags contains &quot;Environment&quot; and
+        rc.change.after.tags contains &quot;Owner&quot; and
+        rc.change.after.tags contains &quot;CostCenter&quot;
+    }
+}</code></pre>
+<h3 id="assessment-reporting">Assessment Reporting</h3>
+<h4 id="executive-summary-dashboard">Executive Summary Dashboard</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Assessment Executive Summary&quot;
+        A[Overall Maturity Score&lt;br/&gt;2.8 / 5.0]
+        B[Key Strengths&lt;br/&gt;3 Areas]
+        C[Critical Gaps&lt;br/&gt;5 Areas]
+        D[Improvement Priority&lt;br/&gt;Top 3]
+        E[Investment Required&lt;br/&gt;$2.5M]
+        F[Expected ROI&lt;br/&gt;250%]
+        
+        subgraph &quot;Maturity Breakdown&quot;
+            G[Strategy: 3.2]
+            H[Process: 2.5]
+            I[Technology: 2.9]
+            J[People: 2.4]
+            K[Governance: 2.8]
+        end
+        
+        A --&gt; G
+        A --&gt; H
+        A --&gt; I
+        A --&gt; J
+        A --&gt; K
+    end</code></pre>
+<h4 id="detailed-assessment-report-structure">Detailed Assessment Report Structure</h4>
+<pre class="markdown"><code># Architecture Assessment Report
+
+## Executive Summary
+- Overall assessment findings
+- Key recommendations
+- Investment requirements
+- Expected outcomes
+
+## Assessment Methodology
+- Assessment approach used
+- Data sources and collection methods
+- Stakeholders involved
+- Timeline and scope
+
+## Current State Analysis
+- Capability assessment results
+- Maturity level evaluation
+- Performance metrics
+- Risk assessment findings
+
+## Gap Analysis
+- Current vs. target state comparison
+- Priority gaps identification
+- Impact analysis
+- Root cause analysis
+
+## Recommendations
+- Improvement roadmap
+- Quick wins identification
+- Strategic initiatives
+- Resource requirements
+
+## Implementation Plan
+- Phased approach
+- Timeline and milestones
+- Success metrics
+- Risk mitigation strategies
+
+## Appendices
+- Detailed metrics
+- Survey results
+- Interview summaries
+- Supporting documentation</code></pre>
+<h2 id="implementation-guidelines">Implementation Guidelines</h2>
+<h3 id="assessment-planning">Assessment Planning</h3>
+<h4 id="assessment-scope-definition">Assessment Scope Definition</h4>
+<p><strong>Scope Dimensions:</strong> - <strong>Breadth</strong>: What areas to assess (technical, business, data, etc.) - <strong>Depth</strong>: How detailed the assessment should be - <strong>Timeline</strong>: Duration and frequency of assessments - <strong>Stakeholders</strong>: Who to involve in the assessment - <strong>Resources</strong>: Budget and personnel allocation</p>
+<p><strong>Assessment Types:</strong> - <strong>Comprehensive Assessment</strong>: Full enterprise-wide evaluation - <strong>Focused Assessment</strong>: Specific domain or capability area - <strong>Health Check</strong>: Quick evaluation of key metrics - <strong>Compliance Assessment</strong>: Standards and regulatory compliance - <strong>Risk Assessment</strong>: Risk-focused evaluation</p>
+<h4 id="success-factors">Success Factors</h4>
+<p><strong>Organizational Readiness:</strong> - Executive sponsorship and support - Stakeholder commitment and engagement - Resource availability and allocation - Change management capability</p>
+<p><strong>Assessment Quality:</strong> - Clear objectives and success criteria - Appropriate methodology selection - Skilled assessment team - Objective and unbiased approach</p>
+<p><strong>Follow-Through:</strong> - Action-oriented recommendations - Implementation planning and support - Progress monitoring and tracking - Continuous improvement culture</p>
+<h3 id="common-pitfalls">Common Pitfalls</h3>
+<h4 id="assessment-for-assessments-sake">❌ <strong>Assessment for Assessment’s Sake</strong></h4>
+<ul>
+<li><strong>Problem</strong>: Conducting assessments without clear purpose</li>
+<li><strong>Solution</strong>: Define specific objectives and intended outcomes</li>
+<li><strong>Example</strong>: Annual assessments that gather dust</li>
+</ul>
+<h4 id="analysis-paralysis">❌ <strong>Analysis Paralysis</strong></h4>
+<ul>
+<li><strong>Problem</strong>: Over-analyzing without taking action</li>
+<li><strong>Solution</strong>: Focus on actionable insights and quick wins</li>
+<li><strong>Example</strong>: Six-month assessment with no implementation</li>
+</ul>
+<h4 id="unrealistic-expectations">❌ <strong>Unrealistic Expectations</strong></h4>
+<ul>
+<li><strong>Problem</strong>: Expecting immediate transformation</li>
+<li><strong>Solution</strong>: Set realistic timelines and incremental goals</li>
+<li><strong>Example</strong>: Expecting Level 5 maturity in one year</li>
+</ul>
+<h4 id="ignoring-organizational-context">❌ <strong>Ignoring Organizational Context</strong></h4>
+<ul>
+<li><strong>Problem</strong>: Using generic models without customization</li>
+<li><strong>Solution</strong>: Adapt frameworks to organizational context</li>
+<li><strong>Example</strong>: Applying startup practices to large enterprises</li>
+</ul>
+<h4 id="poor-communication">❌ <strong>Poor Communication</strong></h4>
+<ul>
+<li><strong>Problem</strong>: Not effectively communicating findings</li>
+<li><strong>Solution</strong>: Tailor communication to audience needs</li>
+<li><strong>Example</strong>: Technical details to executive audience</li>
+</ul>
+<h3 id="continuous-improvement">Continuous Improvement</h3>
+<h4 id="assessment-rhythm">Assessment Rhythm</h4>
+<p><strong>Annual Comprehensive Assessment:</strong> - Complete maturity evaluation - Strategic planning alignment - Roadmap validation - Investment planning</p>
+<p><strong>Quarterly Health Checks:</strong> - Key metrics monitoring - Progress tracking - Issue identification - Course correction</p>
+<p><strong>Monthly Pulse Checks:</strong> - Performance indicators - Operational metrics - Risk monitoring - Stakeholder feedback</p>
+<h4 id="improvement-tracking">Improvement Tracking</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Continuous Improvement Cycle&quot;
+        A[Baseline Assessment] --&gt; B[Improvement Planning]
+        B --&gt; C[Implementation]
+        C --&gt; D[Progress Monitoring]
+        D --&gt; E[Results Evaluation]
+        E --&gt; F[Lessons Learned]
+        F --&gt; A
+        
+        subgraph &quot;Improvement Metrics&quot;
+            G[Maturity Score Trends]
+            H[Capability Improvements]
+            I[Performance Gains]
+            J[ROI Realization]
+        end
+        
+        D --&gt; G
+        E --&gt; H
+        E --&gt; I
+        E --&gt; J
+    end</code></pre>
+<h2 id="related-topics">Related Topics</h2>
+<ul>
+<li><a href="solution-architecture-fundamentals.html">Solution Architecture Fundamentals</a> - Foundation principles for assessment</li>
+<li><a href="architecture-governance.html">Architecture Governance</a> - Governance frameworks and processes</li>
+<li><a href="business-architecture.html">Business Architecture</a> - Business capability assessment</li>
+<li><a href="technical-architecture.html">Technical Architecture</a> - Technical assessment methods</li>
+<li><a href="../11-proyecto/career.html">Career Guide</a> - Architecture leadership and development</li>
+</ul>
+<hr />
+<p><em>Architecture assessment and maturity management is not about achieving perfect scores—it’s about creating a culture of continuous improvement and making informed decisions about where to invest your architectural efforts for maximum business value.</em></p>
+<button class="leido-btn" type="button" data-leido-id="clase/01-fundamentos/architecture-assessment-maturity.html">Marcar como leída</button><div class="paginacion"><a href="architecture-governance.html"><span class="et">← Anterior</span>Architecture Governance</a><a class="sig" href="../02-patrones/indice.html"><span class="et">Siguiente →</span>Módulo 02 · Patrones y estilos arquitectónicos</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

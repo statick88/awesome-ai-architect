@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 06 · Agentes y sistemas multiagente · M06 Agentes y sistemas multiagente</title>
+<meta name="description" content="&gt; Material pedagógico propio. Primera unidad panorámica e introductoria Etapas B y C; no es una traducción.">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Módulo 06 · Agentes y sistemas multiagente · M06 Agentes y sistemas multiagente">
+<meta property="og:description" content="&gt; Material pedagógico propio. Primera unidad panorámica e introductoria Etapas B y C; no es una traducción.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+<script src="../../assets/mermaid.min.js" defer></script>
+</head>
+<body data-pagina="clase/06-agentes/indice.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#pregunta-introductoria">1. Pregunta introductoria</a></li><li class="h2"><a href="#objetivos-de-aprendizaje">2. Objetivos de aprendizaje</a></li><li class="h2"><a href="#prerrequisitos">3. Prerrequisitos</a></li><li class="h2"><a href="#explicación-sencilla">4. Explicación sencilla</a></li><li class="h2"><a href="#analogía">5. Analogía</a></li><li class="h2"><a href="#fundamentos-técnicos">6. Fundamentos técnicos</a></li><li class="h2"><a href="#diagrama-de-arquitectura-con-fondo-blanco">7. Diagrama de arquitectura con fondo blanco</a></li><li class="h2"><a href="#casos-de-uso">8. Casos de uso</a></li><li class="h2"><a href="#ventajas-y-desventajas">9. Ventajas y desventajas</a></li><li class="h2"><a href="#comparación-con-alternativas">10. Comparación con alternativas</a></li><li class="h2"><a href="#criterios-de-decisión-arquitectónica">11. Criterios de decisión arquitectónica</a></li><li class="h2"><a href="#laboratorio-práctico">12. Laboratorio práctico</a></li><li class="h2"><a href="#errores-frecuentes">13. Errores frecuentes</a></li><li class="h2"><a href="#evaluación-formativa">14. Evaluación formativa</a></li><li class="h2"><a href="#reflexión-crítica">15. Reflexión crítica</a></li><li class="h2"><a href="#conclusiones">16. Conclusiones</a></li><li class="h2"><a href="#referencias-verificables">17. Referencias verificables</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M06 Agentes y sistemas multiagente</a><span>/</span><span>Módulo 06 · Agentes y sistemas multiagente</span></div><p class="tipo-contenido">introducción propia</p><h1 id="módulo-06-agentes-y-sistemas-multiagente">Módulo 06 · Agentes y sistemas multiagente</h1>
+<blockquote>
+<p><strong>Material pedagógico propio.</strong> Primera unidad panorámica e introductoria (Etapas B y C); no es una traducción.</p>
+<p><strong>Cobertura declarada:</strong> introduce ciclos de agente, herramientas, estado, aprobación y orquestación a partir de <a href="ai-agents.html"><code>ai-agents.md</code></a> y <a href="orchestration-frameworks.html"><code>orchestration-frameworks.md</code></a>. No implementa ReAct, frameworks, APIs, automatización de acciones, ni protocolos multiagente; esas áreas requieren unidades posteriores. Un sistema con varios agentes no se declara necesario ni más seguro por defecto.</p>
+</blockquote>
+<h2 id="pregunta-introductoria">1. Pregunta introductoria</h2>
+<p>Una mesa de ayuda ficticia de una universidad recibe solicitudes repetitivas y algunas excepcionales. ¿Qué tarea puede proponer un agente, cuál debe aprobar una persona y cuándo basta un flujo determinista?</p>
+<h2 id="objetivos-de-aprendizaje">2. Objetivos de aprendizaje</h2>
+<ul>
+<li>Distinguir una respuesta única, un flujo determinista y un agente con herramientas.</li>
+<li>Definir límites de objetivo, herramientas, estado, presupuesto y aprobaciones.</li>
+<li>Decidir si un segundo agente aporta una responsabilidad verificablemente distinta.</li>
+</ul>
+<h2 id="prerrequisitos">3. Prerrequisitos</h2>
+<p>Completar M04 y M07, o poder explicar que una salida de modelo no es autorización y que una herramienta tiene contrato. Se usa Markdown y Python 3 estándar; no hay cuentas, red ni operaciones externas.</p>
+<h2 id="explicación-sencilla">4. Explicación sencilla</h2>
+<p>Un agente combina un objetivo, contexto, estado y herramientas para decidir el siguiente paso. Esa capacidad crea incertidumbre: una herramienta puede fallar, una salida puede ser errónea y una acción puede tener efecto durable. La arquitectura limita qué puede hacer, durante cuánto tiempo y cuándo debe detenerse para pedir confirmación.</p>
+<h2 id="analogía">5. Analogía</h2>
+<p>Un asistente de ventanilla puede ordenar solicitudes y preparar un borrador, pero no concede una beca. La persona responsable conoce las reglas, revisa el expediente y confirma la decisión. Añadir otra ventanilla solo sirve si su tarea es diferente y la coordinación mejora el servicio.</p>
+<h2 id="fundamentos-técnicos">6. Fundamentos técnicos</h2>
+<ul>
+<li><strong>Objetivo y estado:</strong> el objetivo delimita el resultado; el estado durable registra progreso, evidencia y aprobación.</li>
+<li><strong>Plan y paso:</strong> el agente propone un siguiente paso dentro de límites, no una secuencia ilimitada.</li>
+<li><strong>Herramienta:</strong> contrato tipado con alcance, entradas, salida, errores y si tiene efectos.</li>
+<li><strong>Aprobación humana:</strong> puerta explícita antes de un impacto relevante; no es un texto opcional en un prompt.</li>
+<li><strong>Orquestación:</strong> coordina pasos, plazos y recuperación; puede ser un flujo sencillo, no necesariamente un framework.</li>
+<li><strong>Multiagente:</strong> separa responsabilidades cuando sus contextos, políticas o criterios son distintos y el costo de coordinación se justifica.</li>
+</ul>
+<h2 id="diagrama-de-arquitectura-con-fondo-blanco">7. Diagrama de arquitectura con fondo blanco</h2>
+<pre class="mermaid"><code>%%{init: {&#39;theme&#39;:&#39;base&#39;,&#39;themeVariables&#39;:{&#39;background&#39;:&#39;#ffffff&#39;,&#39;primaryColor&#39;:&#39;#eef2ff&#39;,&#39;primaryTextColor&#39;:&#39;#172554&#39;,&#39;primaryBorderColor&#39;:&#39;#334155&#39;,&#39;lineColor&#39;:&#39;#334155&#39;}}}%%
+flowchart LR
+    U[Solicitud] --&gt; A[Agente: propone paso]
+    A --&gt; S[(Estado y evidencia)]
+    A --&gt; T[Herramienta de solo lectura]
+    T --&gt; A
+    A --&gt; G{¿Acción con impacto?}
+    G --&gt;|No| R[Respuesta o borrador]
+    G --&gt;|Sí| H[Aprobación humana]
+    H --&gt;|Aprobada| D[Servicio de dominio autorizado]
+    H --&gt;|Rechazada| R</code></pre>
+<h2 id="casos-de-uso">8. Casos de uso</h2>
+<ul>
+<li>Un agente clasifica solicitudes ficticias y prepara un borrador para que la mesa de ayuda lo revise.</li>
+<li>Un flujo determinista consulta horarios aprobados sin necesitar planificación ni herramienta de escritura.</li>
+<li>Dos roles separados analizan documentación y verifican que un borrador cite una fuente; se detienen si no hay evidencia.</li>
+</ul>
+<h2 id="ventajas-y-desventajas">9. Ventajas y desventajas</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Enfoque</th>
+<th>Ventaja</th>
+<th>Costo o riesgo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Respuesta única</td>
+<td>Menos estado y operación</td>
+<td>No resuelve tareas de varios pasos</td>
+</tr>
+<tr>
+<td>Flujo determinista</td>
+<td>Predecible y fácil de probar</td>
+<td>Maneja menos variación</td>
+</tr>
+<tr>
+<td>Agente acotado</td>
+<td>Puede elegir pasos y usar contexto</td>
+<td>Requiere límites, evaluación y observación</td>
+</tr>
+<tr>
+<td>Multiagente</td>
+<td>Separa especialidades</td>
+<td>Coordinación, fallos y trazabilidad adicionales</td>
+</tr>
+</tbody>
+</table>
+<h2 id="comparación-con-alternativas">10. Comparación con alternativas</h2>
+<p>Si la secuencia es conocida, un flujo convencional ofrece mejor previsibilidad. Un agente es razonable cuando la tarea requiere escoger entre pasos permitidos y hay evidencia para evaluarlo. Varios agentes se comparan contra un único flujo: solo se justifican si la separación de rol reduce un riesgo o mejora una verificación medible.</p>
+<h2 id="criterios-de-decisión-arquitectónica">11. Criterios de decisión arquitectónica</h2>
+<ol type="1">
+<li>Declara objetivo, dato permitido, tiempo, costo y máximo de pasos.</li>
+<li>Clasifica cada herramienta como lectura o efecto; para efectos, exige contrato, autorización y aprobación.</li>
+<li>Persiste estado, evidencia, resultado y motivo de detención fuera del prompt.</li>
+<li>Define salida segura ante error: borrador, derivación o cancelación; no inventes una finalización.</li>
+<li>Añade un agente solo con responsabilidad, artefacto y criterio de aceptación propios.</li>
+</ol>
+<h2 id="laboratorio-práctico">12. Laboratorio práctico</h2>
+<ol type="1">
+<li>Crea <code>diseno-agente.md</code> con <code>OBJETIVO:</code>, <code>ESTADO:</code>, <code>HERRAMIENTA:</code>, <code>LECTURA_O_EFECTO:</code>, <code>LIMITE:</code>, <code>APROBACION:</code>, <code>FALLO:</code>, <code>EVIDENCIA:</code> y <code>SEGUNDO_ROL:</code> para la mesa de ayuda ficticia.</li>
+<li>Diseña una herramienta de <strong>solo lectura</strong> y declara que el agente produce un borrador sin cambiar registros. Indica si necesitas segundo rol y por qué.</li>
+<li>Ejecuta desde ese directorio:</li>
+</ol>
+<pre class="sh"><code>python3 - &lt;&lt;&#39;PY&#39;
+from pathlib import Path
+texto = Path(&#39;diseno-agente.md&#39;).read_text(encoding=&#39;utf-8&#39;)
+etiquetas = (&#39;OBJETIVO:&#39;, &#39;ESTADO:&#39;, &#39;HERRAMIENTA:&#39;, &#39;LECTURA_O_EFECTO:&#39;,
+             &#39;LIMITE:&#39;, &#39;APROBACION:&#39;, &#39;FALLO:&#39;, &#39;EVIDENCIA:&#39;, &#39;SEGUNDO_ROL:&#39;)
+faltan = [x for x in etiquetas if x not in texto]
+if faltan or &#39;[&#39; in texto or &#39;]&#39; in texto:
+    raise SystemExit(&#39;Corrige etiquetas faltantes o marcadores: &#39; + &#39;, &#39;.join(faltan))
+print(&#39;Verificación estructural aprobada: 9 etiquetas presentes.&#39;)
+PY</code></pre>
+<p><strong>Entrega:</strong> <code>diseno-agente.md</code> y la salida indicada. El script no prueba que el agente planifique bien, sea seguro ni cumpla políticas.</p>
+<h2 id="errores-frecuentes">13. Errores frecuentes</h2>
+<ul>
+<li>Confundir una herramienta disponible con permiso para usarla.</li>
+<li>Guardar aprobaciones o progreso solo dentro del prompt.</li>
+<li>Añadir agentes sin un límite de pasos, un rol exclusivo o evidencia de valor.</li>
+<li>Reintentar una acción con efecto sin idempotencia ni revisión.</li>
+<li>Llamar “humano en el circuito” a una revisión que se puede omitir.</li>
+</ul>
+<h2 id="evaluación-formativa">14. Evaluación formativa</h2>
+<p>Resuelve la <a href="evaluacion.html">evaluación M06</a>, de <strong>100 puntos</strong>. La guía separada con rúbrica y soluciones está en material docente no publicado en el sitio estudiantil.</p>
+<h2 id="reflexión-crítica">15. Reflexión crítica</h2>
+<p>Si un agente resuelve más solicitudes al quitar la aprobación, pero aumenta los casos corregidos por el personal, ¿qué medición y límite usarías antes de ampliar autonomía?</p>
+<h2 id="conclusiones">16. Conclusiones</h2>
+<p>Un agente es un sistema con autoridad limitada, no solo un modelo con un nombre. Objetivo, estado durable, contratos de herramientas, límites y aprobación hacen revisable su comportamiento. Esta introducción no valida autonomía ni despliegues reales.</p>
+<h2 id="referencias-verificables">17. Referencias verificables</h2>
+<ul>
+<li><a href="ai-agents.html">Fuente de alcance: AI Agents</a>.</li>
+<li><a href="orchestration-frameworks.html">Fuente de alcance: Orchestration Frameworks</a>.</li>
+<li><a href="https://airc.nist.gov/AI_RMF_Knowledge_Base/Playbook">NIST AI RMF Playbook</a> — controles y gestión operativa de riesgos.</li>
+<li><a href="https://genai.owasp.org/initiatives/agentic-security-initiative/">OWASP Agentic Security Initiative</a> — riesgos y mitigaciones para sistemas agénticos.</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/06-agentes/indice.html">Marcar como leída</button><div class="paginacion"><a href="../05-rag/data-scraping.html"><span class="et">← Anterior</span>Data Scraping Guidelines</a><a class="sig" href="evaluacion.html"><span class="et">Siguiente →</span>Evaluación M06 · Agentes y sistemas multiagente</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud for AI · M09 Infraestructura y escalabilidad</title>
+<meta name="description" content="Compare AWS, Azure, and GCP services for AI workloads and learn best practices">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Cloud for AI · M09 Infraestructura y escalabilidad">
+<meta property="og:description" content="Compare AWS, Azure, and GCP services for AI workloads and learn best practices">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+<script src="../../assets/mermaid.min.js" defer></script>
+</head>
+<body data-pagina="clase/09-infraestructura/cloud-for-ai.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#quickstart-do-this-now">Quickstart (Do this now)</a></li><li class="h2"><a href="#the-idea-slightly-deeper">The Idea (Slightly deeper)</a></li><li class="h2"><a href="#diagram">Diagram</a></li><li class="h2"><a href="#cloud-service-comparison">Cloud Service Comparison</a></li><li class="h2"><a href="#aws-services">AWS Services</a></li><li class="h2"><a href="#azure-services">Azure Services</a></li><li class="h2"><a href="#gcp-services">GCP Services</a></li><li class="h2"><a href="#best-practices">Best Practices</a></li><li class="h2"><a href="#key-concepts">Key Concepts</a></li><li class="h2"><a href="#when-to-use-this">When to Use This</a></li><li class="h2"><a href="#real-world-examples">Real-World Examples</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h2"><a href="#deep-dives-why-its-awesome">Deep Dives &amp;amp; “Why it’s awesome”</a></li><li class="h2"><a href="#next-steps">Next Steps</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M09 Infraestructura y escalabilidad</a><span>/</span><span>Cloud for AI</span></div><p class="tipo-contenido">lectura original</p><h1 id="cloud-for-ai">Cloud for AI</h1>
+<blockquote>
+<p>Choose the right cloud services from AWS, Azure, and GCP to power your AI solutions.</p>
+</blockquote>
+<figure>
+<img src="../../img/cloud-for-ai.png" alt="Cloud for AI" />
+<figcaption aria-hidden="true">Cloud for AI</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li><strong>AWS, Azure, and GCP</strong> all provide managed AI platforms, but service names and integrations differ.</li>
+<li><strong>Managed services</strong> accelerate delivery while <strong>custom deployments</strong> offer flexibility.</li>
+<li><strong>Best practices</strong> focus on cost control, security, and scalability regardless of cloud.</li>
+</ul>
+<h2 id="quickstart-do-this-now">Quickstart (Do this now)</h2>
+<ol type="1">
+<li><strong>Pick a platform</strong>: Choose AWS SageMaker, Azure ML, or GCP Vertex AI for managed model hosting.</li>
+<li><strong>Prepare data</strong>: Use cloud storage like S3, Azure Blob, or Cloud Storage with proper access controls.</li>
+<li><strong>Deploy models</strong>: Start with serverless endpoints (e.g., Bedrock, Azure OpenAI, Vertex AI Endpoints).</li>
+<li><strong>Monitor usage</strong>: Track latency, errors, and spending with native monitoring tools.</li>
+<li><strong>Plan for scale</strong>: Enable autoscaling or use Kubernetes (EKS/AKS/GKE) for large workloads.</li>
+</ol>
+<h2 id="the-idea-slightly-deeper">The Idea (Slightly deeper)</h2>
+<p>Cloud providers offer similar building blocks for AI: data storage, model training, and inference services. While terminology differs, the underlying concepts—managed compute, serverless options, and integrated monitoring—map closely across providers.</p>
+<h2 id="diagram">Diagram</h2>
+<pre class="mermaid"><code>flowchart TB
+    subgraph AWS
+        SM[SageMaker]
+        Bedrock[Bedrock]
+    end
+    subgraph Azure
+        AML[Azure ML]
+        AOAI[Azure OpenAI]
+    end
+    subgraph GCP
+        Vertex[Vertex AI]
+        GenAI[Gen AI Studio]
+    end
+    Data[(Data Stores)] --&gt; SM
+    Data --&gt; AML
+    Data --&gt; Vertex
+    SM --&gt; App[AI Application]
+    AML --&gt; App
+    Vertex --&gt; App
+    Bedrock --&gt; App
+    AOAI --&gt; App
+    GenAI --&gt; App</code></pre>
+<h2 id="cloud-service-comparison">Cloud Service Comparison</h2>
+<table>
+<colgroup>
+<col style="width: 41%" />
+<col style="width: 17%" />
+<col style="width: 24%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>Capability</th>
+<th>AWS</th>
+<th>Azure</th>
+<th>GCP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Managed ML platform</td>
+<td>SageMaker</td>
+<td>Azure ML</td>
+<td>Vertex AI</td>
+</tr>
+<tr>
+<td>Foundation model access</td>
+<td>Bedrock</td>
+<td>Azure OpenAI</td>
+<td>Vertex AI Generative AI</td>
+</tr>
+<tr>
+<td>Data lake storage</td>
+<td>S3</td>
+<td>Azure Data Lake</td>
+<td>Cloud Storage</td>
+</tr>
+<tr>
+<td>Serverless functions</td>
+<td>Lambda</td>
+<td>Azure Functions</td>
+<td>Cloud Functions</td>
+</tr>
+<tr>
+<td>Kubernetes service</td>
+<td>EKS</td>
+<td>AKS</td>
+<td>GKE</td>
+</tr>
+</tbody>
+</table>
+<h2 id="aws-services">AWS Services</h2>
+<ul>
+<li><strong>Amazon SageMaker</strong> – end-to-end model training and deployment</li>
+<li><strong>AWS Bedrock</strong> – managed access to foundation models</li>
+<li><strong>Amazon EC2 GPU Instances</strong> – custom model hosting on GPUs</li>
+<li><strong>Amazon S3</strong> – scalable object storage for datasets</li>
+<li><strong>AWS Lambda</strong> – serverless compute for lightweight inference</li>
+</ul>
+<h2 id="azure-services">Azure Services</h2>
+<ul>
+<li><strong>Azure Machine Learning</strong> – build, train, and deploy ML models</li>
+<li><strong>Azure OpenAI Service</strong> – hosted foundation models with enterprise features</li>
+<li><strong>Azure Kubernetes Service (AKS)</strong> – container orchestration for AI workloads</li>
+<li><strong>Azure Blob Storage</strong> – secure data lake for training data</li>
+<li><strong>Azure Functions</strong> – serverless execution for event-driven AI</li>
+</ul>
+<h2 id="gcp-services">GCP Services</h2>
+<ul>
+<li><strong>Vertex AI</strong> – unified platform for ML and generative AI</li>
+<li><strong>Generative AI Studio</strong> – tools for building and tuning foundation models</li>
+<li><strong>Google Kubernetes Engine (GKE)</strong> – scalable Kubernetes clusters</li>
+<li><strong>Cloud Storage</strong> – durable object storage for datasets</li>
+<li><strong>Cloud Functions</strong> – lightweight serverless compute</li>
+</ul>
+<h2 id="best-practices">Best Practices</h2>
+<ul>
+<li><strong>Use managed services first</strong> to reduce infrastructure overhead</li>
+<li><strong>Enable cost alerts</strong> and choose spot/preemptible instances when possible</li>
+<li><strong>Secure data</strong> with IAM roles, private networks, and encryption at rest and in transit</li>
+<li><strong>Automate scaling</strong> using serverless endpoints or Kubernetes autoscalers</li>
+<li><strong>Log everything</strong> for auditing, debugging, and performance tuning</li>
+</ul>
+<h2 id="key-concepts">Key Concepts</h2>
+<ul>
+<li><strong>Managed vs. Custom Deployment</strong>: Trade off control for speed by using hosted services</li>
+<li><strong>Multi-Cloud Strategy</strong>: Balance vendor lock-in with operational complexity</li>
+<li><strong>Cost Optimization</strong>: Rightsize instances and leverage reserved/spot pricing</li>
+<li><strong>Security Baselines</strong>: Apply least privilege and monitor for anomalies</li>
+</ul>
+<h2 id="when-to-use-this">When to Use This</h2>
+<ul>
+<li><strong>Use when</strong>: Evaluating cloud options for deploying AI systems</li>
+<li><strong>Use when</strong>: Building portable architectures that may span providers</li>
+<li><strong>Don’t use when</strong>: Running entirely on-prem or without internet access</li>
+<li><strong>Consider alternatives</strong>: On-prem GPUs or specialized AI clouds</li>
+</ul>
+<h2 id="real-world-examples">Real-World Examples</h2>
+<ul>
+<li><strong>Airbnb</strong> uses <strong>AWS SageMaker</strong> for model training and inference</li>
+<li><strong>CarMax</strong> leverages <strong>Azure Machine Learning</strong> for personalized recommendations</li>
+<li><strong>Twitter</strong> (X) employs <strong>GCP Vertex AI</strong> to power content ranking models</li>
+</ul>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<ul>
+<li><strong>Ignoring cost metrics</strong>: Cloud AI services can scale spending quickly</li>
+<li><strong>Skipping security reviews</strong>: Misconfigured IAM leads to data exposure</li>
+<li><strong>Over-optimizing early</strong>: Start simple before adopting multi-cloud patterns</li>
+</ul>
+<h2 id="deep-dives-why-its-awesome">Deep Dives &amp; “Why it’s awesome”</h2>
+<ul>
+<li><strong><a href="https://aws.amazon.com/machine-learning/">AWS ML Services</a></strong> – Official overview of AWS AI offerings</li>
+<li><strong><a href="https://azure.microsoft.com/en-us/solutions/ai/">Azure AI Services</a></strong> – Microsoft’s catalog of AI tools</li>
+<li><strong><a href="https://cloud.google.com/products/ai">Google Cloud AI</a></strong> – GCP’s suite for AI development</li>
+<li><strong><a href="https://cloud.google.com/docs/enterprise/best-practices-for-cloud-cost-management">Cloud Cost Management</a></strong> – Strategies for controlling spend</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><strong>Learn more</strong>: <a href="serving-and-scaling.html">Serving &amp; Scaling</a> – Deploy AI models in production</li>
+<li><strong>Explore</strong>: <a href="../06-agentes/orchestration-frameworks.html">Orchestration Frameworks</a> – Coordinate workflows across services</li>
+<li><strong>Connect</strong>: <a href="https://github.com/topics/ai-architecture">AI Architecture Community</a> – Share cloud deployment tips</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/09-infraestructura/cloud-for-ai.html">Marcar como leída</button><div class="paginacion"><a href="serving-and-scaling.html"><span class="et">← Anterior</span>Serving &amp; Scaling</a><a class="sig" href="multi-cloud.html"><span class="et">Siguiente →</span>Multi-Cloud</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

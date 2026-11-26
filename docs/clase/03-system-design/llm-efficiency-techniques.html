@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Efficiency Techniques · M03 System Design y sistemas distribuidos</title>
+<meta name="description" content="A map of the levers that cut LLM cost and latency: quantization, distillation, batching, caching, routing, and speculative decoding">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="LLM Efficiency Techniques · M03 System Design y sistemas distribuidos">
+<meta property="og:description" content="A map of the levers that cut LLM cost and latency: quantization, distillation, batching, caching, routing, and speculative decoding">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/03-system-design/llm-efficiency-techniques.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#quickstart-do-this-now">Quickstart (Do this now)</a></li><li class="h2"><a href="#the-idea-slightly-deeper">The Idea (Slightly deeper)</a></li><li class="h2"><a href="#diagram">Diagram</a></li><li class="h2"><a href="#key-concepts">Key Concepts</a></li><li class="h2"><a href="#when-to-use-this">When to Use This</a></li><li class="h2"><a href="#real-world-examples">Real-World Examples</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h2"><a href="#deep-dives-why-its-awesome">Deep Dives &amp;amp; “Why it’s awesome”</a></li><li class="h2"><a href="#next-steps">Next Steps</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M03 System Design y sistemas distribuidos</a><span>/</span><span>LLM Efficiency Techniques</span></div><p class="tipo-contenido">lectura original</p><h1 id="llm-efficiency-techniques">LLM Efficiency Techniques</h1>
+<blockquote>
+<p>Pick the cheapest lever that meets your quality bar - from smarter requests to smaller models to faster decoding - instead of simply buying more GPUs.</p>
+</blockquote>
+<figure>
+<img src="../../img/system-design/llm-efficiency-techniques.png" alt="llm efficiency techniques" />
+<figcaption aria-hidden="true">llm efficiency techniques</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Quantization</strong> is like compressing a photo - the file shrinks a lot and most people cannot see the difference, until you compress too hard.</li>
+<li><strong>Distillation</strong> is like a master chef teaching an apprentice a specific menu - the apprentice is cheaper and fast, but only good at that menu.</li>
+<li><strong>Batching</strong> is like a bus versus a taxi - carrying many riders per trip lowers the cost per rider.</li>
+<li><strong>Routing</strong> is like triage in a clinic - simple cases go to the nurse, hard cases to the specialist.</li>
+<li><strong>Speculative decoding</strong> is like a fast assistant drafting a sentence that the expert only needs to approve.</li>
+</ul>
+<h2 id="quickstart-do-this-now">Quickstart (Do this now)</h2>
+<ol type="1">
+<li><strong>Set the bar first</strong>: Build an eval set and define minimum quality, p95 latency, and cost per task</li>
+<li><strong>Remove waste</strong>: Trim prompts, cap output length, and cache prefixes and repeated answers</li>
+<li><strong>Batch what is not urgent</strong>: Move offline work to batch APIs or continuous batching on your own engine</li>
+<li><strong>Route by difficulty</strong>: Send easy requests to a small model and escalate only when needed</li>
+<li><strong>Then optimize the model</strong>: Try quantization, then distillation or fine-tuning, validating each step against evals</li>
+</ol>
+<h2 id="the-idea-slightly-deeper">The Idea (Slightly deeper)</h2>
+<p>LLM cost is roughly <strong>tokens x price per token</strong>, and latency is <strong>prefill time + tokens x decode time</strong>. Efficiency techniques attack one of four things: <strong>fewer tokens</strong>, <strong>cheaper tokens</strong>, <strong>faster tokens</strong>, or <strong>better use of hardware</strong>. Ordering matters - start with the techniques that change no model behavior and finish with those that do.</p>
+<p><strong>No-regret moves.</strong> Prompt trimming, output limits, <strong>prompt/prefix caching</strong>, and response caching reduce work without altering quality. <strong>Continuous batching</strong> (iteration-level scheduling) keeps GPUs saturated by adding and removing requests mid-flight; for non-interactive work, <strong>provider batch APIs</strong> offer discounted asynchronous processing.</p>
+<p><strong>Small-model strategies.</strong> <strong>Routing and cascades</strong> use a cheap model first, escalating on low confidence or complexity - research like FrugalGPT and RouteLLM shows large savings at similar quality. <strong>Distillation</strong> trains a smaller student on a larger teacher’s outputs for a narrow task. <strong>Quantization</strong> (8-bit, 4-bit via AWQ, GPTQ, or FP8) shrinks memory and boosts throughput, usually with small accuracy loss that must be verified on <em>your</em> tasks.</p>
+<p><strong>Decoding tricks.</strong> <strong>Speculative decoding</strong> drafts several tokens with a small model and verifies them in one pass of the large model, preserving output distribution while cutting latency. Gains vary with workload and batch size.</p>
+<p>Every technique shifts a tradeoff: quantization trades precision for memory, distillation trades generality for cost, routing adds a decision point that can misroute, caching trades freshness for speed. Measure each <strong>in isolation and combined</strong>, because savings do not simply multiply and quality regressions compound.</p>
+<h2 id="diagram">Diagram</h2>
+<figure>
+<img src="../../img/diagrams/system-design/llm-efficiency-techniques.png" alt="LLM Efficiency Techniques" />
+<figcaption aria-hidden="true">LLM Efficiency Techniques</figcaption>
+</figure>
+<h2 id="key-concepts">Key Concepts</h2>
+<ul>
+<li><strong>Quantization</strong>: Lower-precision weights, activations, or KV cache (INT8, INT4, FP8)</li>
+<li><strong>Distillation</strong>: Training a small student model to imitate a larger teacher</li>
+<li><strong>Continuous Batching</strong>: Scheduling at token level so new requests join running batches</li>
+<li><strong>Model Routing / Cascades</strong>: Choosing or escalating models by difficulty, cost, or confidence</li>
+<li><strong>Prefix &amp; Response Caching</strong>: Reusing computation or answers across requests</li>
+<li><strong>Speculative Decoding</strong>: Draft-and-verify to generate multiple tokens per large-model step</li>
+<li><strong>Pareto Frontier</strong>: The best achievable quality-cost-latency combinations to choose from</li>
+</ul>
+<h2 id="when-to-use-this">When to Use This</h2>
+<ul>
+<li><strong>Use when</strong>: Inference spend or latency is a top product or margin constraint</li>
+<li><strong>Use when</strong>: Traffic is high enough that a few percent savings pay for engineering effort</li>
+<li><strong>Use when</strong>: You self-host open-weight models and control the serving stack</li>
+<li><strong>Don’t use when</strong>: Volume is low and engineering time costs more than the API bill</li>
+<li><strong>Consider alternatives</strong>: Switching to a smaller hosted model before building optimization infrastructure</li>
+</ul>
+<h2 id="real-world-examples">Real-World Examples</h2>
+<ul>
+<li><strong>vLLM</strong>: Continuous batching and quantization support → <a href="https://docs.vllm.ai/">vLLM docs</a> (open-source engine combining many efficiency levers)</li>
+<li><strong>AWQ</strong>: Activation-aware weight quantization → <a href="https://arxiv.org/abs/2306.00978">AWQ paper</a> (4-bit weights with strong quality retention)</li>
+<li><strong>RouteLLM</strong>: Learned routers between strong and weak models → <a href="https://arxiv.org/abs/2406.18665">RouteLLM</a> (reports large cost cuts while keeping most quality)</li>
+<li><strong>OpenAI Batch API</strong>: Discounted asynchronous jobs → <a href="https://platform.openai.com/docs/guides/batch">Batch guide</a> (cheap path for evals, enrichment, and backfills)</li>
+<li><strong>Anthropic Message Batches</strong>: Asynchronous bulk processing → <a href="https://docs.anthropic.com/en/docs/build-with-claude/batch-processing">Batch processing</a> (same idea with clear pricing and turnaround terms)</li>
+<li><strong>Hugging Face quantization docs</strong>: Methods compared → <a href="https://huggingface.co/docs/transformers/main/en/quantization/overview">Quantization overview</a> (practical catalog of GPTQ, AWQ, bitsandbytes, and more)</li>
+</ul>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<ul>
+<li><strong>Optimizing without evals</strong>: Cheaper outputs quietly fail on edge cases you did not measure</li>
+<li><strong>Quantizing blindly</strong>: Reasoning, code, and long-context tasks can degrade more than benchmarks suggest</li>
+<li><strong>Router without fallback</strong>: Misrouted hard queries get weak answers with no escalation</li>
+<li><strong>Distilling a moving target</strong>: The teacher changes, but the student is never refreshed</li>
+<li><strong>Stacking everything at once</strong>: You cannot tell which change caused a regression</li>
+</ul>
+<h2 id="deep-dives-why-its-awesome">Deep Dives &amp; “Why it’s awesome”</h2>
+<ul>
+<li><strong><a href="https://arxiv.org/abs/1503.02531">Distilling the Knowledge in a Neural Network</a></strong> - The original distillation idea</li>
+<li><strong><a href="https://arxiv.org/abs/2305.05176">FrugalGPT</a></strong> - Cascades, prompt adaptation, and caching to cut LLM cost</li>
+<li><strong><a href="https://arxiv.org/abs/2210.17323">GPTQ</a></strong> - Post-training quantization for large language models</li>
+<li><strong><a href="https://arxiv.org/abs/2205.14135">FlashAttention</a></strong> - IO-aware attention that speeds training and inference</li>
+<li><strong><a href="https://www.usenix.org/conference/osdi22/presentation/yu">Orca: Continuous batching</a></strong> - The iteration-level scheduling behind modern servers</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><strong>Learn more</strong>: <a href="ai-cost-and-token-economics.html">AI Cost &amp; Token Economics</a> - Turn savings into unit economics</li>
+<li><strong>Learn more</strong>: <a href="model-customization-decision.html">Model Customization Decision</a> - When distillation or fine-tuning beats prompting</li>
+<li><strong>Dive deeper</strong>: <a href="speculative-decoding-and-serving-engines.html">Speculative Decoding &amp; Serving Engines</a> - Draft/verify and engine selection</li>
+<li><strong>Dive deeper</strong>: <a href="kv-cache-and-memory-cost.html">KV Cache &amp; Memory Cost</a> - Memory limits behind batching gains</li>
+<li><strong>Connect</strong>: <a href="../09-infraestructura/model-routing.html">Model Routing</a> - Routing strategies in depth</li>
+<li><strong>Connect</strong>: <a href="../09-infraestructura/inference-infrastructure.html">Inference Infrastructure</a> - Hardware and quantization choices</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/03-system-design/llm-efficiency-techniques.html">Marcar como leída</button><div class="paginacion"><a href="kv-cache-and-memory-cost.html"><span class="et">← Anterior</span>KV Cache &amp; Memory Cost</a><a class="sig" href="model-customization-decision.html"><span class="et">Siguiente →</span>Model Customization Decision</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

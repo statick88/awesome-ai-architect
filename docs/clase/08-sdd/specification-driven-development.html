@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specification-Driven Development · M08 SDD y desarrollo asistido por IA</title>
+<meta name="description" content="Use written requirements, contracts, plans, and tests as the source of truth for AI-assisted implementation">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Specification-Driven Development · M08 SDD y desarrollo asistido por IA">
+<meta property="og:description" content="Use written requirements, contracts, plans, and tests as the source of truth for AI-assisted implementation">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+<script src="../../assets/mermaid.min.js" defer></script>
+</head>
+<body data-pagina="clase/08-sdd/specification-driven-development.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#quickstart-do-this-now">Quickstart (Do this now)</a></li><li class="h2"><a href="#the-idea-slightly-deeper">The Idea (Slightly deeper)</a></li><li class="h2"><a href="#deep-dive">Deep Dive</a></li><li class="h3"><a href="#minimal-feature-specification">Minimal feature specification</a></li><li class="h2"><a href="#core-skills">Core Skills</a></li><li class="h2"><a href="#when-to-use-this">When to Use This</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h2"><a href="#frameworks-at-a-glance">Frameworks at a Glance</a></li><li class="h2"><a href="#next-steps">Next Steps</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M08 SDD y desarrollo asistido por IA</a><span>/</span><span>Specification-Driven Development</span></div><p class="tipo-contenido">lectura original</p><h1 id="specification-driven-development">Specification-Driven Development</h1>
+<blockquote>
+<p>Give an AI agent a contract to satisfy, not a vague feature request to interpret.</p>
+</blockquote>
+<figure>
+<img src="../../img/specification-driven-development.png" alt="Specification-driven development" />
+<figcaption aria-hidden="true">Specification-driven development</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li>A specification states the intent, constraints, interfaces, acceptance criteria, and proof before implementation.</li>
+<li>Specifications reduce ambiguity, make AI changes easier to review, and survive context-window limits.</li>
+<li>API-first contracts let teams and agents work in parallel while tests detect drift.</li>
+</ul>
+<h2 id="quickstart-do-this-now">Quickstart (Do this now)</h2>
+<ol type="1">
+<li>Create a <code>specs/&lt;feature&gt;.md</code> with one outcome, non-goals, acceptance criteria, and edge cases.</li>
+<li>For an API, write or update the OpenAPI contract before implementation.</li>
+<li>Ask the agent to extract assumptions and propose a plan; review both before edits.</li>
+<li>Break the plan into independently verifiable tasks.</li>
+<li>Validate the diff against the spec and contract tests—not only against the agent’s summary.</li>
+</ol>
+<h2 id="the-idea-slightly-deeper">The Idea (Slightly deeper)</h2>
+<p>Specification-driven development (SDD) decouples <em>what must be true</em> from <em>how it is coded</em>. That makes a feature understandable by humans and agents, creates a durable handoff between planning and implementation, and reduces “helpful” scope expansion.</p>
+<p>A useful spec has five parts: high-level objective, mid-level objectives, implementation notes, beginning context, and ending context. The last two matter in agentic work: they say what exists before the change and what must be true after it. Keep the document versioned with the code.</p>
+<h2 id="deep-dive">Deep Dive</h2>
+<pre class="mermaid"><code>flowchart LR
+  A[Specify outcome and constraints] --&gt; B[Plan and inspect assumptions]
+  B --&gt; C[Create tasks and contracts]
+  C --&gt; D[Implement small changes]
+  D --&gt; E[Validate with tests and contract]
+  E --&gt; F[Review against specification]</code></pre>
+<h3 id="minimal-feature-specification">Minimal feature specification</h3>
+<pre class="markdown"><code># Customer export
+## Objective
+Authenticated users can export their own customer records as CSV.
+## Acceptance criteria
+- Export excludes deleted records and other tenants.
+- Request above 10,000 rows becomes an asynchronous job.
+- Audit event contains actor, tenant, and export ID.
+## Non-goals
+- No spreadsheet formatting or cross-tenant reporting.
+## Proof
+- Unit, authorization, and API contract tests pass.</code></pre>
+<p>Treat OpenAPI, schemas, and ADRs as executable or reviewable parts of the specification. If implementation and contract disagree, fix the disagreement explicitly—do not quietly make the code the source of truth.</p>
+<h2 id="core-skills">Core Skills</h2>
+<ul>
+<li><strong>Requirements writing</strong>: make outcomes, boundaries, error cases, and non-goals testable.</li>
+<li><strong>Contract-first design</strong>: define API and data contracts ahead of service internals.</li>
+<li><strong>Task decomposition</strong>: create small steps with independent evidence.</li>
+<li><strong>Traceability</strong>: connect requirement → plan → code → test → review.</li>
+</ul>
+<h2 id="when-to-use-this">When to Use This</h2>
+<ul>
+<li><strong>Use when</strong>: a change crosses components, has business rules, or will be implemented by an agent.</li>
+<li><strong>Use when</strong>: front-end and back-end teams need a shared contract.</li>
+<li><strong>Use a lighter form when</strong>: fixing a contained defect with a clear failing test.</li>
+</ul>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<ul>
+<li><strong>Vague objectives</strong>: an agent cannot verify “modernize” or “improve performance” without a measure.</li>
+<li><strong>Code-first drift</strong>: update the contract and spec whenever a deliberate behavior change occurs.</li>
+<li><strong>Missing failure paths</strong>: specify authorization, validation, retries, and idempotency where relevant.</li>
+<li><strong>Stale instructions</strong>: review <code>AGENTS.md</code>, <code>CLAUDE.md</code>, and tool-specific instructions as part of the change.</li>
+</ul>
+<h2 id="frameworks-at-a-glance">Frameworks at a Glance</h2>
+<ul>
+<li><strong>Spec Kit</strong>: a lightweight way to make specification-driven work repeatable. It helps teams move from a feature intent to a versioned specification, implementation plan, and small tasks. Use it when you want consistent artifacts that an engineer or agent can review and implement; the specification and tests remain the source of truth.</li>
+<li><strong>BMAD Method</strong>: a role-based delivery framework for work that needs more product and architecture shaping. It right-sizes the process: Quick Flow for clear small changes; the full method for products and complex features; and an enterprise track for compliance-heavy work. Its path is analysis → planning → solutioning → implementation, with a readiness gate before code is written.</li>
+<li><strong>Superpowers</strong>: a collection of composable agent skills that enforces engineering discipline inside the implementation loop. Its workflow turns an approved design into a detailed plan, uses isolated workspaces and focused subagents where useful, then requires test-first development, review, systematic debugging, and fresh verification evidence before completion.</li>
+<li><strong>AI Development Lifecycle (AI DLC)</strong>: the team-level loop that connects the methods: discover the problem → specify outcomes and constraints → plan and design → implement → validate quality, safety, and behavior → release, observe, and improve. Keep people at approval points and feed production lessons back into the next specification.</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li>Coordinate specialized implementation steps with <a href="multi-agent-coding-workflows.html">Multi-Agent Coding Workflows</a>.</li>
+<li>Enforce the resulting contract in <a href="ai-pr-review-automation.html">AI PR Review Automation</a>.</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/08-sdd/specification-driven-development.html">Marcar como leída</button><div class="paginacion"><a href="evaluacion.html"><span class="et">← Anterior</span>Evaluación M08 · SDD y desarrollo asistido por IA</a><a class="sig" href="ai-coding-foundations.html"><span class="et">Siguiente →</span>AI Coding Foundations &amp; Trust</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

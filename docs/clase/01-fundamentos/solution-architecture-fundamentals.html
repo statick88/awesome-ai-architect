@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fundamentos de la arquitectura de soluciones · M01 Fundamentos de arquitectura de software</title>
+<meta name="description" content="&gt; Nota de traducción: traducción de solution-architecture/solution-architecture-fundamentals.md del repositorio fuente, commit 298c732ee303f7b215ab34daa07b9bf686b37eed.">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Fundamentos de la arquitectura de soluciones · M01 Fundamentos de arquitectura de software">
+<meta property="og:description" content="&gt; Nota de traducción: traducción de solution-architecture/solution-architecture-fundamentals.md del repositorio fuente, commit 298c732ee303f7b215ab34daa07b9bf686b37eed.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+<script src="../../assets/mermaid.min.js" defer></script>
+</head>
+<body data-pagina="clase/01-fundamentos/solution-architecture-fundamentals.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#en-resumen">En resumen</a></li><li class="h2"><a href="#descripción-general">Descripción general</a></li><li class="h2"><a href="#principios-y-patrones-de-arquitectura">Principios y patrones de arquitectura</a></li><li class="h3"><a href="#principios-de-diseño-fundamentales">Principios de diseño fundamentales</a></li><li class="h3"><a href="#patrones-arquitectónicos">Patrones arquitectónicos</a></li><li class="h3"><a href="#diseño-impulsado-por-el-dominio-domain-driven-design-ddd">Diseño impulsado por el dominio (Domain-Driven Design, DDD)</a></li><li class="h3"><a href="#diseño-api-first">Diseño API-first</a></li><li class="h2"><a href="#registros-de-decisiones-de-arquitectura-architecture-decision-records-adr">Registros de decisiones de arquitectura (Architecture Decision Records, ADR)</a></li><li class="h3"><a href="#estructura-de-un-adr">Estructura de un ADR</a></li><li class="h3"><a href="#buenas-prácticas-de-adr">Buenas prácticas de ADR</a></li><li class="h2"><a href="#arquitecturas-de-referencia">Arquitecturas de referencia</a></li><li class="h3"><a href="#arquitectura-cloud-native">Arquitectura cloud-native</a></li><li class="h3"><a href="#patrones-de-nube-híbrida">Patrones de nube híbrida</a></li><li class="h2"><a href="#pautas-de-implementación">Pautas de implementación</a></li><li class="h3"><a href="#inicio-de-una-solución-nueva">Inicio de una solución nueva</a></li><li class="h3"><a href="#problemas-comunes">Problemas comunes</a></li><li class="h2"><a href="#atributos-de-calidad">Atributos de calidad</a></li><li class="h3"><a href="#rendimiento">Rendimiento</a></li><li class="h3"><a href="#seguridad">Seguridad</a></li><li class="h3"><a href="#escalabilidad">Escalabilidad</a></li><li class="h3"><a href="#mantenibilidad">Mantenibilidad</a></li><li class="h2"><a href="#cuándo-utilizar-distintos-enfoques">Cuándo utilizar distintos enfoques</a></li><li class="h3"><a href="#aplicaciones-simples">Aplicaciones simples</a></li><li class="h3"><a href="#aplicaciones-de-negocio-complejas">Aplicaciones de negocio complejas</a></li><li class="h3"><a href="#aplicaciones-de-alta-escala">Aplicaciones de alta escala</a></li><li class="h3"><a href="#prototipos-rápidos">Prototipos rápidos</a></li><li class="h2"><a href="#recursos">Recursos</a></li><li class="h3"><a href="#libros">Libros</a></li><li class="h3"><a href="#recursos-en-línea">Recursos en línea</a></li><li class="h3"><a href="#herramientas">Herramientas</a></li><li class="h2"><a href="#temas-relacionados">Temas relacionados</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M01 Fundamentos de arquitectura de software</a><span>/</span><span>Fundamentos de la arquitectura de soluciones</span></div><p class="tipo-contenido">lectura original</p><h1 id="fundamentos-de-la-arquitectura-de-soluciones">Fundamentos de la arquitectura de soluciones</h1>
+<blockquote>
+<p><strong>Nota de traducción</strong>: traducción de <code>solution-architecture/solution-architecture-fundamentals.md</code> del repositorio fuente, commit <code>298c732ee303f7b215ab34daa07b9bf686b37eed</code>.</p>
+</blockquote>
+<blockquote>
+<p><strong>📚 Parte de la base de conocimientos <a href="../00-panorama/indice--raiz.html">Awesome AI Architect</a></strong>: domine los principios, patrones y prácticas de la arquitectura de soluciones para sistemas empresariales modernos.</p>
+</blockquote>
+<figure>
+<img src="../../img/sa/solution-architecture-fundamentals.png" alt="Fundamentos de la arquitectura de soluciones" />
+<figcaption aria-hidden="true">Fundamentos de la arquitectura de soluciones</figcaption>
+</figure>
+<h2 id="en-resumen">En resumen</h2>
+<p><strong>La arquitectura de soluciones (Solution Architecture) es el puente entre los requisitos de negocio y la implementación técnica.</strong> Define la estructura de alto nivel de los sistemas, integra múltiples componentes y asegura la alineación con los objetivos de negocio. Considérela como el plano que guía las decisiones técnicas mientras equilibra las necesidades, restricciones y compromisos (trade-offs) de las partes interesadas.</p>
+<p><strong>Idea clave:</strong> los grandes arquitectos de soluciones combinan profundidad técnica con perspicacia de negocio y se centran en resolver problemas, en lugar de limitarse a aplicar tecnología.</p>
+<h2 id="descripción-general">Descripción general</h2>
+<p>La arquitectura de soluciones es una disciplina enfocada en diseñar e implementar soluciones que satisfagan requisitos de negocio específicos. A diferencia de la arquitectura empresarial (Enterprise Architecture), que se enfoca en toda la organización, o la arquitectura técnica (Technical Architecture), que se enfoca en tecnologías específicas, la arquitectura de soluciones cierra la brecha entre las necesidades de negocio y las capacidades técnicas.</p>
+<h2 id="principios-y-patrones-de-arquitectura">Principios y patrones de arquitectura</h2>
+<h3 id="principios-de-diseño-fundamentales">Principios de diseño fundamentales</h3>
+<h4 id="separación-de-responsabilidades-separation-of-concerns">1. <strong>Separación de responsabilidades (Separation of Concerns)</strong></h4>
+<ul>
+<li><strong>Definición</strong>: cada componente debe tener una responsabilidad única y bien definida.</li>
+<li><strong>Beneficios</strong>: mejor mantenibilidad, capacidad de prueba y flexibilidad.</li>
+<li><strong>Implementación</strong>: use arquitecturas en capas, microservicios o diseño impulsado por el dominio (Domain-Driven Design).</li>
+<li><strong>Ejemplo</strong>: el servicio de autenticación gestiona únicamente la autenticación, no la administración de perfiles de usuario.</li>
+</ul>
+<h4 id="principio-de-responsabilidad-única-single-responsibility-principle">2. <strong>Principio de responsabilidad única (Single Responsibility Principle)</strong></h4>
+<ul>
+<li><strong>Definición</strong>: un componente debe tener una sola razón para cambiar.</li>
+<li><strong>Beneficios</strong>: menor acoplamiento, pruebas más sencillas y organización más clara del código.</li>
+<li><strong>Antipatrón</strong>: «objetos dios» que manejan múltiples responsabilidades.</li>
+<li><strong>Ejemplo</strong>: el procesador de pagos maneja pagos, no la gestión de inventario.</li>
+</ul>
+<h4 id="no-te-repitas-dont-repeat-yourself-dry">3. <strong>No te repitas (Don’t Repeat Yourself, DRY)</strong></h4>
+<ul>
+<li><strong>Definición</strong>: cada pieza de conocimiento debe tener una única representación.</li>
+<li><strong>Beneficios</strong>: menor carga de mantenimiento, consistencia y actualizaciones más fáciles.</li>
+<li><strong>Implementación</strong>: bibliotecas compartidas, gestión de configuración y plantillas de código.</li>
+<li><strong>Equilibrio</strong>: no abstraiga en exceso; cierta duplicación es aceptable.</li>
+</ul>
+<h4 id="kiss-keep-it-simple-stupid">4. <strong>KISS (Keep It Simple, Stupid)</strong></h4>
+<ul>
+<li><strong>Definición</strong>: las soluciones deben ser tan simples como sea posible, pero no más simples.</li>
+<li><strong>Beneficios</strong>: más fáciles de entender, mantener y depurar.</li>
+<li><strong>Compromisos</strong>: equilibre la simplicidad con la funcionalidad y las necesidades futuras.</li>
+<li><strong>Ejemplo</strong>: elija REST en lugar de GraphQL si no necesita la complejidad de GraphQL.</li>
+</ul>
+<h3 id="patrones-arquitectónicos">Patrones arquitectónicos</h3>
+<h4 id="arquitectura-limpia-clean-architecture-y-arquitectura-hexagonal">Arquitectura limpia (Clean Architecture) y arquitectura hexagonal</h4>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Capas de la arquitectura limpia&quot;
+        A[Entidades&lt;br/&gt;Lógica de dominio]
+        B[Casos de uso&lt;br/&gt;Lógica de aplicación]
+        C[Adaptadores de interfaz&lt;br/&gt;Controladores/Puertas de enlace]
+        D[Frameworks y controladores&lt;br/&gt;Sistemas externos]
+
+        A --&gt; B
+        B --&gt; C
+        C --&gt; D
+    end
+
+    subgraph &quot;Flujo de dependencias&quot;
+        E[Las dependencias solo fluyen hacia dentro]
+    end</code></pre>
+<ul>
+<li><strong>Principio fundamental</strong>: las dependencias apuntan hacia dentro; la lógica de negocio es independiente.</li>
+<li><strong>Beneficios</strong>: comprobable, mantenible e independiente del framework.</li>
+<li><strong>Casos de uso</strong>: aplicaciones de negocio complejas y proyectos de largo plazo.</li>
+<li><strong>Compromisos</strong>: complejidad inicial frente a mantenibilidad a largo plazo.</li>
+</ul>
+<h4 id="microservicios-frente-a-monolitos">Microservicios frente a monolitos</h4>
+<table>
+<colgroup>
+<col style="width: 24%" />
+<col style="width: 30%" />
+<col style="width: 45%" />
+</colgroup>
+<thead>
+<tr>
+<th>Aspecto</th>
+<th>Monolito</th>
+<th>Microservicios</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Despliegue</strong></td>
+<td>Una única unidad desplegable</td>
+<td>Despliegues independientes</td>
+</tr>
+<tr>
+<td><strong>Escalado</strong></td>
+<td>Escalar toda la aplicación</td>
+<td>Escalar servicios individuales</td>
+</tr>
+<tr>
+<td><strong>Tecnología</strong></td>
+<td>Una única pila tecnológica</td>
+<td>Arquitectura políglota</td>
+</tr>
+<tr>
+<td><strong>Complejidad</strong></td>
+<td>Menor complejidad inicial</td>
+<td>Mayor complejidad operativa</td>
+</tr>
+<tr>
+<td><strong>Estructura del equipo</strong></td>
+<td>Un solo equipo puede gestionarlo</td>
+<td>Requiere varios equipos</td>
+</tr>
+<tr>
+<td><strong>Gestión de datos</strong></td>
+<td>Base de datos compartida</td>
+<td>Bases de datos propiedad de cada servicio</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cuándo elegir microservicios:</strong> - Aplicaciones grandes y complejas. - Varios equipos de desarrollo. - Necesidad de escalado independiente. - Diferentes requisitos tecnológicos por servicio.</p>
+<p><strong>Cuándo elegir monolitos:</strong> - Complejidad simple a moderada. - Equipos pequeños (menos de 10 desarrolladores). - Creación rápida de prototipos. - Proyectos sensibles al costo.</p>
+<h4 id="arquitectura-orientada-a-eventos-event-driven-architecture">Arquitectura orientada a eventos (Event-Driven Architecture)</h4>
+<pre class="mermaid"><code>graph LR
+    A[Productor] --&gt;|Evento| B[Bus de eventos]
+    B --&gt; C[Consumidor 1]
+    B --&gt; D[Consumidor 2]
+    B --&gt; E[Consumidor N]
+
+    subgraph &quot;Tipos de eventos&quot;
+        F[Eventos de dominio]
+        G[Eventos de integración]
+        H[Eventos de comando]
+    end</code></pre>
+<ul>
+<li><strong>Beneficios</strong>: acoplamiento débil, escalabilidad y procesamiento asíncrono.</li>
+<li><strong>Desafíos</strong>: ordenamiento de eventos, depuración y consistencia eventual.</li>
+<li><strong>Casos de uso</strong>: sistemas en tiempo real, integración de microservicios y rastros de auditoría.</li>
+</ul>
+<h4 id="cqrs-y-event-sourcing">CQRS y event sourcing</h4>
+<p><strong>Segregación de responsabilidad de comandos y consultas (Command Query Responsibility Segregation, CQRS):</strong> - Separe los modelos de lectura y escritura. - Estructuras de datos optimizadas para distintas operaciones. - Mejor rendimiento y escalabilidad.</p>
+<p><strong>Event sourcing:</strong> - Almacene eventos en lugar del estado actual. - Rastro de auditoría perfecto y depuración de viajes en el tiempo. - Complejo de implementar y consultar.</p>
+<p><strong>Cuándo usarlo:</strong> - Dominios de negocio complejos. - Requisitos de auditoría. - Necesidades de lectura/escritura de alto rendimiento. - Análisis de datos temporales.</p>
+<h3 id="diseño-impulsado-por-el-dominio-domain-driven-design-ddd">Diseño impulsado por el dominio (Domain-Driven Design, DDD)</h3>
+<h4 id="conceptos-fundamentales">Conceptos fundamentales</h4>
+<p><strong>Contexto delimitado (Bounded Context):</strong> - Límites claros alrededor de los modelos de dominio. - Evita la contaminación del modelo. - Permite una evolución independiente.</p>
+<p><strong>Lenguaje ubicuo (Ubiquitous Language):</strong> - Vocabulario compartido entre los equipos de negocio y técnicos. - Reduce los malentendidos. - Mejora la colaboración.</p>
+<p><strong>Agregados (Aggregates):</strong> - Límites de consistencia dentro del dominio. - Unidades transaccionales. - Encapsulan reglas de negocio.</p>
+<h4 id="estrategia-de-implementación-de-ddd">Estrategia de implementación de DDD</h4>
+<ol type="1">
+<li><strong>Comience con la exploración del dominio</strong>
+<ul>
+<li>Sesiones de event storming.</li>
+<li>Entrevistas con expertos del dominio.</li>
+<li>Identifique dominios centrales frente a dominios de apoyo.</li>
+</ul></li>
+<li><strong>Defina contextos delimitados</strong>
+<ul>
+<li>Mapee las capacidades de negocio.</li>
+<li>Identifique la propiedad de los datos.</li>
+<li>Defina puntos de integración.</li>
+</ul></li>
+<li><strong>Diseñe agregados</strong>
+<ul>
+<li>Identifique invariantes.</li>
+<li>Defina raíces de agregado.</li>
+<li>Minimice las dependencias.</li>
+</ul></li>
+</ol>
+<h3 id="diseño-api-first">Diseño API-first</h3>
+<h4 id="principios">Principios</h4>
+<p><strong>Diseñe antes de implementar:</strong> - Defina primero los contratos de la API. - Use especificaciones OpenAPI/Swagger. - Habilite el desarrollo en paralelo.</p>
+<p><strong>Impulsado por el consumidor (Consumer-Driven):</strong> - Comprenda los patrones de uso de la API. - Versione las API correctamente. - Proporcione una excelente experiencia para desarrolladores.</p>
+<h4 id="rest-frente-a-graphql-frente-a-grpc">REST frente a GraphQL frente a gRPC</h4>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 22%" />
+<col style="width: 26%" />
+<col style="width: 22%" />
+<col style="width: 28%" />
+</colgroup>
+<thead>
+<tr>
+<th>Protocolo</th>
+<th>Mejor para</th>
+<th>Ventajas</th>
+<th>Desventajas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>REST</strong></td>
+<td>API web estándar</td>
+<td>Simple, almacenable en caché y ampliamente compatible</td>
+<td>Obtención excesiva o insuficiente, varias solicitudes</td>
+</tr>
+<tr>
+<td><strong>GraphQL</strong></td>
+<td>API impulsadas por el cliente</td>
+<td>Un único endpoint, consultas flexibles</td>
+<td>Caché compleja, curva de aprendizaje pronunciada</td>
+</tr>
+<tr>
+<td><strong>gRPC</strong></td>
+<td>Servicios internos</td>
+<td>Alto rendimiento, seguridad de tipos</td>
+<td>Solo HTTP/2, soporte limitado para navegadores</td>
+</tr>
+</tbody>
+</table>
+<h2 id="registros-de-decisiones-de-arquitectura-architecture-decision-records-adr">Registros de decisiones de arquitectura (Architecture Decision Records, ADR)</h2>
+<h3 id="estructura-de-un-adr">Estructura de un ADR</h3>
+<pre class="markdown"><code># ADR-001: Use React for Frontend Framework
+
+## Status
+Accepted
+
+## Context
+We need to choose a frontend framework for our new customer portal.
+- Team has JavaScript experience
+- Need component reusability
+- Performance is important
+- Large ecosystem preferred
+
+## Decision
+We will use React with TypeScript for the frontend framework.
+
+## Consequences
+Positive:
+- Large ecosystem and community
+- Good performance with React 18
+- Team can leverage existing JavaScript skills
+- Excellent tooling support
+
+Negative:
+- Learning curve for React-specific patterns
+- Need additional libraries for routing, state management
+- Bundle size considerations
+
+## Alternatives Considered
+- Vue.js: Smaller ecosystem, less team experience
+- Angular: Too complex for current team size
+- Svelte: Limited ecosystem, newer technology</code></pre>
+<h3 id="buenas-prácticas-de-adr">Buenas prácticas de ADR</h3>
+<p><strong>Criterios de decisión:</strong> - Requisitos técnicos. - Capacidades del equipo. - Restricciones de negocio. - Mantenimiento a largo plazo.</p>
+<p><strong>Proceso de revisión:</strong> - Revisión de las partes interesadas. - Revisión técnica. - Evaluación de impacto. - Revisión periódica.</p>
+<h2 id="arquitecturas-de-referencia">Arquitecturas de referencia</h2>
+<h3 id="arquitectura-cloud-native">Arquitectura cloud-native</h3>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Capa de cliente&quot;
+        A[Aplicación web]
+        B[Aplicación móvil]
+        C[API Gateway]
+    end
+
+    subgraph &quot;Capa de servicios&quot;
+        D[Servicio de usuarios]
+        E[Servicio de pedidos]
+        F[Servicio de pagos]
+        G[Servicio de notificaciones]
+    end
+
+    subgraph &quot;Capa de datos&quot;
+        H[BD de usuarios]
+        I[BD de pedidos]
+        J[BD de pagos]
+        K[Cola de mensajes]
+    end
+
+    subgraph &quot;Infraestructura&quot;
+        L[Plataforma de contenedores]
+        M[Malla de servicios]
+        N[Monitoreo]
+        O[CI/CD]
+    end
+
+    A --&gt; C
+    B --&gt; C
+    C --&gt; D
+    C --&gt; E
+    C --&gt; F
+    D --&gt; H
+    E --&gt; I
+    F --&gt; J
+    G --&gt; K
+
+    D --&gt; L
+    E --&gt; L
+    F --&gt; L
+    G --&gt; L
+
+    L --&gt; M
+    L --&gt; N
+    L --&gt; O</code></pre>
+<p><strong>Características clave:</strong> - Despliegue basado en contenedores. - Arquitectura de microservicios. - Integración impulsada por API. - Automatización DevOps. - Observabilidad incorporada.</p>
+<h3 id="patrones-de-nube-híbrida">Patrones de nube híbrida</h3>
+<p><strong>Estrategia multinube (Multi-Cloud):</strong> - Evite la dependencia de un proveedor. - Aproveche los mejores servicios de cada categoría. - Mejor recuperación ante desastres. - Cumplimiento normativo.</p>
+<p><strong>Integración de edge computing:</strong> - Menor latencia. - Procesamiento local de datos. - Mejor experiencia de usuario. - Optimización del ancho de banda.</p>
+<h2 id="pautas-de-implementación">Pautas de implementación</h2>
+<h3 id="inicio-de-una-solución-nueva">Inicio de una solución nueva</h3>
+<ol type="1">
+<li><strong>Análisis de requisitos (Requirements Analysis)</strong>
+<ul>
+<li>Requisitos funcionales.</li>
+<li>Requisitos no funcionales (NFRs).</li>
+<li>Restricciones y supuestos.</li>
+<li>Criterios de éxito.</li>
+</ul></li>
+<li><strong>Diseño de arquitectura</strong>
+<ul>
+<li>Arquitectura de alto nivel.</li>
+<li>Diseño de componentes.</li>
+<li>Patrones de integración.</li>
+<li>Arquitectura de datos.</li>
+</ul></li>
+<li><strong>Selección de tecnología</strong>
+<ul>
+<li>Criterios de evaluación.</li>
+<li>Pruebas de concepto.</li>
+<li>Evaluación de riesgos.</li>
+<li>Documentación ADR.</li>
+</ul></li>
+<li><strong>Planificación de la implementación</strong>
+<ul>
+<li>Fases de desarrollo.</li>
+<li>Mitigación de riesgos.</li>
+<li>Estructura del equipo.</li>
+<li>Cronograma de entrega.</li>
+</ul></li>
+</ol>
+<h3 id="problemas-comunes">Problemas comunes</h3>
+<h4 id="sobreingeniería">❌ <strong>Sobreingeniería</strong></h4>
+<ul>
+<li><strong>Problema</strong>: construir para requisitos futuros imaginarios.</li>
+<li><strong>Solución</strong>: comience de forma simple y evolucione según necesidades reales.</li>
+<li><strong>Ejemplo</strong>: no cree microservicios para una aplicación CRUD simple.</li>
+</ul>
+<h4 id="pensamiento-centrado-en-la-tecnología">❌ <strong>Pensamiento centrado en la tecnología</strong></h4>
+<ul>
+<li><strong>Problema</strong>: elegir la tecnología antes de comprender los requisitos.</li>
+<li><strong>Solución</strong>: requisitos → arquitectura → tecnología.</li>
+<li><strong>Ejemplo</strong>: no elija Kubernetes solo porque está de moda.</li>
+</ul>
+<h4 id="ignorar-los-requisitos-no-funcionales">❌ <strong>Ignorar los requisitos no funcionales</strong></h4>
+<ul>
+<li><strong>Problema</strong>: centrarse solo en las funcionalidades y no en los atributos de calidad.</li>
+<li><strong>Solución</strong>: defina y pruebe los NFR desde el inicio.</li>
+<li><strong>Ejemplo</strong>: rendimiento, seguridad, escalabilidad y mantenibilidad.</li>
+</ul>
+<h4 id="documentación-deficiente">❌ <strong>Documentación deficiente</strong></h4>
+<ul>
+<li><strong>Problema</strong>: decisiones arquitectónicas sin documentar.</li>
+<li><strong>Solución</strong>: use ADR y mantenga la documentación de arquitectura.</li>
+<li><strong>Ejemplo</strong>: los futuros desarrolladores no pueden entender la justificación del diseño.</li>
+</ul>
+<h2 id="atributos-de-calidad">Atributos de calidad</h2>
+<h3 id="rendimiento">Rendimiento</h3>
+<p><strong>Métricas clave:</strong> - Tiempo de respuesta: &lt; 200 ms para las interacciones de UI. - Throughput: solicitudes por segundo. - Utilización de recursos: CPU, memoria y almacenamiento. - Escalabilidad: horizontal frente a vertical.</p>
+<p><strong>Estrategias de optimización:</strong> - Caché (Redis, CDN). - Optimización de bases de datos. - Procesamiento asíncrono. - Balanceo de carga.</p>
+<h3 id="seguridad">Seguridad</h3>
+<p><strong>Seguridad desde el diseño (Security by Design):</strong> - Modelado de amenazas. - Defensa en profundidad. - Principios de confianza cero. - Pruebas de seguridad.</p>
+<p><strong>Patrones comunes:</strong> - Autenticación y autorización. - Cifrado de datos. - Seguridad de API. - Seguridad de red.</p>
+<h3 id="escalabilidad">Escalabilidad</h3>
+<p><strong>Escalado horizontal:</strong> - Agregue más instancias. - Diseño sin estado. - Balanceo de carga. - Autoescalado.</p>
+<p><strong>Escalado vertical:</strong> - Aumente la capacidad de las instancias. - Está limitado por el hardware. - Es más fácil de implementar. - Punto único de fallo.</p>
+<h3 id="mantenibilidad">Mantenibilidad</h3>
+<p><strong>Calidad del código:</strong> - Principios de código limpio. - Pruebas automatizadas. - Revisiones de código. - Documentación.</p>
+<p><strong>Calidad de la arquitectura:</strong> - Bajo acoplamiento. - Alta cohesión. - Límites claros. - Patrones consistentes.</p>
+<h2 id="cuándo-utilizar-distintos-enfoques">Cuándo utilizar distintos enfoques</h2>
+<h3 id="aplicaciones-simples">Aplicaciones simples</h3>
+<ul>
+<li><strong>Arquitectura</strong>: monolito en capas.</li>
+<li><strong>Patrones</strong>: MVC, patrón Repository.</li>
+<li><strong>Tecnología</strong>: un único lenguaje/framework.</li>
+<li><strong>Base de datos</strong>: una única base de datos.</li>
+</ul>
+<h3 id="aplicaciones-de-negocio-complejas">Aplicaciones de negocio complejas</h3>
+<ul>
+<li><strong>Arquitectura</strong>: arquitectura limpia/hexagonal.</li>
+<li><strong>Patrones</strong>: DDD, CQRS, event sourcing.</li>
+<li><strong>Tecnología</strong>: varios lenguajes si es necesario.</li>
+<li><strong>Base de datos</strong>: bases de datos específicas del dominio.</li>
+</ul>
+<h3 id="aplicaciones-de-alta-escala">Aplicaciones de alta escala</h3>
+<ul>
+<li><strong>Arquitectura</strong>: microservicios.</li>
+<li><strong>Patrones</strong>: orientado a eventos, API gateway.</li>
+<li><strong>Tecnología</strong>: cloud-native, contenedores.</li>
+<li><strong>Base de datos</strong>: persistencia políglota.</li>
+</ul>
+<h3 id="prototipos-rápidos">Prototipos rápidos</h3>
+<ul>
+<li><strong>Arquitectura</strong>: en capas y simple.</li>
+<li><strong>Patrones</strong>: active record, MVC.</li>
+<li><strong>Tecnología</strong>: pila conocida.</li>
+<li><strong>Base de datos</strong>: SQLite o una base de datos en la nube simple.</li>
+</ul>
+<h2 id="recursos">Recursos</h2>
+<h3 id="libros">Libros</h3>
+<ul>
+<li><a href="https://www.amazon.com/Building-Evolutionary-Architectures-Support-Constant/dp/1491986360">Building Evolutionary Architectures</a> de Neal Ford.</li>
+<li><a href="https://www.amazon.com/Software-Architecture-Practice-3rd-Engineering/dp/0321815734">Software Architecture in Practice</a> de Len Bass.</li>
+<li><a href="https://www.amazon.com/Clean-Architecture-Craftsmans-Software-Structure/dp/0134494164">Clean Architecture</a> de Robert Martin.</li>
+<li><a href="https://www.amazon.com/Domain-Driven-Design-Tackling-Complexity-Software/dp/0321125215">Domain-Driven Design</a> de Eric Evans.</li>
+</ul>
+<h3 id="recursos-en-línea">Recursos en línea</h3>
+<ul>
+<li><a href="https://docs.microsoft.com/en-us/azure/architecture/">Microsoft Architecture Center</a></li>
+<li><a href="https://aws.amazon.com/architecture/">AWS Architecture Center</a></li>
+<li><a href="https://cloud.google.com/architecture">Google Cloud Architecture Center</a></li>
+<li><a href="https://martinfowler.com/architecture/">Patrones de arquitectura de Martin Fowler</a></li>
+</ul>
+<h3 id="herramientas">Herramientas</h3>
+<ul>
+<li><strong>Modelado</strong>: Lucidchart, Draw.io, herramientas ArchiMate.</li>
+<li><strong>Documentación</strong>: Confluence, Notion, GitBook.</li>
+<li><strong>ADR</strong>: adr-tools, plantillas Markdown.</li>
+<li><strong>Diseño de API</strong>: Swagger/OpenAPI, Postman.</li>
+</ul>
+<h2 id="temas-relacionados">Temas relacionados</h2>
+<ul>
+<li><a href="../02-patrones/clean-architecture.html">Clean Architecture</a>: implementación detallada de arquitectura limpia.</li>
+<li><a href="../02-patrones/architecture-decision-records.html">Architecture Decision Records</a>: plantillas y prácticas de ADR.</li>
+<li><a href="../02-patrones/ai-architecture-patterns.html">AI Architecture Patterns</a>: patrones específicos de IA.</li>
+<li><a href="../11-proyecto/career.html">Career Guide</a>: desarrollo profesional como arquitecto de soluciones.</li>
+<li><a href="../11-proyecto/interview-prep.html">Interview Prep</a>: preparación para entrevistas.</li>
+</ul>
+<hr />
+<p><em>La arquitectura de soluciones consiste en realizar compromisos informados. No existe una arquitectura perfecta: solo arquitecturas apropiadas para su contexto, restricciones y requisitos específicos. Céntrese en resolver problemas reales, no en implementar soluciones de libro de texto.</em></p>
+<button class="leido-btn" type="button" data-leido-id="clase/01-fundamentos/solution-architecture-fundamentals.html">Marcar como leída</button><div class="paginacion"><a href="evaluacion.html"><span class="et">← Anterior</span>Evaluación M01 · Fundamentos de arquitectura de software</a><a class="sig" href="requirements-analysis.html"><span class="et">Siguiente →</span>Análisis de requisitos</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

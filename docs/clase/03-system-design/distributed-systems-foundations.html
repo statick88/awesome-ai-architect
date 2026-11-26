@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distributed Systems Foundations · M03 System Design y sistemas distribuidos</title>
+<meta name="description" content="CAP, PACELC, partial failure, and consistency choices for AI inference, agents, RAG, and multi-tenant LLM products">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Distributed Systems Foundations · M03 System Design y sistemas distribuidos">
+<meta property="og:description" content="CAP, PACELC, partial failure, and consistency choices for AI inference, agents, RAG, and multi-tenant LLM products">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/03-system-design/distributed-systems-foundations.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#quickstart-do-this-now">Quickstart (Do this now)</a></li><li class="h2"><a href="#the-idea-slightly-deeper">The Idea (Slightly deeper)</a></li><li class="h2"><a href="#diagram">Diagram</a></li><li class="h2"><a href="#key-concepts">Key Concepts</a></li><li class="h2"><a href="#when-to-use-this">When to Use This</a></li><li class="h2"><a href="#real-world-examples">Real-World Examples</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h2"><a href="#deep-dives-why-its-awesome">Deep Dives &amp;amp; “Why it’s awesome”</a></li><li class="h2"><a href="#next-steps">Next Steps</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M03 System Design y sistemas distribuidos</a><span>/</span><span>Distributed Systems Foundations</span></div><p class="tipo-contenido">lectura original</p><h1 id="distributed-systems-foundations">Distributed Systems Foundations</h1>
+<blockquote>
+<p>Understand the handful of laws that govern every networked system, so your AI product stays correct and available when machines, networks, and model providers misbehave.</p>
+</blockquote>
+<figure>
+<img src="../../img/system-design/distributed-systems-foundations.png" alt="distributed systems foundations" />
+<figcaption aria-hidden="true">distributed systems foundations</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Partial failure</strong> is like a relay race where one runner trips - the race continues, but you no longer know who has the baton. Any call to a model, tool, or vector store can fail while the rest of your system keeps running.</li>
+<li><strong>CAP theorem</strong> is like a call between two offices when the phone line drops - each office must either keep answering (and risk saying different things) or stop answering until the line is back.</li>
+<li><strong>PACELC</strong> extends CAP: even with no outage, you still trade <strong>latency</strong> against <strong>consistency</strong> on every read and write.</li>
+<li><strong>Consistency models</strong> are like newspaper editions - strong consistency means everyone reads the same edition, eventual consistency means some readers see yesterday’s paper for a while.</li>
+</ul>
+<h2 id="quickstart-do-this-now">Quickstart (Do this now)</h2>
+<ol type="1">
+<li><strong>List your stateful components</strong>: Session store, vector index, feature store, prompt registry, billing counters, agent memory</li>
+<li><strong>Label each one CP or AP</strong>: Decide whether it should refuse requests or serve stale data during a network partition</li>
+<li><strong>Mark every network hop</strong>: Gateway → orchestrator → model → tool → database; assume each can time out, fail, or succeed silently</li>
+<li><strong>Pick a consistency level per data type</strong>: Strong for billing and permissions, eventual for embeddings and caches</li>
+<li><strong>Write down the failure answer</strong>: For each hop, record what the user sees if it is slow, down, or returns garbage</li>
+</ol>
+<h2 id="the-idea-slightly-deeper">The Idea (Slightly deeper)</h2>
+<p>A <strong>distributed system</strong> is any system where components communicate over a network. An AI product is distributed from day one: your app talks to a hosted LLM, a vector database, a tool API, and a queue. The defining property is <strong>partial failure</strong> - some parts fail while others work, and you often cannot tell the difference between “slow” and “dead”. This is why a timed-out LLM call may still have run, charged you, and triggered a tool side effect.</p>
+<p>The <strong>CAP theorem</strong> says that when a network partition happens, a replicated data store must choose between <strong>consistency</strong> (every read sees the latest write) and <strong>availability</strong> (every request gets an answer). Partitions are not optional in real networks, so the real choice is CP vs AP. <strong>PACELC</strong> adds the everyday case: <strong>if</strong> Partition, choose A or C; <strong>Else</strong>, choose Latency or Consistency. A globally replicated vector index that answers from the nearest replica is fast but may serve stale chunks.</p>
+<p>For AI systems the right answer differs per component. <strong>Tenant permissions and billing</strong> should be strongly consistent - a revoked document must never be retrieved. <strong>Embeddings, semantic caches, and retrieval indexes</strong> can be eventually consistent, because a few seconds of staleness rarely changes an answer. <strong>Agent state</strong> sits in between: it needs read-your-writes consistency within a single run so the agent does not forget what it just did.</p>
+<p>Finally, <strong>time and ordering</strong> are hard. Clocks drift, messages arrive out of order, and retries duplicate work. Design for <strong>at-least-once delivery</strong>, use logical ordering (sequence numbers, versions) instead of wall-clock time, and make operations safe to repeat.</p>
+<h2 id="diagram">Diagram</h2>
+<figure>
+<img src="../../img/diagrams/system-design/distributed-systems-foundations.png" alt="Distributed Systems Foundations" />
+<figcaption aria-hidden="true">Distributed Systems Foundations</figcaption>
+</figure>
+<h2 id="key-concepts">Key Concepts</h2>
+<ul>
+<li><strong>Partial Failure</strong>: Some components fail while others keep working; failure is often ambiguous (timeout ≠ not executed)</li>
+<li><strong>CAP Theorem</strong>: During a partition you choose consistency or availability, not both</li>
+<li><strong>PACELC</strong>: Adds the no-partition tradeoff between latency and consistency</li>
+<li><strong>Strong vs Eventual Consistency</strong>: Immediate agreement across replicas vs convergence over time</li>
+<li><strong>Read-Your-Writes</strong>: A client always sees its own recent updates - critical for agent memory and chat history</li>
+<li><strong>Quorum</strong>: Requiring a majority of replicas to agree, trading latency for stronger guarantees</li>
+<li><strong>Fallacies of Distributed Computing</strong>: The network is not reliable, latency is not zero, bandwidth is not infinite</li>
+</ul>
+<h2 id="when-to-use-this">When to Use This</h2>
+<ul>
+<li><strong>Use when</strong>: Your AI product spans multiple services, regions, or providers</li>
+<li><strong>Use when</strong>: You store state that users rely on (memory, permissions, balances, documents)</li>
+<li><strong>Use when</strong>: Designing multi-region inference or replicated vector search</li>
+<li><strong>Don’t use when</strong>: A single-process prototype with one user and local files</li>
+<li><strong>Consider alternatives</strong>: A managed single-region database with strong consistency by default if scale is modest</li>
+</ul>
+<h2 id="real-world-examples">Real-World Examples</h2>
+<ul>
+<li><strong>Amazon Dynamo</strong>: Foundational AP key-value design with tunable quorums → <a href="https://www.allthingsdistributed.com/2007/10/amazons_dynamo.html">Dynamo paper</a> (the origin of “eventually consistent by default” thinking that shaped modern NoSQL stores)</li>
+<li><strong>Google Spanner</strong>: Globally consistent database using synchronized clocks → <a href="https://research.google/pubs/spanner-googles-globally-distributed-database-2/">Spanner paper</a> (shows how far you can push strong consistency when you accept latency cost)</li>
+<li><strong>Amazon DynamoDB</strong>: Lets you choose eventual or strong reads per request → <a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html">Read consistency</a> (a practical example of per-operation consistency, ideal for session and agent state)</li>
+<li><strong>Azure Cosmos DB</strong>: Five documented consistency levels → <a href="https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels">Consistency levels</a> (a menu of tradeoffs you can map directly to chat history, memory, and metadata)</li>
+</ul>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<ul>
+<li><strong>Treating timeouts as failures</strong>: The LLM or tool may have executed; pair retries with idempotency (see <a href="idempotency-retries-delivery.html">Idempotency, Retries &amp; Delivery</a>)</li>
+<li><strong>One consistency level for everything</strong>: Over-paying for strong consistency on caches, or under-protecting permissions</li>
+<li><strong>Stale ACLs in retrieval</strong>: Replicated index that lags behind access-control changes leaks data across tenants</li>
+<li><strong>Trusting wall-clock ordering</strong>: Use versions or sequence numbers for agent steps and events</li>
+<li><strong>Ignoring split-brain in agents</strong>: Two workers continuing the same agent run both mutate state</li>
+</ul>
+<h2 id="deep-dives-why-its-awesome">Deep Dives &amp; “Why it’s awesome”</h2>
+<ul>
+<li><strong><a href="https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed/">CAP Twelve Years Later</a></strong> - The author’s own correction of common CAP misunderstandings</li>
+<li><strong><a href="https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf">Consistency and PACELC (Abadi)</a></strong> - The paper that introduced the latency-consistency tradeoff</li>
+<li><strong><a href="https://jepsen.io/consistency">Jepsen Consistency Models</a></strong> - A clear map of every consistency model and what it guarantees</li>
+<li><strong><a href="https://en.wikipedia.org/wiki/Fallacies_of_distributed_computing">Fallacies of Distributed Computing</a></strong> - Eight wrong assumptions that cause most production incidents</li>
+<li><strong><a href="https://dataintensive.net/">Designing Data-Intensive Applications</a></strong> - The standard book on replication, partitioning, and consistency</li>
+<li><strong><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/">Azure Cloud Design Patterns</a></strong> - Catalog of patterns for building reliable distributed systems</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><strong>Learn more</strong>: <a href="idempotency-retries-delivery.html">Idempotency, Retries &amp; Delivery</a> - Make partial failure safe to recover from</li>
+<li><strong>Learn more</strong>: <a href="reliability-and-failure-design.html">Reliability &amp; Failure Design</a> - Timeouts, breakers, and fallbacks</li>
+<li><strong>Dive deeper</strong>: <a href="event-driven-ai-pipelines.html">Event-Driven AI Pipelines</a> - Ordering and delivery semantics in brokers</li>
+<li><strong>Connect</strong>: <a href="../05-rag/vector-stores-and-embeddings.html">Vector Stores &amp; Embeddings</a> - Consistency tradeoffs in retrieval indexes</li>
+<li><strong>Connect</strong>: <a href="../02-patrones/quality-attributes.html">Quality Attributes</a> - Turn availability and consistency into measurable requirements</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/03-system-design/distributed-systems-foundations.html">Marcar como leída</button><div class="paginacion"><a href="data-movement-and-lifecycle.html"><span class="et">← Anterior</span>Data Movement &amp; Lifecycle</a><a class="sig" href="eval-recipes-and-llm-judge.html"><span class="et">Siguiente →</span>Eval Recipes &amp; LLM-as-Judge</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

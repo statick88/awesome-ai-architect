@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Memory Architecture · M03 System Design y sistemas distribuidos</title>
+<meta name="description" content="Design short-term, long-term, and shared memory for AI agents so they stay coherent, personal, and affordable">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Agent Memory Architecture · M03 System Design y sistemas distribuidos">
+<meta property="og:description" content="Design short-term, long-term, and shared memory for AI agents so they stay coherent, personal, and affordable">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/03-system-design/agent-memory-architecture.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#quickstart-do-this-now">Quickstart (Do this now)</a></li><li class="h2"><a href="#the-idea-slightly-deeper">The Idea (Slightly deeper)</a></li><li class="h2"><a href="#diagram">Diagram</a></li><li class="h2"><a href="#key-concepts">Key Concepts</a></li><li class="h2"><a href="#when-to-use-this">When to Use This</a></li><li class="h2"><a href="#real-world-examples">Real-World Examples</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h2"><a href="#deep-dives-why-its-awesome">Deep Dives &amp;amp; “Why it’s awesome”</a></li><li class="h2"><a href="#memory-design-checklist">Memory Design Checklist</a></li><li class="h2"><a href="#next-steps">Next Steps</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M03 System Design y sistemas distribuidos</a><span>/</span><span>Agent Memory Architecture</span></div><p class="tipo-contenido">lectura original</p><h1 id="agent-memory-architecture">Agent Memory Architecture</h1>
+<blockquote>
+<p>Give your agents a memory that remembers what matters, forgets what doesn’t, and never blows the context window.</p>
+</blockquote>
+<figure>
+<img src="../../img/system-design/agent-memory-architecture.png" alt="agent memory architecture" />
+<figcaption aria-hidden="true">agent memory architecture</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Working memory</strong> is like a desk - small, fast, and only holds what you are using right now (the context window).</li>
+<li><strong>Episodic memory</strong> is like a diary - a log of what happened in past sessions and tasks.</li>
+<li><strong>Semantic memory</strong> is like an encyclopedia - durable facts about users, domains, and the world.</li>
+<li><strong>Procedural memory</strong> is like muscle memory - learned instructions, prompts, and skills that shape how the agent acts.</li>
+<li><strong>Memory consolidation</strong> is like sleep - the agent summarizes, merges, and prunes so tomorrow’s recall is cleaner.</li>
+</ul>
+<h2 id="quickstart-do-this-now">Quickstart (Do this now)</h2>
+<ol type="1">
+<li><strong>List what must persist</strong>: User preferences, task state, decisions, and domain facts - nothing else</li>
+<li><strong>Split by lifetime</strong>: Per-turn (context), per-session (thread state), per-user (long-term store)</li>
+<li><strong>Pick a store</strong>: Key-value for profiles, vector store for fuzzy recall, graph or SQL for relationships</li>
+<li><strong>Add write rules</strong>: Decide who writes memory (agent, background job, or human) and when</li>
+<li><strong>Add read rules</strong>: Retrieve top-k relevant memories per turn, never dump everything into the prompt</li>
+<li><strong>Test recall</strong>: Replay conversations and check the agent uses (and does not leak) the right memories</li>
+</ol>
+<h2 id="the-idea-slightly-deeper">The Idea (Slightly deeper)</h2>
+<p>An LLM is stateless. Everything it “remembers” is whatever you put in the prompt. <strong>Memory architecture</strong> is the system that decides what gets written down, where it is stored, and what is brought back into the context window at the right moment.</p>
+<p>Think in tiers, like an operating system: <strong>working memory</strong> (context window, fast but tiny), <strong>short-term memory</strong> (thread or session state, checkpointed per run), and <strong>long-term memory</strong> (external stores that survive across sessions). The agent, or a background process, moves information between tiers - the idea popularized by MemGPT’s “LLM as operating system”.</p>
+<p>Long-term memory splits into <strong>episodic</strong> (what happened), <strong>semantic</strong> (what is true), and <strong>procedural</strong> (how to do things). Each has a different write path, schema, and retention policy. Good designs treat memory as a product surface: it needs access control, expiry, auditability, and tests - not just an embedding table.</p>
+<h2 id="diagram">Diagram</h2>
+<figure>
+<img src="../../img/diagrams/system-design/agent-memory-architecture.png" alt="Agent Memory Architecture" />
+<figcaption aria-hidden="true">Agent Memory Architecture</figcaption>
+</figure>
+<h2 id="key-concepts">Key Concepts</h2>
+<ul>
+<li><strong>Context Window</strong>: The only memory the model truly sees; budget it like RAM</li>
+<li><strong>Thread State / Checkpoint</strong>: Per-session snapshot that lets an agent pause and resume</li>
+<li><strong>Memory Write Policy</strong>: Rules for what is saved - “hot path” (during the turn) vs “background” (after it)</li>
+<li><strong>Retrieval Policy</strong>: Recency, relevance, and importance scoring when pulling memories back</li>
+<li><strong>Summarization &amp; Compaction</strong>: Compressing old turns into short notes to free tokens</li>
+<li><strong>Memory Scoping</strong>: Isolating memory per user, tenant, agent, or project to prevent leakage</li>
+<li><strong>Forgetting</strong>: TTLs, decay, and deletion on request (privacy and GDPR-style erasure)</li>
+</ul>
+<h2 id="when-to-use-this">When to Use This</h2>
+<ul>
+<li><strong>Use when</strong>: Agents run multi-session workflows (assistants, support, coding, research)</li>
+<li><strong>Use when</strong>: Personalization materially improves outcomes</li>
+<li><strong>Use when</strong>: Tasks outgrow a single context window</li>
+<li><strong>Don’t use when</strong>: Each request is independent and stateless (simple Q&amp;A, classification)</li>
+<li><strong>Consider alternatives</strong>: Plain RAG over a static knowledge base if nothing is learned from interactions</li>
+</ul>
+<h2 id="real-world-examples">Real-World Examples</h2>
+<ul>
+<li><strong>Letta (MemGPT)</strong>: Tiered, self-editing memory for agents → <a href="https://docs.letta.com/">Letta Docs</a> (turns the OS-style memory hierarchy into a production agent framework)</li>
+<li><strong>Mem0</strong>: Memory layer for personalized AI → <a href="https://docs.mem0.ai/">Mem0 Docs</a> (drop-in extraction, storage, and retrieval of user memories)</li>
+<li><strong>LangGraph Memory</strong>: Checkpointers plus a cross-thread store → <a href="https://langchain-ai.github.io/langgraph/concepts/memory/">LangGraph Memory Concepts</a> (clear separation of short-term and long-term memory with semantic, episodic, and procedural types)</li>
+<li><strong>Claude Memory Tool and Context Editing</strong>: Client-side file-based memory → <a href="https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/memory-tool">Anthropic Memory Tool</a> (shows memory as simple files the agent reads and writes)</li>
+</ul>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<ul>
+<li><strong>Memory hoarding</strong>: Saving every turn creates noise that lowers retrieval quality - extract facts, not transcripts</li>
+<li><strong>Stale or contradictory facts</strong>: Add timestamps, supersede old entries, and resolve conflicts on write</li>
+<li><strong>Cross-user leakage</strong>: Always scope by tenant and user ID at the query layer, not in the prompt</li>
+<li><strong>Prompt injection into memory</strong>: Untrusted content saved as “fact” poisons future runs - validate and label provenance</li>
+<li><strong>No evals</strong>: Without recall tests, memory silently degrades; measure hit rate and answer quality</li>
+<li><strong>Over-retrieval</strong>: Stuffing 50 memories into context hurts accuracy and cost</li>
+</ul>
+<h2 id="deep-dives-why-its-awesome">Deep Dives &amp; “Why it’s awesome”</h2>
+<ul>
+<li><strong><a href="https://arxiv.org/abs/2310.08560">MemGPT paper</a></strong> - The foundational idea of managing memory tiers like an operating system</li>
+<li><strong><a href="https://arxiv.org/abs/2304.03442">Generative Agents</a></strong> - Memory streams with recency, importance, and reflection scoring</li>
+<li><strong><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective Context Engineering for AI Agents</a></strong> - Practical compaction, note-taking, and just-in-time retrieval</li>
+<li><strong><a href="https://arxiv.org/abs/2303.11366">Reflexion</a></strong> - Agents that store verbal lessons from failures as episodic memory</li>
+<li><strong><a href="https://langchain-ai.github.io/langgraph/concepts/persistence/">LangGraph Persistence</a></strong> - Checkpointers and stores for durable agent state</li>
+<li><strong><a href="https://arxiv.org/abs/2504.19413">Mem0 Research</a></strong> - Benchmarks for scalable long-term conversational memory</li>
+</ul>
+<h2 id="memory-design-checklist">Memory Design Checklist</h2>
+<ul>
+<li><strong>Scope</strong>: Every record carries tenant, user, and agent identifiers</li>
+<li><strong>Provenance</strong>: Store source, timestamp, and confidence with each memory</li>
+<li><strong>Budget</strong>: Cap tokens injected from memory per turn</li>
+<li><strong>Retention</strong>: Define TTL and a delete-on-request path</li>
+<li><strong>Observability</strong>: Log which memories were retrieved and used for each answer</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><strong>Learn more</strong>: <a href="agent-loop-and-harness.html">Agent Loop and Harness</a> - Where memory reads and writes happen in each iteration</li>
+<li><strong>Learn more</strong>: <a href="skills-mcp-rag-capability-layers.html">Skills, MCP, and RAG Capability Layers</a> - How memory fits next to tools and knowledge</li>
+<li><strong>Go deeper</strong>: <a href="../05-rag/genetic-memory.html">Genetic Memory</a> - Evolving, reusable agent knowledge</li>
+<li><strong>Go deeper</strong>: <a href="../05-rag/vector-stores-and-embeddings.html">Vector Stores and Embeddings</a> - Pick the storage behind semantic recall</li>
+<li><strong>Apply it</strong>: <a href="../08-sdd/context-model-prompt.html">Context, Model, Prompt</a> - Context discipline for coding agents</li>
+<li><strong>Try it</strong>: <a href="https://langchain-ai.github.io/langgraph/how-tos/memory/">LangGraph Memory How-To</a> - Add long-term memory to an agent</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/03-system-design/agent-memory-architecture.html">Marcar como leída</button><div class="paginacion"><a href="agent-loop-and-harness.html"><span class="et">← Anterior</span>Agent Loop &amp; Harness</a><a class="sig" href="ai-cost-and-token-economics.html"><span class="et">Siguiente →</span>AI Cost &amp; Token Economics</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

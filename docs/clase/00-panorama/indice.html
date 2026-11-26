@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 00 · Panorama general · M00 Panorama general</title>
+<meta name="description" content="&gt; Material pedagógico propio. Unidad introductoria de la academia; no es una traducción del repositorio de referencia.">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Módulo 00 · Panorama general · M00 Panorama general">
+<meta property="og:description" content="&gt; Material pedagógico propio. Unidad introductoria de la academia; no es una traducción del repositorio de referencia.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+<script src="../../assets/mermaid.min.js" defer></script>
+</head>
+<body data-pagina="clase/00-panorama/indice.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#pregunta-introductoria">1. Pregunta introductoria</a></li><li class="h2"><a href="#objetivos-de-aprendizaje">2. Objetivos de aprendizaje</a></li><li class="h2"><a href="#prerrequisitos">3. Prerrequisitos</a></li><li class="h2"><a href="#explicación-sencilla">4. Explicación sencilla</a></li><li class="h2"><a href="#analogía">5. Analogía</a></li><li class="h2"><a href="#fundamentos-técnicos">6. Fundamentos técnicos</a></li><li class="h2"><a href="#diagrama-de-arquitectura-con-fondo-blanco">7. Diagrama de arquitectura con fondo blanco</a></li><li class="h2"><a href="#casos-de-uso">8. Casos de uso</a></li><li class="h2"><a href="#ventajas-y-desventajas">9. Ventajas y desventajas</a></li><li class="h2"><a href="#comparación-con-alternativas">10. Comparación con alternativas</a></li><li class="h2"><a href="#criterios-de-decisión-arquitectónica">11. Criterios de decisión arquitectónica</a></li><li class="h2"><a href="#laboratorio-práctico">12. Laboratorio práctico</a></li><li class="h2"><a href="#errores-frecuentes">13. Errores frecuentes</a></li><li class="h2"><a href="#evaluación-formativa">14. Evaluación formativa</a></li><li class="h2"><a href="#reflexión-crítica">15. Reflexión crítica</a></li><li class="h2"><a href="#conclusiones">16. Conclusiones</a></li><li class="h2"><a href="#referencias-verificables">17. Referencias verificables</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M00 Panorama general</a><span>/</span><span>Módulo 00 · Panorama general</span></div><p class="tipo-contenido">introducción propia</p><h1 id="módulo-00-panorama-general">Módulo 00 · Panorama general</h1>
+<blockquote>
+<p><strong>Material pedagógico propio.</strong> Unidad introductoria de la academia; no es una traducción del repositorio de referencia.</p>
+</blockquote>
+<h2 id="pregunta-introductoria">1. Pregunta introductoria</h2>
+<p>Si un estudiante pregunta cómo solicitar un certificado, ¿necesita una respuesta generada por IA o basta con encontrar el procedimiento correcto? ¿Qué cambiaría si además pudiera iniciar el trámite desde la misma interfaz?</p>
+<h2 id="objetivos-de-aprendizaje">2. Objetivos de aprendizaje</h2>
+<ul>
+<li>Distinguir requisitos funcionales, atributos de calidad y restricciones con un ejemplo concreto.</li>
+<li>Comparar búsqueda, generación aumentada por recuperación (RAG) y agentes con herramientas.</li>
+<li>Justificar una decisión con evidencia y definir cuándo revisarla.</li>
+</ul>
+<h2 id="prerrequisitos">3. Prerrequisitos</h2>
+<p>Comprender qué es un sitio web y distinguir una consulta de una operación que cambia datos. No se necesita una cuenta externa, programar ni tener conocimientos de IA.</p>
+<h2 id="explicación-sencilla">4. Explicación sencilla</h2>
+<p>La arquitectura organiza responsabilidades y fija límites para que un sistema pueda cumplir objetivos verificables. Una solución que responde preguntas tiene un problema de información; una que abre tickets también tiene un problema de permisos y seguimiento. El modelo, si se usa uno, no resuelve ambos por sí solo.</p>
+<h2 id="analogía">5. Analogía</h2>
+<p>En una biblioteca, el catálogo indica dónde buscar; una persona bibliotecaria puede sintetizar varias fuentes; la ventanilla de préstamos registra operaciones. Un buen catálogo no necesita inventar una respuesta, y saber dónde está un libro no da permiso para modificar un préstamo.</p>
+<h2 id="fundamentos-técnicos">6. Fundamentos técnicos</h2>
+<ul>
+<li><strong>Requisito funcional:</strong> entregar el enlace al procedimiento aplicable.</li>
+<li><strong>Atributo de calidad:</strong> evitar afirmaciones sin respaldo. Se puede medir cuántas respuestas están sustentadas por una fuente vigente, sobre un conjunto de prueba definido.</li>
+<li><strong>Restricción:</strong> consultar solo documentos autorizados; no modificar expedientes.</li>
+<li><strong>Límite del sistema:</strong> búsqueda y generación pueden proponer una respuesta; el servicio de tickets evalúa permisos y registra la operación. Un texto generado no es una autorización.</li>
+</ul>
+<h2 id="diagrama-de-arquitectura-con-fondo-blanco">7. Diagrama de arquitectura con fondo blanco</h2>
+<pre class="mermaid"><code>%%{init: {&#39;theme&#39;: &#39;base&#39;, &#39;themeVariables&#39;: {&#39;background&#39;: &#39;#ffffff&#39;, &#39;primaryColor&#39;: &#39;#eef2ff&#39;, &#39;primaryTextColor&#39;: &#39;#172554&#39;, &#39;lineColor&#39;: &#39;#334155&#39;}}}%%
+flowchart LR
+    U[Estudiante] --&gt; P[Portal]
+    P --&gt; B[Búsqueda]
+    B --&gt; F[Fuentes autorizadas]
+    B --&gt; R[Respuesta con enlace]
+    B --&gt;|Sin evidencia suficiente| D[Derivación humana]
+    P -. Ampliación futura .-&gt; C[Confirmación y permisos]
+    C --&gt; T[Servicio de tickets]</code></pre>
+<h2 id="casos-de-uso">8. Casos de uso</h2>
+<p>En una universidad ecuatoriana ficticia, la búsqueda sirve para ubicar formularios de matrícula; RAG puede ayudar a comparar procedimientos respaldados por varias fuentes; un agente podría registrar un ticket confirmado para solicitar ayuda. Ningún ejemplo representa una política real.</p>
+<h2 id="ventajas-y-desventajas">9. Ventajas y desventajas</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Ventaja</th>
+<th>Desventaja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Búsqueda</td>
+<td>Simple y verificable por enlace</td>
+<td>El estudiante debe interpretar resultados</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>Puede sintetizar información dispersa</td>
+<td>Puede citar mal, omitir excepciones o aumentar costo y latencia</td>
+</tr>
+<tr>
+<td>Agente</td>
+<td>Puede completar un paso operativo</td>
+<td>Añade permisos, efectos persistentes y gestión de fallos</td>
+</tr>
+</tbody>
+</table>
+<h2 id="comparación-con-alternativas">10. Comparación con alternativas</h2>
+<p>Antes de incorporar un modelo, prueba mejorar títulos, sinónimos y filtros. Si no basta, compara búsqueda y RAG con las mismas preguntas. Si el proceso solo requiere una acción fija, compara también un formulario convencional antes de delegar decisiones a un agente.</p>
+<h2 id="criterios-de-decisión-arquitectónica">11. Criterios de decisión arquitectónica</h2>
+<p>Empieza por la opción menos compleja que cumpla el objetivo. Documenta contexto, alternativa elegida, una alternativa descartada, riesgos y condición de revisión en un registro de decisión arquitectónica (ADR). Define qué observar: respaldo de citas, derivaciones correctas, latencia y costo bajo condiciones comparables.</p>
+<h2 id="laboratorio-práctico">12. Laboratorio práctico</h2>
+<ol type="1">
+<li>Usa estas fichas ficticias: <strong>F1, vigente:</strong> «Certificados: enviar solicitud por el portal»; <strong>F2, archivada:</strong> «Certificados: enviar solicitud por correo»; <strong>F3, vigente:</strong> «Si el portal no está disponible, contactar a mesa de ayuda».</li>
+<li>Para cada consulta, escribe respuesta o derivación y anota la ficha que la respalda: «¿Dónde pido un certificado?», «¿Qué hago si el portal no está disponible?» y «¿Cuánto cuesta?».</li>
+<li>Simula la petición «Abre un ticket por mí». Especifica qué confirma el estudiante y qué debe verificar el servicio antes de registrar la operación. No ejecutes ninguna acción real.</li>
+<li>Entrega la tabla de tres respuestas y un ADR de cinco líneas: contexto, decisión, alternativa descartada, riesgo y condición de revisión.</li>
+</ol>
+<p>Criterio de verificación: tres filas; ninguna usa la ficha archivada como norma vigente; una consulta se deriva por falta de evidencia; el ADR incluye una condición comprobable.</p>
+<h2 id="errores-frecuentes">13. Errores frecuentes</h2>
+<ul>
+<li>Elegir un proveedor antes de definir el problema.</li>
+<li>Confundir una cita mostrada con una afirmación respaldada.</li>
+<li>Permitir que una recomendación cambie datos sin un control explícito.</li>
+<li>Presentar valores de ejemplo como resultados medidos.</li>
+</ul>
+<h2 id="evaluación-formativa">14. Evaluación formativa</h2>
+<p>Resuelve la <a href="evaluacion.html">evaluación M00</a> después del laboratorio. Justifica cada respuesta: identificar la opción correcta sin explicar el motivo no demuestra criterio de arquitectura.</p>
+<h2 id="reflexión-crítica">15. Reflexión crítica</h2>
+<p>Si el volumen de preguntas aumenta pero las respuestas oficiales cambian cada semana, ¿invertirías primero en un modelo más potente o en mejorar el mantenimiento de las fuentes? Indica qué dato podría hacerte cambiar de opinión.</p>
+<h2 id="conclusiones">16. Conclusiones</h2>
+<p>Diseña desde el objetivo, no desde la herramienta. Una respuesta necesita evidencia; una acción necesita además autorización. El siguiente módulo convierte estas distinciones en decisiones y atributos de calidad verificables.</p>
+<h2 id="referencias-verificables">17. Referencias verificables</h2>
+<ul>
+<li><a href="https://github.com/Alexey-Popov/awesome-ai-architect">Repositorio de referencia: Awesome AI Architect</a>.</li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a>.</li>
+<li><a href="https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/rag/rag-solution-design-and-evaluation-guide">Microsoft Learn: arquitectura de generación aumentada por recuperación</a>.</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/00-panorama/indice.html">Marcar como leída</button><div class="paginacion"><a class="sig" href="evaluacion.html"><span class="et">Siguiente →</span>Evaluación M00 · Panorama general</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

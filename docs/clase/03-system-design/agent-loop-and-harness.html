@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Loop &amp; Harness · M03 System Design y sistemas distribuidos</title>
+<meta name="description" content="Understand the think-act-observe loop and the harness of tools, context, and guardrails that makes agents reliable">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Agent Loop &amp; Harness · M03 System Design y sistemas distribuidos">
+<meta property="og:description" content="Understand the think-act-observe loop and the harness of tools, context, and guardrails that makes agents reliable">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/03-system-design/agent-loop-and-harness.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#quickstart-do-this-now">Quickstart (Do this now)</a></li><li class="h2"><a href="#the-idea-slightly-deeper">The Idea (Slightly deeper)</a></li><li class="h2"><a href="#diagram">Diagram</a></li><li class="h2"><a href="#key-concepts">Key Concepts</a></li><li class="h2"><a href="#when-to-use-this">When to Use This</a></li><li class="h2"><a href="#real-world-examples">Real-World Examples</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h2"><a href="#deep-dives-why-its-awesome">Deep Dives &amp;amp; “Why it’s awesome”</a></li><li class="h2"><a href="#harness-readiness-checklist">Harness Readiness Checklist</a></li><li class="h2"><a href="#next-steps">Next Steps</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M03 System Design y sistemas distribuidos</a><span>/</span><span>Agent Loop &amp; Harness</span></div><p class="tipo-contenido">lectura original</p><h1 id="agent-loop-harness">Agent Loop &amp; Harness</h1>
+<blockquote>
+<p>Turn a model that can call tools into an agent that finishes real work, safely, within budget.</p>
+</blockquote>
+<figure>
+<img src="../../img/system-design/agent-loop-and-harness.png" alt="agent loop and harness" />
+<figcaption aria-hidden="true">agent loop and harness</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li><strong>The agent loop</strong> is like a chef tasting while cooking - decide, act, taste the result, adjust, repeat.</li>
+<li><strong>The harness</strong> is like the kitchen around the chef - tools, recipes, timers, and safety rules that turn talent into dinner service.</li>
+<li><strong>Tool calls</strong> are like the chef’s knives and stoves - the model decides, the harness executes.</li>
+<li><strong>Stop conditions</strong> are like the oven timer - without them the loop burns money forever.</li>
+</ul>
+<h2 id="quickstart-do-this-now">Quickstart (Do this now)</h2>
+<ol type="1">
+<li><strong>Start with a single loop</strong>: One model, a handful of tools, a clear system prompt</li>
+<li><strong>Define tools narrowly</strong>: Typed inputs, clear descriptions, helpful error messages</li>
+<li><strong>Add hard limits</strong>: Max steps, max tokens, max wall-clock time, max spend</li>
+<li><strong>Log every step</strong>: Prompt, tool call, result, and decision as a trace</li>
+<li><strong>Add human checkpoints</strong>: Approval for destructive or irreversible actions</li>
+<li><strong>Evaluate on real tasks</strong>: Run a fixed task set after every prompt or tool change</li>
+</ol>
+<h2 id="the-idea-slightly-deeper">The Idea (Slightly deeper)</h2>
+<p>At its core, an agent is a loop: the model reads the context, either answers or emits a <strong>tool call</strong>, the harness executes the tool, appends the <strong>observation</strong> to the context, and the model goes again. This is the ReAct pattern (reason plus act) that most modern agent frameworks implement.</p>
+<p>The <strong>harness</strong> is everything except the model: system prompt, tool registry, context assembly and compaction, permissions and sandboxing, retries, state persistence, tracing, and stop conditions. In practice, most agent quality differences between products come from the harness, not the model.</p>
+<p>Anthropic’s guidance is to start with the simplest thing: a plain LLM with retrieval and tools, then move to <strong>workflows</strong> (predefined paths such as prompt chaining, routing, parallelization) before reaching for fully autonomous <strong>agents</strong>. Add autonomy only when the task path is genuinely unpredictable.</p>
+<h2 id="diagram">Diagram</h2>
+<figure>
+<img src="../../img/diagrams/system-design/agent-loop-and-harness.png" alt="Agent Loop and Harness" />
+<figcaption aria-hidden="true">Agent Loop and Harness</figcaption>
+</figure>
+<h2 id="key-concepts">Key Concepts</h2>
+<ul>
+<li><strong>ReAct Loop</strong>: Interleaved reasoning, action, and observation until a stop condition is met</li>
+<li><strong>Tool Schema</strong>: Name, description, and typed parameters the model uses to choose and call tools</li>
+<li><strong>Context Assembly</strong>: Building each turn’s prompt from system rules, history, memory, and observations</li>
+<li><strong>Compaction</strong>: Summarizing or trimming old steps so long tasks fit the window</li>
+<li><strong>Permissions &amp; Sandbox</strong>: What the agent may read, write, and execute, and where</li>
+<li><strong>Checkpointing</strong>: Saving state so runs can resume, replay, or be rolled back</li>
+<li><strong>Tracing</strong>: A structured record of every step for debugging and evals</li>
+</ul>
+<h2 id="when-to-use-this">When to Use This</h2>
+<ul>
+<li><strong>Use when</strong>: The path to the answer depends on intermediate results (coding, research, ops, support)</li>
+<li><strong>Use when</strong>: Tasks need several tools or data sources</li>
+<li><strong>Use when</strong>: You can verify results (tests, schemas, checks) to close the loop</li>
+<li><strong>Don’t use when</strong>: A single prompt or fixed pipeline solves the task more cheaply and predictably</li>
+<li><strong>Consider alternatives</strong>: Deterministic workflows with LLM steps for well-understood processes</li>
+</ul>
+<h2 id="real-world-examples">Real-World Examples</h2>
+<ul>
+<li><strong>Claude Code and Claude Agent SDK</strong>: Production agent harness for coding → <a href="https://docs.anthropic.com/en/docs/claude-code/sdk">Claude Agent SDK</a> (exposes the same loop, tools, permissions, and context management used by a shipping product)</li>
+<li><strong>OpenAI Agents SDK</strong>: Lightweight loop with handoffs, guardrails, and tracing → <a href="https://openai.github.io/openai-agents-python/">OpenAI Agents SDK</a> (small primitives that make the harness explicit)</li>
+<li><strong>LangGraph</strong>: Agents as stateful graphs → <a href="https://langchain-ai.github.io/langgraph/">LangGraph</a> (durable execution, human-in-the-loop, and checkpointing built in)</li>
+<li><strong>Cursor Agent</strong>: IDE agent with tools, rules, and review → <a href="https://docs.cursor.com/">Cursor Docs</a> (shows how rules, tools, and approvals shape agent behavior)</li>
+</ul>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<ul>
+<li><strong>Unbounded loops</strong>: No step or cost cap leads to runaway runs - always set limits</li>
+<li><strong>Too many tools</strong>: Large, overlapping toolsets confuse selection - keep a small, distinct set</li>
+<li><strong>Vague tool errors</strong>: Return actionable messages so the model can self-correct</li>
+<li><strong>Context rot</strong>: Raw tool output piles up; truncate, summarize, or store it externally</li>
+<li><strong>No verification step</strong>: Agents that cannot check their work drift - add tests, linters, or validators</li>
+<li><strong>Skipping observability</strong>: You cannot fix what you cannot replay</li>
+</ul>
+<h2 id="deep-dives-why-its-awesome">Deep Dives &amp; “Why it’s awesome”</h2>
+<ul>
+<li><strong><a href="https://www.anthropic.com/engineering/building-effective-agents">Building Effective Agents</a></strong> - Workflows vs agents and the simplest patterns that work</li>
+<li><strong><a href="https://arxiv.org/abs/2210.03629">ReAct paper</a></strong> - The reasoning-plus-acting loop behind most agent frameworks</li>
+<li><strong><a href="https://www.anthropic.com/engineering/writing-tools-for-agents">Writing Effective Tools for Agents</a></strong> - Tool design as an interface for models, not people</li>
+<li><strong><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective Context Engineering</a></strong> - Keeping the loop’s context small and high-signal</li>
+<li><strong><a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">OpenAI: A Practical Guide to Building Agents</a></strong> - Orchestration, guardrails, and when to use single vs multiple agents</li>
+<li><strong><a href="https://langchain-ai.github.io/langgraph/concepts/">LangGraph Concepts</a></strong> - Durable execution and human-in-the-loop patterns</li>
+</ul>
+<h2 id="harness-readiness-checklist">Harness Readiness Checklist</h2>
+<ul>
+<li><strong>Limits</strong>: Steps, tokens, time, and spend caps enforced outside the model</li>
+<li><strong>Tools</strong>: Each has a schema, tests, timeouts, and idempotency where possible</li>
+<li><strong>Safety</strong>: Sandboxed execution, least-privilege credentials, approval for risky actions</li>
+<li><strong>State</strong>: Checkpoints and resumable runs</li>
+<li><strong>Evidence</strong>: Full traces and a regression task set</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><strong>Learn more</strong>: <a href="agent-memory-architecture.html">Agent Memory Architecture</a> - What the loop reads and writes between steps</li>
+<li><strong>Learn more</strong>: <a href="multi-agent-and-agent-protocols.html">Multi-Agent and Agent Protocols</a> - When one loop becomes many</li>
+<li><strong>Go deeper</strong>: <a href="../06-agentes/ai-agents.html">AI Agents</a> - Agent fundamentals and tool use</li>
+<li><strong>Go deeper</strong>: <a href="../10-seguridad/guardrails.html">Guardrails</a> - Policy and safety controls around the loop</li>
+<li><strong>Apply it</strong>: <a href="../07-skills-mcp/agentic-systems-architecture.html">Agentic Systems Architecture</a> - Agent design for software delivery</li>
+<li><strong>Try it</strong>: <a href="https://github.com/anthropics/anthropic-quickstarts">Anthropic Agent Quickstarts</a> - Reference agent implementations to adapt</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/03-system-design/agent-loop-and-harness.html">Marcar como leída</button><div class="paginacion"><a href="agent-and-tool-gateways.html"><span class="et">← Anterior</span>Agent &amp; Tool Gateways</a><a class="sig" href="agent-memory-architecture.html"><span class="et">Siguiente →</span>Agent Memory Architecture</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

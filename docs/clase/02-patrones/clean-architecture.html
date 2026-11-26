@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean Architecture · M02 Patrones y estilos arquitectónicos</title>
+<meta name="description" content="&gt; 📚 Part of the Awesome AI Architect../README.md knowledge base - 10x your AI Architect journey with plain-language, hands-on guides">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Clean Architecture · M02 Patrones y estilos arquitectónicos">
+<meta property="og:description" content="&gt; 📚 Part of the Awesome AI Architect../README.md knowledge base - 10x your AI Architect journey with plain-language, hands-on guides">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/02-patrones/clean-architecture.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#overview">Overview</a></li><li class="h2"><a href="#the-problem-with-traditional-n-tier-architecture">The Problem with Traditional N-Tier Architecture</a></li><li class="h3"><a href="#n-tier-architecture-issues">N-Tier Architecture Issues</a></li><li class="h2"><a href="#clean-architecture-solution">Clean Architecture Solution</a></li><li class="h3"><a href="#the-dependency-rule">The Dependency Rule</a></li><li class="h3"><a href="#the-four-layers">The Four Layers</a></li><li class="h2"><a href="#key-principles">Key Principles</a></li><li class="h3"><a href="#dependency-inversion-principle">1. Dependency Inversion Principle</a></li><li class="h3"><a href="#separation-of-concerns">2. Separation of Concerns</a></li><li class="h3"><a href="#testability">3. Testability</a></li><li class="h3"><a href="#independence">4. Independence</a></li><li class="h2"><a href="#when-to-use-clean-architecture">When to Use Clean Architecture</a></li><li class="h3"><a href="#use-clean-architecture-when">✅ Use Clean Architecture When:</a></li><li class="h3"><a href="#avoid-clean-architecture-when">❌ Avoid Clean Architecture When:</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h3"><a href="#anemic-domain-models">❌ Anemic Domain Models</a></li><li class="h3"><a href="#leaking-infrastructure-concerns">❌ Leaking Infrastructure Concerns</a></li><li class="h3"><a href="#over-engineering">❌ Over-Engineering</a></li><li class="h3"><a href="#circular-dependencies">❌ Circular Dependencies</a></li><li class="h3"><a href="#fat-controllers">❌ Fat Controllers</a></li><li class="h3"><a href="#tight-coupling-between-layers">❌ Tight Coupling Between Layers</a></li><li class="h2"><a href="#real-world-examples">Real-World Examples</a></li><li class="h3"><a href="#eshoponweb-microsoft">1. eShopOnWeb (Microsoft)</a></li><li class="h3"><a href="#buckpal-tom-hombergs">2. Buckpal (Tom Hombergs)</a></li><li class="h3"><a href="#domain-driven-hexagon-sairyss">3. Domain-Driven Hexagon (Sairyss)</a></li><li class="h2"><a href="#resources">Resources</a></li><li class="h2"><a href="#related-topics">Related Topics</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M02 Patrones y estilos arquitectónicos</a><span>/</span><span>Clean Architecture</span></div><p class="tipo-contenido">lectura original</p><h1 id="clean-architecture">Clean Architecture</h1>
+<blockquote>
+<p><strong>📚 Part of the <a href="../00-panorama/indice--raiz.html">Awesome AI Architect</a> knowledge base</strong> - 10x your AI Architect journey with plain-language, hands-on guides</p>
+</blockquote>
+<figure>
+<img src="../../img/clean-architecture.png" alt="clean architecture" />
+<figcaption aria-hidden="true">clean architecture</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<p><strong>Clean Architecture is a design pattern that organizes code into concentric circles with dependencies flowing inward.</strong> The core principle: business logic stays independent of external concerns like databases, UI, or frameworks. Think of it as an onion - the center contains your most important business rules, and outer layers handle implementation details. This makes your code testable, maintainable, and adaptable to change.</p>
+<p><strong>Key takeaway:</strong> Your business logic should never know about databases, web frameworks, or external services. Instead, define interfaces in the core and implement them in outer layers.</p>
+<h2 id="overview">Overview</h2>
+<p>Clean Architecture, also known as Hexagonal Architecture or Onion Architecture, is a software design pattern that emphasizes separation of concerns and dependency inversion. It was popularized by Robert C. Martin (Uncle Bob) and builds upon decades of architectural thinking from Alistair Cockburn, Jeffrey Palermo, and others.</p>
+<figure>
+<img src="../../img/diagrams/clean-architecture.png" alt="Clean Architecture" />
+<figcaption aria-hidden="true">Clean Architecture</figcaption>
+</figure>
+<h2 id="the-problem-with-traditional-n-tier-architecture">The Problem with Traditional N-Tier Architecture</h2>
+<p>Most applications use the classic N-Tier architecture (UI Layer → Business Logic Layer → Data Layer), but this approach has significant limitations:</p>
+<h3 id="n-tier-architecture-issues">N-Tier Architecture Issues</h3>
+<ul>
+<li><strong>Presentation</strong></li>
+<li><strong>Application</strong></li>
+<li><strong>Domain</strong></li>
+<li><strong>Infrastructure</strong></li>
+</ul>
+<p><strong>Problems with N-Tier:</strong> - <strong>Rigid Dependencies</strong>: Each layer can only communicate with the layer below it - <strong>Excessive Mapping</strong>: Different models for each layer result in too much mapping code - <strong>Tight Coupling</strong>: Business logic becomes dependent on infrastructure concerns - <strong>Testing Difficulties</strong>: Hard to test business logic in isolation - <strong>Change Resistance</strong>: Modifying one layer often requires changes across multiple layers</p>
+<h2 id="clean-architecture-solution">Clean Architecture Solution</h2>
+<p>Clean Architecture solves these problems by inverting the dependency flow and organizing code into concentric circles:</p>
+<h3 id="the-dependency-rule">The Dependency Rule</h3>
+<p><strong>All dependencies must point inward.</strong> Nothing in an inner circle can know about anything in an outer circle. This is the fundamental rule that makes Clean Architecture work.</p>
+<h3 id="the-four-layers">The Four Layers</h3>
+<h4 id="entities-domain-layer">1. <strong>Entities (Domain Layer)</strong></h4>
+<ul>
+<li><strong>Purpose</strong>: Enterprise-wide business rules and core business objects</li>
+<li><strong>Contains</strong>: Business entities, value objects, domain services, domain events</li>
+<li><strong>Dependencies</strong>: None (innermost layer)</li>
+<li><strong>Example</strong>: User, Order, Product entities with business logic</li>
+</ul>
+<h4 id="use-cases-application-layer">2. <strong>Use Cases (Application Layer)</strong></h4>
+<ul>
+<li><strong>Purpose</strong>: Application-specific business rules and use case orchestration</li>
+<li><strong>Contains</strong>: Application services, use case implementations, application interfaces</li>
+<li><strong>Dependencies</strong>: Only on Entities layer</li>
+<li><strong>Example</strong>: CreateUserUseCase, ProcessOrderUseCase</li>
+</ul>
+<h4 id="interface-adapters-infrastructure-layer">3. <strong>Interface Adapters (Infrastructure Layer)</strong></h4>
+<ul>
+<li><strong>Purpose</strong>: Convert data between use cases and external systems</li>
+<li><strong>Contains</strong>: Controllers, presenters, repositories, external service adapters</li>
+<li><strong>Dependencies</strong>: Use Cases and Entities layers</li>
+<li><strong>Example</strong>: UserController, UserRepository, EmailService</li>
+</ul>
+<h4 id="frameworks-drivers-presentation-layer">4. <strong>Frameworks &amp; Drivers (Presentation Layer)</strong></h4>
+<ul>
+<li><strong>Purpose</strong>: External frameworks and tools</li>
+<li><strong>Contains</strong>: Web frameworks, databases, external APIs, UI frameworks</li>
+<li><strong>Dependencies</strong>: All inner layers</li>
+<li><strong>Example</strong>: ASP.NET Core, Entity Framework, React, Angular</li>
+</ul>
+<h2 id="key-principles">Key Principles</h2>
+<h3 id="dependency-inversion-principle">1. <strong>Dependency Inversion Principle</strong></h3>
+<ul>
+<li>High-level modules should not depend on low-level modules</li>
+<li>Both should depend on abstractions (interfaces)</li>
+<li>Abstractions should not depend on details</li>
+</ul>
+<h3 id="separation-of-concerns">2. <strong>Separation of Concerns</strong></h3>
+<ul>
+<li>Each layer has a single, well-defined responsibility</li>
+<li>Business logic is isolated from infrastructure concerns</li>
+<li>UI logic is separate from business logic</li>
+</ul>
+<h3 id="testability">3. <strong>Testability</strong></h3>
+<ul>
+<li>Business logic can be tested without external dependencies</li>
+<li>Use dependency injection to provide test doubles</li>
+<li>Unit tests focus on business rules, not implementation details</li>
+</ul>
+<h3 id="independence">4. <strong>Independence</strong></h3>
+<ul>
+<li><strong>Framework Independence</strong>: Can swap frameworks without changing business logic</li>
+<li><strong>Database Independence</strong>: Can change data storage without affecting core</li>
+<li><strong>UI Independence</strong>: Can change user interface without touching business logic</li>
+<li><strong>External Agency Independence</strong>: Business rules don’t know about external systems</li>
+</ul>
+<h2 id="when-to-use-clean-architecture">When to Use Clean Architecture</h2>
+<h3 id="use-clean-architecture-when">✅ <strong>Use Clean Architecture When:</strong></h3>
+<ul>
+<li>Building complex business applications</li>
+<li>Multiple teams working on the same codebase</li>
+<li>High testability requirements</li>
+<li>Need to swap external dependencies</li>
+<li>Long-term maintainability is critical</li>
+<li>Working with domain-driven design (DDD)</li>
+</ul>
+<h3 id="avoid-clean-architecture-when">❌ <strong>Avoid Clean Architecture When:</strong></h3>
+<ul>
+<li>Simple CRUD applications</li>
+<li>Prototypes or proof-of-concepts</li>
+<li>Small teams with simple requirements</li>
+<li>Performance is the primary concern</li>
+<li>Tight deadlines with minimal complexity</li>
+</ul>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<h3 id="anemic-domain-models">❌ <strong>Anemic Domain Models</strong></h3>
+<ul>
+<li><strong>Problem</strong>: Entities are just data containers without behavior</li>
+<li><strong>Solution</strong>: Put business logic in entities, not services</li>
+<li><strong>Example</strong>: <code>user.CalculateAge()</code> instead of <code>userService.CalculateAge(user)</code></li>
+</ul>
+<h3 id="leaking-infrastructure-concerns">❌ <strong>Leaking Infrastructure Concerns</strong></h3>
+<ul>
+<li><strong>Problem</strong>: Business logic depends on database or framework details</li>
+<li><strong>Solution</strong>: Use interfaces and dependency injection</li>
+<li><strong>Example</strong>: Don’t use <code>DbContext</code> directly in use cases</li>
+</ul>
+<h3 id="over-engineering">❌ <strong>Over-Engineering</strong></h3>
+<ul>
+<li><strong>Problem</strong>: Creating unnecessary abstractions for simple operations</li>
+<li><strong>Solution</strong>: Start simple, add complexity when needed</li>
+<li><strong>Example</strong>: Don’t create interfaces for every single service</li>
+</ul>
+<h3 id="circular-dependencies">❌ <strong>Circular Dependencies</strong></h3>
+<ul>
+<li><strong>Problem</strong>: Layers depending on each other</li>
+<li><strong>Solution</strong>: Follow the dependency rule strictly</li>
+<li><strong>Example</strong>: Use events or interfaces to break cycles</li>
+</ul>
+<h3 id="fat-controllers">❌ <strong>Fat Controllers</strong></h3>
+<ul>
+<li><strong>Problem</strong>: Business logic in controllers</li>
+<li><strong>Solution</strong>: Move logic to use cases</li>
+<li><strong>Example</strong>: Controller should only handle HTTP concerns</li>
+</ul>
+<h3 id="tight-coupling-between-layers">❌ <strong>Tight Coupling Between Layers</strong></h3>
+<ul>
+<li><strong>Problem</strong>: Layers know too much about each other</li>
+<li><strong>Solution</strong>: Use DTOs and interfaces</li>
+<li><strong>Example</strong>: Don’t pass entities directly between layers</li>
+</ul>
+<h2 id="real-world-examples">Real-World Examples</h2>
+<h3 id="eshoponweb-microsoft">1. <strong>eShopOnWeb</strong> (Microsoft)</h3>
+<ul>
+<li><strong>Repository</strong>: <a href="https://github.com/ardalis/cleanarchitecture">ardalis/cleanarchitecture</a></li>
+<li><strong>Description</strong>: ASP.NET Core reference application using Clean Architecture</li>
+<li><strong>Features</strong>: CQRS, DDD, Entity Framework, MediatR</li>
+</ul>
+<h3 id="buckpal-tom-hombergs">2. <strong>Buckpal</strong> (Tom Hombergs)</h3>
+<ul>
+<li><strong>Repository</strong>: <a href="https://github.com/thombergs/buckpal">thombergs/buckpal</a></li>
+<li><strong>Description</strong>: Java/Spring Boot implementation with Hexagonal Architecture</li>
+<li><strong>Features</strong>: Domain-driven design, testing strategies, architectural boundaries</li>
+</ul>
+<h3 id="domain-driven-hexagon-sairyss">3. <strong>Domain-Driven Hexagon</strong> (Sairyss)</h3>
+<ul>
+<li><strong>Repository</strong>: <a href="https://github.com/Sairyss/domain-driven-hexagon">Sairyss/domain-driven-hexagon</a></li>
+<li><strong>Description</strong>: TypeScript/Node.js implementation</li>
+<li><strong>Features</strong>: Modern JavaScript patterns, testing, documentation</li>
+</ul>
+<h2 id="resources">Resources</h2>
+<ul>
+<li><a href="https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html">Clean Architecture by Robert C. Martin</a></li>
+<li><a href="https://alistair.cockburn.us/hexagonal-architecture/">Hexagonal Architecture by Alistair Cockburn</a></li>
+<li><a href="https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/">Onion Architecture by Jeffrey Palermo</a></li>
+<li><a href="https://docs.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures">Microsoft’s Clean Architecture Guide</a></li>
+<li><a href="https://github.com/ardalis/cleanarchitecture">Clean Architecture Solution Template</a></li>
+<li><a href="https://github.com/thombergs/buckpal">Buckpal Example</a></li>
+</ul>
+<h2 id="related-topics">Related Topics</h2>
+<ul>
+<li><a href="architecture-decision-records.html">Architecture Decision Records</a> - Documenting architectural decisions</li>
+<li><a href="ai-architecture-patterns.html">AI Architecture Patterns</a> - AI-specific architectural patterns</li>
+<li><a href="../09-infraestructura/serving-and-scaling.html">Serving &amp; Scaling</a> - Scalability considerations</li>
+<li><a href="../10-seguridad/safety-and-security.html">Safety &amp; Security</a> - Security in clean architecture</li>
+<li><a href="../11-proyecto/career.html">Career Guide</a> - Solution architect career development</li>
+<li><a href="../11-proyecto/interview-prep.html">Interview Prep</a> - System design interview preparation</li>
+</ul>
+<hr />
+<p><em>Clean Architecture is not about following rules blindly—it’s about creating maintainable, testable, and adaptable software that can evolve with your business needs. Start simple, add complexity when justified, and always prioritize business value over architectural purity.</em></p>
+<button class="leido-btn" type="button" data-leido-id="clase/02-patrones/clean-architecture.html">Marcar como leída</button><div class="paginacion"><a href="architectural-patterns-styles.html"><span class="et">← Anterior</span>Architectural Patterns and Styles</a><a class="sig" href="quality-attributes.html"><span class="et">Siguiente →</span>Quality Attributes</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architectural Patterns and Styles · M02 Patrones y estilos arquitectónicos</title>
+<meta name="description" content="&gt; 📚 Part of the Awesome AI Architect../README.md knowledge base - Master architectural patterns and styles for designing robust, scalable, and maintainable solutions">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Architectural Patterns and Styles · M02 Patrones y estilos arquitectónicos">
+<meta property="og:description" content="&gt; 📚 Part of the Awesome AI Architect../README.md knowledge base - Master architectural patterns and styles for designing robust, scalable, and maintainable solutions">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+<script src="../../assets/mermaid.min.js" defer></script>
+</head>
+<body data-pagina="clase/02-patrones/architectural-patterns-styles.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#overview">Overview</a></li><li class="h2"><a href="#common-architectural-principles">Common Architectural Principles</a></li><li class="h3"><a href="#separation-of-concerns">Separation of Concerns</a></li><li class="h3"><a href="#single-responsibility-principle">Single Responsibility Principle</a></li><li class="h3"><a href="#dont-repeat-yourself-dry">Don’t Repeat Yourself (DRY)</a></li><li class="h3"><a href="#keep-it-simple-stupid-kiss">Keep It Simple, Stupid (KISS)</a></li><li class="h2"><a href="#architectural-styles">Architectural Styles</a></li><li class="h3"><a href="#monolithic-architecture">Monolithic Architecture</a></li><li class="h3"><a href="#layered-architecture">Layered Architecture</a></li><li class="h3"><a href="#microservices-architecture">Microservices Architecture</a></li><li class="h3"><a href="#event-driven-architecture">Event-Driven Architecture</a></li><li class="h3"><a href="#rest-architecture">REST Architecture</a></li><li class="h2"><a href="#performance-and-scalability-patterns">Performance and Scalability Patterns</a></li><li class="h3"><a href="#load-balancing">Load Balancing</a></li><li class="h3"><a href="#caching">Caching</a></li><li class="h3"><a href="#database-sharding">Database Sharding</a></li><li class="h2"><a href="#integration-patterns">Integration Patterns</a></li><li class="h3"><a href="#api-gateway">API Gateway</a></li><li class="h3"><a href="#message-queues">Message Queues</a></li><li class="h3"><a href="#service-mesh">Service Mesh</a></li><li class="h2"><a href="#fault-tolerance-patterns">Fault Tolerance Patterns</a></li><li class="h3"><a href="#circuit-breaker">Circuit Breaker</a></li><li class="h3"><a href="#retry-pattern">Retry Pattern</a></li><li class="h3"><a href="#bulkhead-pattern">Bulkhead Pattern</a></li><li class="h2"><a href="#security-patterns">Security Patterns</a></li><li class="h3"><a href="#authentication">Authentication</a></li><li class="h3"><a href="#authorization">Authorization</a></li><li class="h3"><a href="#data-encryption">Data Encryption</a></li><li class="h2"><a href="#release-patterns">Release Patterns</a></li><li class="h3"><a href="#blue-green-deployment">Blue-Green Deployment</a></li><li class="h3"><a href="#canary-deployment">Canary Deployment</a></li><li class="h3"><a href="#feature-flags">Feature Flags</a></li><li class="h2"><a href="#pattern-selection-guidelines">Pattern Selection Guidelines</a></li><li class="h3"><a href="#consider-context">Consider Context</a></li><li class="h3"><a href="#evaluate-tradeoffs">Evaluate Tradeoffs</a></li><li class="h3"><a href="#start-simple">Start Simple</a></li><li class="h2"><a href="#best-practices">Best Practices</a></li><li class="h3"><a href="#understand-the-problem">1. Understand the Problem</a></li><li class="h3"><a href="#consider-tradeoffs">2. Consider Tradeoffs</a></li><li class="h3"><a href="#start-simple-1">3. Start Simple</a></li><li class="h3"><a href="#document-decisions">4. Document Decisions</a></li><li class="h3"><a href="#monitor-and-adapt">5. Monitor and Adapt</a></li><li class="h3"><a href="#team-capability">6. Team Capability</a></li><li class="h3"><a href="#technology-constraints">7. Technology Constraints</a></li><li class="h2"><a href="#common-anti-patterns">Common Anti-Patterns</a></li><li class="h3"><a href="#golden-hammer">1. Golden Hammer</a></li><li class="h3"><a href="#architecture-astronaut">2. Architecture Astronaut</a></li><li class="h3"><a href="#copy-paste-architecture">3. Copy-Paste Architecture</a></li><li class="h3"><a href="#pattern-proliferation">4. Pattern Proliferation</a></li><li class="h3"><a href="#premature-optimization">5. Premature Optimization</a></li><li class="h2"><a href="#conclusion">Conclusion</a></li><li class="h2"><a href="#references">References</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M02 Patrones y estilos arquitectónicos</a><span>/</span><span>Architectural Patterns and Styles</span></div><p class="tipo-contenido">lectura original</p><h1 id="architectural-patterns-and-styles">Architectural Patterns and Styles</h1>
+<blockquote>
+<p><strong>📚 Part of the <a href="../00-panorama/indice--raiz.html">Awesome AI Architect</a> knowledge base</strong> - Master architectural patterns and styles for designing robust, scalable, and maintainable solutions</p>
+</blockquote>
+<figure>
+<img src="../../img/sa/architectural-patterns-styles.png" alt="Architectural Patterns and Styles" />
+<figcaption aria-hidden="true">Architectural Patterns and Styles</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<p><strong>Architectural patterns and styles provide proven solutions to common design problems.</strong> They represent the collective wisdom of the software architecture community, offering reusable approaches to organizing systems, managing complexity, and achieving quality attributes. Understanding these patterns is essential for making informed architectural decisions.</p>
+<p><strong>Key takeaway:</strong> Patterns are not one-size-fits-all solutions—they’re tools in your architectural toolkit that must be chosen based on context, requirements, and tradeoffs.</p>
+<h2 id="overview">Overview</h2>
+<p>Architectural patterns and styles are recurring solutions to common problems in software architecture. They provide a shared vocabulary for architects and offer proven approaches to organizing systems, managing complexity, and achieving specific quality attributes. These patterns have evolved over decades of software development and represent best practices for different architectural concerns.</p>
+<h2 id="common-architectural-principles">Common Architectural Principles</h2>
+<h3 id="separation-of-concerns">Separation of Concerns</h3>
+<p>Each component should have a single, well-defined responsibility.</p>
+<p><strong>Benefits:</strong> - Improved maintainability - Better testability - Increased flexibility - Easier understanding</p>
+<p><strong>Implementation:</strong> - Layered architectures - Microservices - Domain-driven design - Modular monoliths</p>
+<h3 id="single-responsibility-principle">Single Responsibility Principle</h3>
+<p>A component should have only one reason to change.</p>
+<p><strong>Benefits:</strong> - Reduced coupling - Easier testing - Clearer code organization - Better maintainability</p>
+<h3 id="dont-repeat-yourself-dry">Don’t Repeat Yourself (DRY)</h3>
+<p>Every piece of knowledge should have a single representation.</p>
+<p><strong>Benefits:</strong> - Reduced maintenance burden - Consistency across the system - Easier updates - Less chance of inconsistencies</p>
+<p><strong>Balance:</strong> Don’t over-abstract—some duplication is acceptable.</p>
+<h3 id="keep-it-simple-stupid-kiss">Keep It Simple, Stupid (KISS)</h3>
+<p>Solutions should be as simple as possible, but no simpler.</p>
+<p><strong>Benefits:</strong> - Easier to understand - Simpler to maintain - Less prone to bugs - Faster development</p>
+<h2 id="architectural-styles">Architectural Styles</h2>
+<h3 id="monolithic-architecture">Monolithic Architecture</h3>
+<p>A monolithic architecture is a single, self-contained application where all components are tightly coupled and deployed together.</p>
+<p><strong>Characteristics:</strong> - Single deployment unit - Shared memory space - Tight coupling between components - Single technology stack - Centralized data management</p>
+<p><strong>Benefits:</strong> - Simple to develop and deploy - Easy to test - No network latency between components - Simple debugging - Easy to scale vertically</p>
+<p><strong>Drawbacks:</strong> - Difficult to scale horizontally - Technology lock-in - Single point of failure - Hard to maintain as system grows - Difficult to adopt new technologies</p>
+<p><strong>When to Use:</strong> - Small to medium applications - Simple business logic - Limited team size - Rapid prototyping - Legacy system modernization</p>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Monolithic Architecture&quot;
+        A[Presentation Layer]
+        B[Business Logic Layer]
+        C[Data Access Layer]
+        D[Database]
+        
+        A --&gt; B
+        B --&gt; C
+        C --&gt; D
+    end</code></pre>
+<h3 id="layered-architecture">Layered Architecture</h3>
+<p>A layered architecture organizes components into horizontal layers, where each layer has a specific responsibility and can only communicate with adjacent layers.</p>
+<p><strong>Common Layers:</strong> - <strong>Presentation Layer</strong>: User interface and user interaction - <strong>Business Logic Layer</strong>: Core business rules and processes - <strong>Data Access Layer</strong>: Data persistence and retrieval - <strong>Database Layer</strong>: Data storage</p>
+<p><strong>Benefits:</strong> - Clear separation of concerns - Easy to understand and maintain - Reusable components - Technology independence within layers - Easy to test individual layers</p>
+<p><strong>Drawbacks:</strong> - Performance overhead - Difficult to change layer responsibilities - Can lead to anemic domain models - Tight coupling between adjacent layers</p>
+<p><strong>When to Use:</strong> - Traditional business applications - Systems with clear layer boundaries - Teams new to architecture - Legacy system integration</p>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Layered Architecture&quot;
+        A[Presentation Layer]
+        B[Business Logic Layer]
+        C[Data Access Layer]
+        D[Database Layer]
+        
+        A --&gt; B
+        B --&gt; C
+        C --&gt; D
+        
+        A -.-&gt; C
+        A -.-&gt; D
+    end</code></pre>
+<h3 id="microservices-architecture">Microservices Architecture</h3>
+<p>Microservices architecture decomposes applications into small, independent services that communicate over well-defined APIs.</p>
+<p><strong>Characteristics:</strong> - Service independence - Decentralized data management - Technology diversity - Fault isolation - Independent deployment</p>
+<p><strong>Benefits:</strong> - Independent scaling - Technology flexibility - Fault isolation - Team autonomy - Easier to understand individual services</p>
+<p><strong>Drawbacks:</strong> - Increased complexity - Network latency - Data consistency challenges - Distributed system complexity - Operational overhead</p>
+<p><strong>When to Use:</strong> - Large, complex applications - Multiple teams - Different scalability requirements - Technology diversity needs - Independent deployment requirements</p>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Microservices Architecture&quot;
+        A[API Gateway]
+        B[User Service]
+        C[Order Service]
+        D[Payment Service]
+        E[Notification Service]
+        F[User Database]
+        G[Order Database]
+        H[Payment Database]
+        
+        A --&gt; B
+        A --&gt; C
+        A --&gt; D
+        A --&gt; E
+        
+        B --&gt; F
+        C --&gt; G
+        D --&gt; H
+        
+        B -.-&gt; C
+        C -.-&gt; D
+        D -.-&gt; E
+    end</code></pre>
+<h3 id="event-driven-architecture">Event-Driven Architecture</h3>
+<p>Event-driven architecture uses events to trigger and communicate between decoupled services.</p>
+<p><strong>Key Components:</strong> - <strong>Event Producers</strong>: Generate events - <strong>Event Consumers</strong>: React to events - <strong>Event Bus/Message Broker</strong>: Routes events - <strong>Event Store</strong>: Persists events</p>
+<p><strong>Benefits:</strong> - Loose coupling - Scalability - Flexibility - Real-time processing - Fault tolerance</p>
+<p><strong>Drawbacks:</strong> - Eventual consistency - Complex debugging - Event ordering challenges - Message delivery guarantees - Increased complexity</p>
+<p><strong>When to Use:</strong> - Real-time systems - High-volume data processing - Systems with many integrations - Event sourcing requirements - Asynchronous processing needs</p>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;Event-Driven Architecture&quot;
+        A[Event Producer]
+        B[Event Bus]
+        C[Event Consumer 1]
+        D[Event Consumer 2]
+        E[Event Consumer 3]
+        F[Event Store]
+        
+        A --&gt; B
+        B --&gt; C
+        B --&gt; D
+        B --&gt; E
+        B --&gt; F
+    end</code></pre>
+<h3 id="rest-architecture">REST Architecture</h3>
+<p>REST (Representational State Transfer) is an architectural style for designing networked applications.</p>
+<p><strong>REST Principles:</strong> - <strong>Stateless</strong>: Each request contains all necessary information - <strong>Client-Server</strong>: Separation of concerns - <strong>Cacheable</strong>: Responses can be cached - <strong>Uniform Interface</strong>: Consistent API design - <strong>Layered System</strong>: Hierarchical layers - <strong>Code on Demand</strong>: Optional executable code</p>
+<p><strong>Benefits:</strong> - Simple and lightweight - Platform independent - Scalable - Cacheable - Easy to understand</p>
+<p><strong>Drawbacks:</strong> - Limited to HTTP - No built-in security - Over-fetching/under-fetching - No real-time capabilities - Limited query capabilities</p>
+<p><strong>When to Use:</strong> - Web APIs - Mobile applications - Integration between systems - Public APIs - Simple CRUD operations</p>
+<pre class="mermaid"><code>graph TB
+    subgraph &quot;REST Architecture&quot;
+        A[Client]
+        B[API Gateway]
+        C[Resource Server 1]
+        D[Resource Server 2]
+        E[Database]
+        
+        A --&gt; B
+        B --&gt; C
+        B --&gt; D
+        C --&gt; E
+        D --&gt; E
+    end</code></pre>
+<h2 id="performance-and-scalability-patterns">Performance and Scalability Patterns</h2>
+<h3 id="load-balancing">Load Balancing</h3>
+<p>Distribute incoming requests across multiple servers to improve performance and availability.</p>
+<p><strong>Types:</strong> - <strong>Round Robin</strong>: Distribute requests evenly - <strong>Least Connections</strong>: Route to server with fewest connections - <strong>Weighted</strong>: Assign different weights to servers - <strong>IP Hash</strong>: Route based on client IP</p>
+<p><strong>Benefits:</strong> - Improved performance - High availability - Scalability - Fault tolerance</p>
+<h3 id="caching">Caching</h3>
+<p>Store frequently accessed data in fast storage to improve performance.</p>
+<p><strong>Types:</strong> - <strong>Application Caching</strong>: In-memory caching - <strong>Database Caching</strong>: Query result caching - <strong>CDN Caching</strong>: Content delivery network - <strong>Browser Caching</strong>: Client-side caching</p>
+<p><strong>Strategies:</strong> - <strong>Cache-Aside</strong>: Application manages cache - <strong>Write-Through</strong>: Write to cache and database - <strong>Write-Behind</strong>: Write to cache, async to database - <strong>Refresh-Ahead</strong>: Proactive cache refresh</p>
+<h3 id="database-sharding">Database Sharding</h3>
+<p>Partition data across multiple databases to improve performance and scalability.</p>
+<p><strong>Sharding Strategies:</strong> - <strong>Horizontal Sharding</strong>: Split by rows - <strong>Vertical Sharding</strong>: Split by columns - <strong>Directory-Based</strong>: Use lookup service - <strong>Range-Based</strong>: Split by value ranges</p>
+<p><strong>Benefits:</strong> - Improved performance - Scalability - Fault isolation - Independent scaling</p>
+<p><strong>Challenges:</strong> - Complex queries - Data consistency - Rebalancing - Cross-shard transactions</p>
+<h2 id="integration-patterns">Integration Patterns</h2>
+<h3 id="api-gateway">API Gateway</h3>
+<p>A single entry point for all client requests that routes to appropriate services.</p>
+<p><strong>Functions:</strong> - Request routing - Authentication and authorization - Rate limiting - Load balancing - Monitoring and logging</p>
+<p><strong>Benefits:</strong> - Centralized management - Security enforcement - Performance optimization - Service abstraction</p>
+<h3 id="message-queues">Message Queues</h3>
+<p>Asynchronous communication between services using message queues.</p>
+<p><strong>Types:</strong> - <strong>Point-to-Point</strong>: One-to-one messaging - <strong>Publish-Subscribe</strong>: One-to-many messaging - <strong>Request-Reply</strong>: Synchronous-like messaging</p>
+<p><strong>Benefits:</strong> - Decoupling - Reliability - Scalability - Asynchronous processing</p>
+<h3 id="service-mesh">Service Mesh</h3>
+<p>Infrastructure layer for service-to-service communication.</p>
+<p><strong>Components:</strong> - <strong>Sidecar Proxy</strong>: Handles communication - <strong>Control Plane</strong>: Manages configuration - <strong>Data Plane</strong>: Handles traffic</p>
+<p><strong>Benefits:</strong> - Service discovery - Load balancing - Security - Observability</p>
+<h2 id="fault-tolerance-patterns">Fault Tolerance Patterns</h2>
+<h3 id="circuit-breaker">Circuit Breaker</h3>
+<p>Prevent cascade failures by stopping calls to failing services.</p>
+<p><strong>States:</strong> - <strong>Closed</strong>: Normal operation - <strong>Open</strong>: Failing, reject calls - <strong>Half-Open</strong>: Testing if service recovered</p>
+<p><strong>Benefits:</strong> - Fault isolation - Fast failure detection - Automatic recovery - Prevents cascade failures</p>
+<h3 id="retry-pattern">Retry Pattern</h3>
+<p>Automatically retry failed operations with exponential backoff.</p>
+<p><strong>Strategies:</strong> - <strong>Fixed Delay</strong>: Constant delay between retries - <strong>Exponential Backoff</strong>: Increasing delay - <strong>Jitter</strong>: Random variation in delay - <strong>Circuit Breaker</strong>: Stop retrying after threshold</p>
+<p><strong>Benefits:</strong> - Transient failure handling - Improved reliability - Automatic recovery - Configurable behavior</p>
+<h3 id="bulkhead-pattern">Bulkhead Pattern</h3>
+<p>Isolate resources to prevent cascade failures.</p>
+<p><strong>Types:</strong> - <strong>Thread Pool Isolation</strong>: Separate thread pools - <strong>Connection Pool Isolation</strong>: Separate connection pools - <strong>Service Isolation</strong>: Separate service instances</p>
+<p><strong>Benefits:</strong> - Fault isolation - Resource protection - Improved availability - Predictable performance</p>
+<h2 id="security-patterns">Security Patterns</h2>
+<h3 id="authentication">Authentication</h3>
+<p>Verify the identity of users and systems.</p>
+<p><strong>Methods:</strong> - <strong>Username/Password</strong>: Traditional authentication - <strong>Multi-Factor Authentication</strong>: Multiple factors - <strong>Single Sign-On</strong>: Centralized authentication - <strong>OAuth</strong>: Delegated authentication - <strong>JWT</strong>: Token-based authentication</p>
+<h3 id="authorization">Authorization</h3>
+<p>Control access to resources based on user roles and permissions.</p>
+<p><strong>Models:</strong> - <strong>Role-Based Access Control (RBAC)</strong>: Roles and permissions - <strong>Attribute-Based Access Control (ABAC)</strong>: Attributes and policies - <strong>Discretionary Access Control (DAC)</strong>: Owner-controlled - <strong>Mandatory Access Control (MAC)</strong>: System-controlled</p>
+<h3 id="data-encryption">Data Encryption</h3>
+<p>Protect data confidentiality and integrity.</p>
+<p><strong>Types:</strong> - <strong>Encryption at Rest</strong>: Encrypt stored data - <strong>Encryption in Transit</strong>: Encrypt data in motion - <strong>End-to-End Encryption</strong>: Encrypt from source to destination</p>
+<p><strong>Algorithms:</strong> - <strong>Symmetric</strong>: Same key for encryption/decryption - <strong>Asymmetric</strong>: Public/private key pairs - <strong>Hashing</strong>: One-way encryption</p>
+<h2 id="release-patterns">Release Patterns</h2>
+<h3 id="blue-green-deployment">Blue-Green Deployment</h3>
+<p>Maintain two identical production environments and switch between them.</p>
+<p><strong>Process:</strong> 1. Deploy new version to green environment 2. Test green environment 3. Switch traffic from blue to green 4. Keep blue as rollback option</p>
+<p><strong>Benefits:</strong> - Zero downtime - Fast rollback - Easy testing - Reduced risk</p>
+<h3 id="canary-deployment">Canary Deployment</h3>
+<p>Gradually roll out new versions to a subset of users.</p>
+<p><strong>Process:</strong> 1. Deploy to small percentage of users 2. Monitor metrics and feedback 3. Gradually increase percentage 4. Full rollout or rollback</p>
+<p><strong>Benefits:</strong> - Risk mitigation - Real-world testing - Gradual rollout - Easy rollback</p>
+<h3 id="feature-flags">Feature Flags</h3>
+<p>Control feature availability without code deployment.</p>
+<p><strong>Types:</strong> - <strong>Boolean Flags</strong>: On/off switches - <strong>Percentage Rollouts</strong>: Gradual enablement - <strong>User Targeting</strong>: Specific user groups - <strong>A/B Testing</strong>: Compare variants</p>
+<p><strong>Benefits:</strong> - Risk reduction - Gradual rollout - A/B testing - Easy rollback</p>
+<h2 id="pattern-selection-guidelines">Pattern Selection Guidelines</h2>
+<h3 id="consider-context">Consider Context</h3>
+<ul>
+<li><strong>Team Size</strong>: Larger teams may benefit from microservices</li>
+<li><strong>Technology Stack</strong>: Some patterns work better with certain technologies</li>
+<li><strong>Business Requirements</strong>: Performance, scalability, reliability needs</li>
+<li><strong>Timeline</strong>: Some patterns take longer to implement</li>
+</ul>
+<h3 id="evaluate-tradeoffs">Evaluate Tradeoffs</h3>
+<ul>
+<li><strong>Complexity vs. Flexibility</strong>: More complex patterns offer more flexibility</li>
+<li><strong>Performance vs. Maintainability</strong>: Optimizations may reduce maintainability</li>
+<li><strong>Consistency vs. Availability</strong>: CAP theorem tradeoffs</li>
+<li><strong>Simplicity vs. Scalability</strong>: Simple solutions may not scale</li>
+</ul>
+<h3 id="start-simple">Start Simple</h3>
+<ul>
+<li>Begin with simple patterns</li>
+<li>Evolve as requirements become clearer</li>
+<li>Don’t over-engineer initially</li>
+<li>Refactor when needed</li>
+</ul>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="understand-the-problem">1. Understand the Problem</h3>
+<p>Choose patterns based on specific problems, not because they’re popular.</p>
+<h3 id="consider-tradeoffs">2. Consider Tradeoffs</h3>
+<p>Every pattern has benefits and drawbacks—understand them before choosing.</p>
+<h3 id="start-simple-1">3. Start Simple</h3>
+<p>Begin with simple patterns and evolve as needed.</p>
+<h3 id="document-decisions">4. Document Decisions</h3>
+<p>Record why specific patterns were chosen and their tradeoffs.</p>
+<h3 id="monitor-and-adapt">5. Monitor and Adapt</h3>
+<p>Continuously monitor pattern effectiveness and adapt as needed.</p>
+<h3 id="team-capability">6. Team Capability</h3>
+<p>Consider your team’s ability to implement and maintain patterns.</p>
+<h3 id="technology-constraints">7. Technology Constraints</h3>
+<p>Ensure patterns are compatible with your technology stack.</p>
+<h2 id="common-anti-patterns">Common Anti-Patterns</h2>
+<h3 id="golden-hammer">1. Golden Hammer</h3>
+<p>Using the same pattern for every problem.</p>
+<h3 id="architecture-astronaut">2. Architecture Astronaut</h3>
+<p>Over-engineering with complex patterns.</p>
+<h3 id="copy-paste-architecture">3. Copy-Paste Architecture</h3>
+<p>Copying patterns without understanding context.</p>
+<h3 id="pattern-proliferation">4. Pattern Proliferation</h3>
+<p>Using too many patterns in a single system.</p>
+<h3 id="premature-optimization">5. Premature Optimization</h3>
+<p>Choosing complex patterns before understanding requirements.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Architectural patterns and styles are essential tools for solution architects. They provide proven solutions to common problems and help create systems that are maintainable, scalable, and reliable. However, patterns are not silver bullets—they must be chosen based on context, requirements, and tradeoffs.</p>
+<p>The key to successful pattern selection is understanding the problem you’re trying to solve, evaluating the tradeoffs of different patterns, and choosing the simplest solution that meets your requirements. Remember that patterns can evolve over time as your system and requirements change.</p>
+<hr />
+<h2 id="references">References</h2>
+<ul>
+<li>“Patterns of Enterprise Application Architecture” by Martin Fowler</li>
+<li>“Building Microservices” by Sam Newman</li>
+<li>“Software Architecture in Practice” by Len Bass, Paul Clements, and Rick Kazman</li>
+<li>“Designing Data-Intensive Applications” by Martin Kleppmann</li>
+<li>“Microservices Patterns” by Chris Richardson</li>
+<li>“Enterprise Integration Patterns” by Gregor Hohpe and Bobby Woolf</li>
+<li>“Building Evolutionary Architectures” by Neal Ford, Rebecca Parsons, and Patrick Kua</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/02-patrones/architectural-patterns-styles.html">Marcar como leída</button><div class="paginacion"><a href="evaluacion.html"><span class="et">← Anterior</span>Evaluación M02 · Patrones y estilos arquitectónicos</a><a class="sig" href="clean-architecture.html"><span class="et">Siguiente →</span>Clean Architecture</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

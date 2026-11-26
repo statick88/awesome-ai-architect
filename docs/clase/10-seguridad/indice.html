@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 10 · Seguridad, evaluación y observabilidad · M10 Seguridad, evaluación y observabilidad</title>
+<meta name="description" content="&gt; Material pedagógico propio es-EC. Unidad panorámica introductoria de las etapas A/C; no es traducción de los seis documentos asignados. La cobertura es deliberadamente inicial: p">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Módulo 10 · Seguridad, evaluación y observabilidad · M10 Seguridad, evaluación y observabilidad">
+<meta property="og:description" content="&gt; Material pedagógico propio es-EC. Unidad panorámica introductoria de las etapas A/C; no es traducción de los seis documentos asignados. La cobertura es deliberadamente inicial: p">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+<script src="../../assets/mermaid.min.js" defer></script>
+</head>
+<body data-pagina="clase/10-seguridad/indice.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#pregunta-introductoria">1. Pregunta introductoria</a></li><li class="h2"><a href="#objetivos-de-aprendizaje">2. Objetivos de aprendizaje</a></li><li class="h2"><a href="#prerrequisitos">3. Prerrequisitos</a></li><li class="h2"><a href="#explicación-sencilla">4. Explicación sencilla</a></li><li class="h2"><a href="#analogía">5. Analogía</a></li><li class="h2"><a href="#fundamentos-técnicos">6. Fundamentos técnicos</a></li><li class="h2"><a href="#diagrama-de-arquitectura-con-fondo-blanco">7. Diagrama de arquitectura con fondo blanco</a></li><li class="h2"><a href="#casos-de-uso">8. Casos de uso</a></li><li class="h2"><a href="#ventajas-y-desventajas">9. Ventajas y desventajas</a></li><li class="h2"><a href="#comparación-con-alternativas">10. Comparación con alternativas</a></li><li class="h2"><a href="#criterios-de-decisión-arquitectónica">11. Criterios de decisión arquitectónica</a></li><li class="h2"><a href="#laboratorio-práctico">12. Laboratorio práctico</a></li><li class="h2"><a href="#errores-frecuentes">13. Errores frecuentes</a></li><li class="h2"><a href="#evaluación-formativa">14. Evaluación formativa</a></li><li class="h2"><a href="#reflexión-crítica">15. Reflexión crítica</a></li><li class="h2"><a href="#conclusiones">16. Conclusiones</a></li><li class="h2"><a href="#referencias-verificables">17. Referencias verificables</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M10 Seguridad, evaluación y observabilidad</a><span>/</span><span>Módulo 10 · Seguridad, evaluación y observabilidad</span></div><p class="tipo-contenido">introducción propia</p><h1 id="módulo-10-seguridad-evaluación-y-observabilidad">Módulo 10 · Seguridad, evaluación y observabilidad</h1>
+<blockquote>
+<p><strong>Material pedagógico propio (es-EC).</strong> Unidad panorámica introductoria de las etapas A/C; no es traducción de los seis documentos asignados. La cobertura es deliberadamente inicial: presenta controles defensivos, evaluación y observabilidad, y no enseña explotación, evasión ni flujos ofensivos.</p>
+</blockquote>
+<h2 id="pregunta-introductoria">1. Pregunta introductoria</h2>
+<p>Un asistente ficticio responde sobre trámites universitarios. ¿Cómo decidirías que una respuesta es suficientemente respaldada, qué eventos mínimos registrarías y cuándo la derivarías a una persona?</p>
+<h2 id="objetivos-de-aprendizaje">2. Objetivos de aprendizaje</h2>
+<ul>
+<li>Decidir controles defensivos proporcionales al riesgo de una entrada, salida o acción de un sistema de IA.</li>
+<li>Diseñar una evaluación reproducible con casos, criterio, umbral y tratamiento de fallos antes de cambiar un sistema.</li>
+<li>Justificar un conjunto mínimo de telemetría que permita investigar calidad, costo y seguridad sin registrar contenido personal innecesario.</li>
+</ul>
+<h2 id="prerrequisitos">3. Prerrequisitos</h2>
+<p>Haber completado M03 y M04, o distinguir una respuesta informativa de una acción que modifica datos. No se requieren credenciales, cuentas externas, datos personales ni herramientas de ataque; el laboratorio usa Markdown y Python 3 estándar.</p>
+<h2 id="explicación-sencilla">4. Explicación sencilla</h2>
+<p>Seguridad reduce riesgos mediante límites, permisos y revisión. Evaluación comprueba una afirmación de calidad con casos definidos. Observabilidad permite entender el comportamiento real mediante señales técnicas. Ninguna reemplaza a las otras: un filtro sin medición no demuestra eficacia; una métrica sin límites no impide una acción indebida; y un registro excesivo crea un riesgo de privacidad.</p>
+<h2 id="analogía">5. Analogía</h2>
+<p>Una biblioteca no deja que cualquier persona cambie su catálogo: verifica el rol, registra el cambio necesario y permite revisar qué ocurrió. También revisa si el catálogo devuelve el libro correcto. Guardar cada conversación privada de las personas no es necesario para saber que el sistema está lento o falla.</p>
+<h2 id="fundamentos-técnicos">6. Fundamentos técnicos</h2>
+<ul>
+<li><strong>Defensa en profundidad:</strong> controles complementarios en entrada, contexto, herramientas, salida y operación; ningún control único es suficiente.</li>
+<li><strong>Mínimo privilegio:</strong> una identidad o servicio recibe solo los permisos indispensables y por el tiempo necesario.</li>
+<li><strong>Evaluación:</strong> conjunto versionado de casos con resultado esperado, criterio y umbral; separa medición de anécdotas.</li>
+<li><strong>Trazabilidad (trace):</strong> correlación de componentes de una solicitud con un identificador técnico que no sea un dato personal.</li>
+<li><strong>Señales:</strong> métricas agregadas, logs con retención limitada y trazas; cada una responde preguntas distintas.</li>
+<li><strong>Derivación segura:</strong> ante política, evidencia o confianza insuficientes, no inventar ni ejecutar; explicar el límite y remitir al canal autorizado.</li>
+</ul>
+<h2 id="diagrama-de-arquitectura-con-fondo-blanco">7. Diagrama de arquitectura con fondo blanco</h2>
+<pre class="mermaid"><code>%%{init: {&#39;theme&#39;:&#39;base&#39;,&#39;themeVariables&#39;:{&#39;background&#39;:&#39;#ffffff&#39;,&#39;primaryColor&#39;:&#39;#eef2ff&#39;,&#39;primaryTextColor&#39;:&#39;#172554&#39;,&#39;primaryBorderColor&#39;:&#39;#334155&#39;,&#39;lineColor&#39;:&#39;#334155&#39;}}}%%
+flowchart LR
+    Q[Solicitud] --&gt; I[Validación de entrada]
+    I --&gt; P[Política y permisos]
+    P --&gt;|permitida| S[Servicio de respuesta]
+    P --&gt;|riesgo o duda| H[Derivación humana]
+    S --&gt; V[Validación de salida]
+    V --&gt; R[Respuesta o rechazo seguro]
+    I --&gt; T[Telemetría minimizada]
+    P --&gt; T
+    V --&gt; T
+    T --&gt; E[Evaluación y revisión]</code></pre>
+<h2 id="casos-de-uso">8. Casos de uso</h2>
+<ul>
+<li>Un portal ficticio responde solo con fuentes aprobadas y deriva solicitudes que pretenden cambiar una matrícula.</li>
+<li>Un equipo compara dos versiones de un flujo con el mismo conjunto de preguntas ficticias, sin exponer información institucional.</li>
+<li>Operación recibe una alerta por aumento de derivaciones o latencia y revisa una muestra autorizada según una política de retención.</li>
+</ul>
+<h2 id="ventajas-y-desventajas">9. Ventajas y desventajas</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Práctica</th>
+<th>Ventaja</th>
+<th>Límite o costo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reglas y permisos explícitos</td>
+<td>Auditables y rápidos para límites conocidos</td>
+<td>No cubren toda ambigüedad</td>
+</tr>
+<tr>
+<td>Revisión humana</td>
+<td>Maneja excepciones y alto impacto</td>
+<td>Requiere capacidad y criterios consistentes</td>
+</tr>
+<tr>
+<td>Evaluación con casos fijos</td>
+<td>Permite comparar cambios</td>
+<td>Puede no representar casos futuros</td>
+</tr>
+<tr>
+<td>Telemetría minimizada</td>
+<td>Reduce exposición y facilita diagnóstico</td>
+<td>Requiere diseño para no perder la señal necesaria</td>
+</tr>
+</tbody>
+</table>
+<h2 id="comparación-con-alternativas">10. Comparación con alternativas</h2>
+<p>Un bloqueo general puede reducir exposición pero también impedir consultas legítimas; compáralo con límites específicos y derivación. Los logs de texto completo parecen cómodos, pero se comparan con identificadores técnicos, conteos y muestreo autorizado. Para una acción sensible, un formulario con autorización independiente suele ser preferible a intentar que un modelo decida si procede.</p>
+<h2 id="criterios-de-decisión-arquitectónica">11. Criterios de decisión arquitectónica</h2>
+<ol type="1">
+<li>Clasifica la acción por impacto y define qué no puede hacer el sistema.</li>
+<li>Determina política, identidad, permiso y fuente autorizada antes de procesar.</li>
+<li>Crea casos de evaluación que incluyan éxito, ausencia de evidencia y derivación, sin datos reales.</li>
+<li>Define métrica, umbral, propietario, retención y acceso de cada señal observada.</li>
+<li>Registra cómo se revierte un cambio, quién revisa excepciones y qué resultado activa una reevaluación.</li>
+</ol>
+<h2 id="laboratorio-práctico">12. Laboratorio práctico</h2>
+<p>Crea <code>plan-control.md</code> para el asistente ficticio con ocho etiquetas: <code>ACTIVO:</code>, <code>RIESGO:</code>, <code>LIMITE:</code>, <code>PERMISO:</code>, <code>CASOS:</code>, <code>UMBRAL:</code>, <code>SENAL:</code> y <code>RETENCION:</code>. Incluye un caso de derivación por evidencia insuficiente y declara que no se conservan nombres, documentos ni texto completo de solicitudes. No pruebes defensas contra sistemas reales ni envíes información a servicios externos.</p>
+<p>Ejecuta en el mismo directorio:</p>
+<pre class="sh"><code>python3 - &lt;&lt;&#39;PY&#39;
+from pathlib import Path
+texto = Path(&#39;plan-control.md&#39;).read_text(encoding=&#39;utf-8&#39;)
+etiquetas = (&#39;ACTIVO:&#39;, &#39;RIESGO:&#39;, &#39;LIMITE:&#39;, &#39;PERMISO:&#39;, &#39;CASOS:&#39;,
+             &#39;UMBRAL:&#39;, &#39;SENAL:&#39;, &#39;RETENCION:&#39;)
+faltan = [e for e in etiquetas if e not in texto]
+if faltan or &#39;[&#39; in texto or &#39;]&#39; in texto:
+    raise SystemExit(&#39;Corrige etiquetas faltantes o marcadores: &#39; + &#39;, &#39;.join(faltan))
+print(&#39;Verificación estructural aprobada: 8 etiquetas presentes.&#39;)
+PY</code></pre>
+<p><strong>Entrega y verificación:</strong> <code>plan-control.md</code> y la salida exacta. El verificador no demuestra que un control sea seguro, completo, legalmente suficiente o eficaz.</p>
+<h2 id="errores-frecuentes">13. Errores frecuentes</h2>
+<ul>
+<li>Tratar una regla de contenido como sustituto de permisos y confirmación.</li>
+<li>Medir solo respuestas correctas e ignorar derivaciones, falsos bloqueos, latencia y costo.</li>
+<li>Registrar contenido sensible por defecto o conservarlo sin plazo definido.</li>
+<li>Cambiar modelo, política y conjunto de casos al mismo tiempo sin línea base.</li>
+<li>Interpretar una evaluación pequeña como garantía de seguridad.</li>
+</ul>
+<h2 id="evaluación-formativa">14. Evaluación formativa</h2>
+<p>Resuelve la <a href="evaluacion.html">evaluación M10</a>, de <strong>100 puntos</strong>, después del laboratorio. La rúbrica y una solución orientativa están separadas en material docente no publicado en el sitio estudiantil.</p>
+<h2 id="reflexión-crítica">15. Reflexión crítica</h2>
+<p>Si los controles bloquean una consulta legítima sobre un trámite, ¿qué evidencia necesitas antes de relajarlos? Explica cómo evitarías reducir seguridad o privacidad para mejorar una sola métrica.</p>
+<h2 id="conclusiones">16. Conclusiones</h2>
+<p>Un sistema confiable limita lo que puede hacer, mide lo que afirma y conserva solo la evidencia operativa necesaria. Seguridad, evaluación y observabilidad se diseñan antes del despliegue y se revisan cuando cambian el riesgo o la evidencia.</p>
+<h2 id="referencias-verificables">17. Referencias verificables</h2>
+<ul>
+<li><a href="guardrails.html">Lectura fuente: Guardrails</a>.</li>
+<li><a href="evaluation-and-observability.html">Lectura fuente: Evaluation &amp; Observability</a>.</li>
+<li><a href="observability.html">Lectura fuente: Observability</a>.</li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI Risk Management Framework</a>.</li>
+<li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">OWASP Top 10 for Large Language Model Applications</a>.</li>
+<li><a href="https://opentelemetry.io/docs/">OpenTelemetry: documentation</a>.</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/10-seguridad/indice.html">Marcar como leída</button><div class="paginacion"><a href="../09-infraestructura/multi-llm.html"><span class="et">← Anterior</span>Multi-LLM Strategies</a><a class="sig" href="evaluacion.html"><span class="et">Siguiente →</span>Evaluación M10 · Seguridad, evaluación y observabilidad</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Módulo 03 · System Design y sistemas distribuidos · M03 System Design y sistemas distribuidos</title>
+<meta name="description" content="&gt; Material pedagógico propio. Unidad panorámica de profundización Etapas B y C, escrita originalmente; no es una traducción ni cubre los 28 documentos fuente de M03.">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Módulo 03 · System Design y sistemas distribuidos · M03 System Design y sistemas distribuidos">
+<meta property="og:description" content="&gt; Material pedagógico propio. Unidad panorámica de profundización Etapas B y C, escrita originalmente; no es una traducción ni cubre los 28 documentos fuente de M03.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+<script src="../../assets/mermaid.min.js" defer></script>
+</head>
+<body data-pagina="clase/03-system-design/indice.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#pregunta-introductoria">1. Pregunta introductoria</a></li><li class="h2"><a href="#objetivos-de-aprendizaje">2. Objetivos de aprendizaje</a></li><li class="h2"><a href="#prerrequisitos">3. Prerrequisitos</a></li><li class="h2"><a href="#explicación-sencilla">4. Explicación sencilla</a></li><li class="h2"><a href="#analogía">5. Analogía</a></li><li class="h2"><a href="#fundamentos-técnicos">6. Fundamentos técnicos</a></li><li class="h2"><a href="#diagrama-de-arquitectura-con-fondo-blanco">7. Diagrama de arquitectura con fondo blanco</a></li><li class="h2"><a href="#casos-de-uso">8. Casos de uso</a></li><li class="h2"><a href="#ventajas-y-desventajas">9. Ventajas y desventajas</a></li><li class="h2"><a href="#comparación-con-alternativas">10. Comparación con alternativas</a></li><li class="h2"><a href="#criterios-de-decisión-arquitectónica">11. Criterios de decisión arquitectónica</a></li><li class="h2"><a href="#laboratorio-práctico">12. Laboratorio práctico</a></li><li class="h2"><a href="#errores-frecuentes">13. Errores frecuentes</a></li><li class="h2"><a href="#evaluación-formativa">14. Evaluación formativa</a></li><li class="h2"><a href="#reflexión-crítica">15. Reflexión crítica</a></li><li class="h2"><a href="#conclusiones">16. Conclusiones</a></li><li class="h2"><a href="#referencias-verificables">17. Referencias verificables</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M03 System Design y sistemas distribuidos</a><span>/</span><span>Módulo 03 · System Design y sistemas distribuidos</span></div><p class="tipo-contenido">introducción propia</p><h1 id="módulo-03-system-design-y-sistemas-distribuidos">Módulo 03 · System Design y sistemas distribuidos</h1>
+<blockquote>
+<p><strong>Material pedagógico propio.</strong> Unidad panorámica de profundización (Etapas B y C), escrita originalmente; no es una traducción ni cubre los 28 documentos fuente de M03.</p>
+<p><strong>Trazabilidad.</strong> Introduce el módulo mediante <a href="distributed-systems-foundations.html"><code>distributed-systems-foundations.md</code></a>, <a href="state-and-service-boundaries.html"><code>state-and-service-boundaries.md</code></a> y <a href="reliability-and-failure-design.html"><code>reliability-and-failure-design.md</code></a>. Los demás documentos asignados se reservan para unidades específicas.</p>
+</blockquote>
+<h2 id="pregunta-introductoria">1. Pregunta introductoria</h2>
+<p>Durante la matrícula ficticia de una universidad, ¿qué debe ocurrir si el portal acepta una solicitud pero el servicio de confirmaciones tarda demasiado en responder?</p>
+<h2 id="objetivos-de-aprendizaje">2. Objetivos de aprendizaje</h2>
+<ul>
+<li>Identificar fallos parciales y distinguir un timeout de una operación que no ocurrió.</li>
+<li>Proponer límites de estado, plazo y respuesta degradada para un flujo distribuido.</li>
+<li>Justificar una elección de consistencia según el tipo de dato.</li>
+</ul>
+<h2 id="prerrequisitos">3. Prerrequisitos</h2>
+<p>Completar M01 y M02 o poder formular atributos de calidad y comparar estilos. Se requiere Markdown y Python 3 estándar; no se instala software ni se contacta un servicio externo.</p>
+<h2 id="explicación-sencilla">4. Explicación sencilla</h2>
+<p>Un sistema distribuido tiene partes que se comunican por red. Una parte puede fallar mientras otra continúa, y desde fuera una espera agotada no revela si la otra parte recibió la solicitud. Por eso el diseño define plazo, reintento seguro, estado durable y una respuesta útil cuando una dependencia no está disponible.</p>
+<h2 id="analogía">5. Analogía</h2>
+<p>En una ruta interprovincial, que un bus no responda por radio no demuestra que no salió del terminal. La central registra el despacho, asigna un identificador y evita enviar dos buses para el mismo viaje. El pasajero recibe una actualización honesta en lugar de una certeza inventada.</p>
+<h2 id="fundamentos-técnicos">6. Fundamentos técnicos</h2>
+<ul>
+<li><strong>Fallo parcial:</strong> una dependencia puede ser lenta, inaccesible o responder después del plazo.</li>
+<li><strong>Idempotencia:</strong> repetir una solicitud con la misma clave no debe duplicar su efecto previsto.</li>
+<li><strong>Consistencia:</strong> permisos y cupos requieren acuerdos más estrictos que una copia de lectura o una caché.</li>
+<li><strong>Estado durable:</strong> el progreso de una solicitud se guarda fuera del proceso para recuperar tras un reinicio.</li>
+<li><strong>Deadline y timeout:</strong> el plazo total limita la espera; cada llamada recibe un límite menor.</li>
+<li><strong>Degradación:</strong> ante un fallo, informar estado pendiente o reintentar de forma segura puede ser preferible a bloquear todo.</li>
+</ul>
+<h2 id="diagrama-de-arquitectura-con-fondo-blanco">7. Diagrama de arquitectura con fondo blanco</h2>
+<pre class="mermaid"><code>%%{init: {&#39;theme&#39;:&#39;base&#39;,&#39;themeVariables&#39;:{&#39;background&#39;:&#39;#ffffff&#39;,&#39;primaryColor&#39;:&#39;#eef2ff&#39;,&#39;primaryTextColor&#39;:&#39;#172554&#39;,&#39;primaryBorderColor&#39;:&#39;#334155&#39;,&#39;lineColor&#39;:&#39;#334155&#39;}}}%%
+flowchart LR
+    E[Estudiante] --&gt; P[Portal]
+    P --&gt; S[Servicio de matrícula]
+    S --&gt; D[(Estado durable + clave)]
+    S --&gt; C[Servicio de confirmación]
+    C -.timeout.-&gt; S
+    S --&gt;|Pendiente, sin duplicar| P
+    C --&gt;|Confirmada| D</code></pre>
+<h2 id="casos-de-uso">8. Casos de uso</h2>
+<ul>
+<li>El portal ficticio registra una solicitud con una clave antes de pedir una confirmación externa.</li>
+<li>Una plataforma de entregas muestra «en actualización» en lugar de afirmar un estado no confirmado.</li>
+<li>Un sistema conserva permisos con mayor rigor que un catálogo que puede actualizarse unos segundos después.</li>
+</ul>
+<p>Los casos no describen sistemas reales ni autorizan operaciones.</p>
+<h2 id="ventajas-y-desventajas">9. Ventajas y desventajas</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Decisión</th>
+<th>Ventaja</th>
+<th>Costo o límite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Estado durable con clave</td>
+<td>Permite reanudar y evita duplicados</td>
+<td>Requiere modelar estados y almacenamiento</td>
+</tr>
+<tr>
+<td>Espera síncrona sin límite</td>
+<td>Simple de dibujar</td>
+<td>Puede agotar recursos y propagar caída</td>
+</tr>
+<tr>
+<td>Reintento acotado</td>
+<td>Recupera fallos transitorios</td>
+<td>Sin idempotencia puede duplicar efectos</td>
+</tr>
+<tr>
+<td>Consistencia fuerte</td>
+<td>Protege decisiones sensibles</td>
+<td>Puede aumentar latencia o indisponibilidad</td>
+</tr>
+</tbody>
+</table>
+<h2 id="comparación-con-alternativas">10. Comparación con alternativas</h2>
+<p>Para una confirmación no esencial, devolver «pendiente» y completar después puede preservar disponibilidad. Para asignar un cupo único, aceptar información desactualizada puede ser inaceptable. No existe una elección global: se compara el riesgo de dato viejo, espera y operación duplicada por cada tipo de estado.</p>
+<h2 id="criterios-de-decisión-arquitectónica">11. Criterios de decisión arquitectónica</h2>
+<ol type="1">
+<li>Dibuja cada salto de red y nombra quién es dueño de cada dato.</li>
+<li>Define el plazo total, límite por llamada y qué respuesta ve la persona al vencerlo.</li>
+<li>Decide si la operación se puede repetir; si sí, usa una clave y conserva el resultado asociado.</li>
+<li>Clasifica el dato: permiso/cupo, progreso de solicitud o información de lectura; explica la garantía necesaria.</li>
+<li>Registra una métrica y una condición de revisión, por ejemplo porcentaje de solicitudes pendientes que no se reconcilian.</li>
+</ol>
+<h2 id="laboratorio-práctico">12. Laboratorio práctico</h2>
+<ol type="1">
+<li>Crea <code>flujo.md</code> con <code>ESTADO:</code>, <code>CLAVE:</code>, <code>PLAZO:</code>, <code>TIMEOUT:</code>, <code>RESPUESTA:</code>, <code>REINTENTO:</code>, <code>CONSISTENCIA:</code> y <code>REVISION:</code> para la matrícula ficticia.</li>
+<li>Propón una respuesta cuando confirmación no responde antes del timeout y explica cómo impedirías una matrícula duplicada.</li>
+<li>Ejecuta, desde ese directorio:</li>
+</ol>
+<pre class="sh"><code>python3 - &lt;&lt;&#39;PY&#39;
+from pathlib import Path
+texto = Path(&#39;flujo.md&#39;).read_text(encoding=&#39;utf-8&#39;)
+etiquetas = (&#39;ESTADO:&#39;, &#39;CLAVE:&#39;, &#39;PLAZO:&#39;, &#39;TIMEOUT:&#39;, &#39;RESPUESTA:&#39;,
+             &#39;REINTENTO:&#39;, &#39;CONSISTENCIA:&#39;, &#39;REVISION:&#39;)
+faltan = [x for x in etiquetas if x not in texto]
+if faltan or &#39;[&#39; in texto or &#39;]&#39; in texto:
+    raise SystemExit(&#39;Corrige etiquetas faltantes o marcadores: &#39; + &#39;, &#39;.join(faltan))
+print(&#39;Verificación estructural aprobada: 8 etiquetas presentes.&#39;)
+PY</code></pre>
+<p><strong>Entrega y criterio:</strong> <code>flujo.md</code> y la salida exacta. Esto comprueba la presencia de un plan; no simula una red ni prueba consistencia.</p>
+<h2 id="errores-frecuentes">13. Errores frecuentes</h2>
+<ul>
+<li>Interpretar un timeout como prueba de que no hubo efecto.</li>
+<li>Reintentar escrituras sin clave idempotente ni límite.</li>
+<li>Mantener estado solo en memoria del proceso.</li>
+<li>Aplicar la misma consistencia a permisos, cupos y contenido de lectura.</li>
+</ul>
+<h2 id="evaluación-formativa">14. Evaluación formativa</h2>
+<p>Completa la <a href="evaluacion.html">evaluación M03</a>, de <strong>100 puntos</strong>, después del laboratorio. La guía con rúbrica y soluciones está separada en material docente no publicado en el sitio estudiantil.</p>
+<h2 id="reflexión-crítica">15. Reflexión crítica</h2>
+<p>Si reducir el plazo mejora la experiencia de espera pero produce más solicitudes «pendientes», ¿qué dato medirías antes de cambiar la política de reintentos?</p>
+<h2 id="conclusiones">16. Conclusiones</h2>
+<p>La distribución transforma incertidumbre de red en decisiones explícitas. Estado durable, límites de espera, repetición segura y garantías por tipo de dato reducen el daño sin prometer ausencia de fallos.</p>
+<h2 id="referencias-verificables">17. Referencias verificables</h2>
+<ul>
+<li><a href="distributed-systems-foundations.html">Fuente de alcance: Distributed Systems Foundations</a>.</li>
+<li><a href="state-and-service-boundaries.html">Fuente de alcance: State &amp; Service Boundaries</a>.</li>
+<li><a href="reliability-and-failure-design.html">Fuente de alcance: Reliability &amp; Failure Design</a>.</li>
+<li><a href="https://sre.google/sre-book/addressing-cascading-failures/">Google SRE Book: Addressing Cascading Failures</a>.</li>
+<li><a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">AWS Builders’ Library: Making retries safe with idempotent APIs</a>.</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/03-system-design/indice.html">Marcar como leída</button><div class="paginacion"><a href="../02-patrones/ai-workflow-automation.html"><span class="et">← Anterior</span>AI Workflow Automation</a><a class="sig" href="evaluacion.html"><span class="et">Siguiente →</span>Evaluación M03 · System Design y sistemas distribuidos</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

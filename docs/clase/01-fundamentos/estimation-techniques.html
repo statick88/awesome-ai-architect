@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimation Techniques · M01 Fundamentos de arquitectura de software</title>
+<meta name="description" content="&gt; 📚 Part of the Awesome AI Architect../README.md knowledge base - Master estimation techniques for accurate project planning and resource allocation">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Estimation Techniques · M01 Fundamentos de arquitectura de software">
+<meta property="og:description" content="&gt; 📚 Part of the Awesome AI Architect../README.md knowledge base - Master estimation techniques for accurate project planning and resource allocation">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/01-fundamentos/estimation-techniques.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#overview">Overview</a></li><li class="h2"><a href="#estimation-concepts">Estimation Concepts</a></li><li class="h3"><a href="#what-is-estimation">What is Estimation?</a></li><li class="h3"><a href="#why-estimation-matters">Why Estimation Matters</a></li><li class="h3"><a href="#estimation-challenges">Estimation Challenges</a></li><li class="h2"><a href="#units-of-estimation">Units of Estimation</a></li><li class="h3"><a href="#story-points">Story Points</a></li><li class="h3"><a href="#ideal-days">Ideal Days</a></li><li class="h3"><a href="#t-shirt-sizes">T-Shirt Sizes</a></li><li class="h3"><a href="#hoursdays">Hours/Days</a></li><li class="h2"><a href="#estimation-techniques-1">Estimation Techniques</a></li><li class="h3"><a href="#expert-judgment">Expert Judgment</a></li><li class="h3"><a href="#analogous-estimation">Analogous Estimation</a></li><li class="h3"><a href="#parametric-estimation">Parametric Estimation</a></li><li class="h3"><a href="#three-point-estimation">Three-Point Estimation</a></li><li class="h3"><a href="#planning-poker">Planning Poker</a></li><li class="h3"><a href="#wideband-delphi">Wideband Delphi</a></li><li class="h2"><a href="#estimation-best-practices">Estimation Best Practices</a></li><li class="h3"><a href="#use-multiple-techniques">1. Use Multiple Techniques</a></li><li class="h3"><a href="#involve-the-right-people">2. Involve the Right People</a></li><li class="h3"><a href="#break-down-large-items">3. Break Down Large Items</a></li><li class="h3"><a href="#account-for-uncertainty">4. Account for Uncertainty</a></li><li class="h3"><a href="#use-historical-data">5. Use Historical Data</a></li><li class="h3"><a href="#continuously-improve">6. Continuously Improve</a></li><li class="h2"><a href="#common-estimation-mistakes">Common Estimation Mistakes</a></li><li class="h3"><a href="#optimism-bias">1. Optimism Bias</a></li><li class="h3"><a href="#anchoring">2. Anchoring</a></li><li class="h3"><a href="#scope-creep">3. Scope Creep</a></li><li class="h3"><a href="#parkinsons-law">4. Parkinson’s Law</a></li><li class="h2"><a href="#estimation-tools-and-techniques">Estimation Tools and Techniques</a></li><li class="h3"><a href="#estimation-tools">Estimation Tools</a></li><li class="h3"><a href="#estimation-templates">Estimation Templates</a></li><li class="h2"><a href="#conclusion">Conclusion</a></li><li class="h2"><a href="#references">References</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M01 Fundamentos de arquitectura de software</a><span>/</span><span>Estimation Techniques</span></div><p class="tipo-contenido">lectura original</p><h1 id="estimation-techniques">Estimation Techniques</h1>
+<blockquote>
+<p><strong>📚 Part of the <a href="../00-panorama/indice--raiz.html">Awesome AI Architect</a> knowledge base</strong> - Master estimation techniques for accurate project planning and resource allocation</p>
+</blockquote>
+<figure>
+<img src="../../img/sa/estimation-techniques.png" alt="Estimation Techniques" />
+<figcaption aria-hidden="true">Estimation Techniques</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<p><strong>Estimation is the art and science of predicting project effort, duration, and cost.</strong> Accurate estimation is crucial for project success, stakeholder communication, and resource planning. While estimation will never be perfect, using proven techniques and understanding estimation concepts can significantly improve accuracy.</p>
+<p><strong>Key takeaway:</strong> Estimation is about reducing uncertainty, not eliminating it. Use multiple techniques, involve the right people, and continuously refine your estimates based on actual performance.</p>
+<h2 id="overview">Overview</h2>
+<p>Estimation is a critical skill for solution architects and project managers. It involves predicting the effort, time, and resources required to complete a project or deliverable. Good estimation practices help organizations make informed decisions about project feasibility, resource allocation, and timeline planning.</p>
+<h2 id="estimation-concepts">Estimation Concepts</h2>
+<h3 id="what-is-estimation">What is Estimation?</h3>
+<p>Estimation is the process of predicting the amount of effort, time, and resources required to complete a task, project, or deliverable. It’s based on available information, historical data, and expert judgment.</p>
+<h3 id="why-estimation-matters">Why Estimation Matters</h3>
+<p><strong>Business Value:</strong> - <strong>Resource Planning</strong>: Allocate people and budget effectively - <strong>Project Planning</strong>: Set realistic timelines and milestones - <strong>Risk Management</strong>: Identify potential overruns early - <strong>Stakeholder Communication</strong>: Set proper expectations - <strong>Decision Making</strong>: Evaluate project feasibility</p>
+<p><strong>Technical Value:</strong> - <strong>Architecture Planning</strong>: Size architectural components - <strong>Technology Selection</strong>: Choose appropriate solutions - <strong>Performance Planning</strong>: Estimate system capacity needs - <strong>Integration Planning</strong>: Plan system integration efforts</p>
+<h3 id="estimation-challenges">Estimation Challenges</h3>
+<p><strong>Inherent Uncertainty:</strong> - <strong>Unknown Unknowns</strong>: Things we don’t know we don’t know - <strong>Changing Requirements</strong>: Scope evolution during development - <strong>Technology Risks</strong>: Unproven or new technologies - <strong>Team Dynamics</strong>: Team experience and collaboration</p>
+<p><strong>Common Pitfalls:</strong> - <strong>Optimism Bias</strong>: Underestimating complexity - <strong>Anchoring</strong>: Being influenced by initial estimates - <strong>Planning Fallacy</strong>: Underestimating time and effort - <strong>Scope Creep</strong>: Not accounting for requirement changes</p>
+<h2 id="units-of-estimation">Units of Estimation</h2>
+<h3 id="story-points">Story Points</h3>
+<p>Story points are a relative measure of effort used in Agile development.</p>
+<p><strong>Characteristics:</strong> - <strong>Relative</strong>: Compare stories to each other, not absolute time - <strong>Team-Specific</strong>: Different teams may assign different points - <strong>Velocity-Based</strong>: Use team velocity to convert to time - <strong>Consistent</strong>: Same team should be consistent over time</p>
+<p><strong>Benefits:</strong> - <strong>Focus on Effort</strong>: Not influenced by time constraints - <strong>Team Ownership</strong>: Team decides point values - <strong>Velocity Tracking</strong>: Measure team performance - <strong>Scope Management</strong>: Easy to add/remove stories</p>
+<p><strong>Example Scale:</strong> - <strong>1 Point</strong>: Very simple task (1-2 hours) - <strong>2 Points</strong>: Simple task (2-4 hours) - <strong>3 Points</strong>: Small task (4-8 hours) - <strong>5 Points</strong>: Medium task (1-2 days) - <strong>8 Points</strong>: Large task (2-5 days) - <strong>13 Points</strong>: Very large task (1-2 weeks)</p>
+<h3 id="ideal-days">Ideal Days</h3>
+<p>Ideal days represent the time it would take to complete a task under perfect conditions.</p>
+<p><strong>Characteristics:</strong> - <strong>Uninterrupted</strong>: No meetings, interruptions, or context switching - <strong>Focused</strong>: Single task from start to finish - <strong>Skilled</strong>: Performed by someone with appropriate skills - <strong>Resourced</strong>: All necessary resources available</p>
+<p><strong>Benefits:</strong> - <strong>Intuitive</strong>: Easy to understand and communicate - <strong>Comparable</strong>: Can compare across different tasks - <strong>Realistic</strong>: Accounts for actual working conditions - <strong>Trackable</strong>: Easy to measure actual vs. estimated</p>
+<h3 id="t-shirt-sizes">T-Shirt Sizes</h3>
+<p>T-shirt sizes provide a simple, non-numeric way to estimate effort.</p>
+<p><strong>Sizes:</strong> - <strong>XS</strong>: Extra Small (1-2 hours) - <strong>S</strong>: Small (2-4 hours) - <strong>M</strong>: Medium (4-8 hours) - <strong>L</strong>: Large (1-2 days) - <strong>XL</strong>: Extra Large (2-5 days) - <strong>XXL</strong>: Extra Extra Large (1-2 weeks)</p>
+<p><strong>Benefits:</strong> - <strong>Simple</strong>: Easy to understand and use - <strong>Non-Threatening</strong>: Less intimidating than numbers - <strong>Quick</strong>: Fast to assign and discuss - <strong>Flexible</strong>: Can be converted to other units</p>
+<h3 id="hoursdays">Hours/Days</h3>
+<p>Traditional time-based estimation using hours or days.</p>
+<p><strong>Characteristics:</strong> - <strong>Absolute</strong>: Specific time values - <strong>Calendar Time</strong>: Includes non-working time - <strong>Resource-Dependent</strong>: Varies by person and availability - <strong>Detailed</strong>: Can be very granular</p>
+<p><strong>Benefits:</strong> - <strong>Precise</strong>: Specific time commitments - <strong>Schedulable</strong>: Easy to create schedules - <strong>Budgetable</strong>: Direct cost implications - <strong>Trackable</strong>: Easy to measure progress</p>
+<h2 id="estimation-techniques-1">Estimation Techniques</h2>
+<h3 id="expert-judgment">Expert Judgment</h3>
+<p>Expert judgment relies on the experience and knowledge of subject matter experts.</p>
+<p><strong>Process:</strong> 1. <strong>Identify Experts</strong>: Find people with relevant experience 2. <strong>Gather Information</strong>: Collect details about the task 3. <strong>Individual Estimates</strong>: Get independent estimates 4. <strong>Discuss Differences</strong>: Understand varying perspectives 5. <strong>Reach Consensus</strong>: Agree on final estimate</p>
+<p><strong>Benefits:</strong> - <strong>Leverages Experience</strong>: Uses accumulated knowledge - <strong>Fast</strong>: Quick to obtain estimates - <strong>Flexible</strong>: Can handle various types of tasks - <strong>Context-Aware</strong>: Considers specific circumstances</p>
+<p><strong>Drawbacks:</strong> - <strong>Subjective</strong>: Based on individual judgment - <strong>Inconsistent</strong>: Different experts may vary significantly - <strong>Biased</strong>: May be influenced by recent experiences - <strong>Limited</strong>: Constrained by available expertise</p>
+<h3 id="analogous-estimation">Analogous Estimation</h3>
+<p>Analogous estimation uses historical data from similar projects to estimate current work.</p>
+<p><strong>Process:</strong> 1. <strong>Find Similar Projects</strong>: Identify comparable past work 2. <strong>Extract Data</strong>: Get effort, duration, and size data 3. <strong>Adjust for Differences</strong>: Account for variations 4. <strong>Apply to Current Work</strong>: Use adjusted data for estimate</p>
+<p><strong>Benefits:</strong> - <strong>Data-Driven</strong>: Based on actual historical performance - <strong>Quick</strong>: Fast to apply once data is available - <strong>Consistent</strong>: Uses same methodology across projects - <strong>Learning</strong>: Improves over time with more data</p>
+<p><strong>Drawbacks:</strong> - <strong>Limited Data</strong>: Requires similar past projects - <strong>Outdated</strong>: Historical data may not reflect current conditions - <strong>Oversimplified</strong>: May not account for all differences - <strong>Assumptions</strong>: Relies on similarity assumptions</p>
+<h3 id="parametric-estimation">Parametric Estimation</h3>
+<p>Parametric estimation uses mathematical models based on historical data and project parameters.</p>
+<p><strong>Process:</strong> 1. <strong>Identify Parameters</strong>: Find factors that affect effort 2. <strong>Build Model</strong>: Create mathematical relationship 3. <strong>Calibrate Model</strong>: Adjust based on historical data 4. <strong>Apply Model</strong>: Use parameters to estimate effort</p>
+<p><strong>Common Models:</strong> - <strong>COCOMO</strong>: Constructive Cost Model - <strong>Function Points</strong>: Based on functional requirements - <strong>Use Case Points</strong>: Based on use case complexity - <strong>Story Points</strong>: Based on story characteristics</p>
+<p><strong>Benefits:</strong> - <strong>Objective</strong>: Based on mathematical models - <strong>Scalable</strong>: Can handle projects of various sizes - <strong>Consistent</strong>: Same model across projects - <strong>Transparent</strong>: Clear methodology and assumptions</p>
+<p><strong>Drawbacks:</strong> - <strong>Model Complexity</strong>: Requires sophisticated models - <strong>Data Requirements</strong>: Needs extensive historical data - <strong>Parameter Selection</strong>: Choosing right parameters is critical - <strong>Model Validity</strong>: Models may not apply to all contexts</p>
+<h3 id="three-point-estimation">Three-Point Estimation</h3>
+<p>Three-point estimation uses three estimates to account for uncertainty.</p>
+<p><strong>Estimates:</strong> - <strong>Optimistic (O)</strong>: Best-case scenario - <strong>Most Likely (M)</strong>: Most probable scenario - <strong>Pessimistic (P)</strong>: Worst-case scenario</p>
+<p><strong>Formulas:</strong> - <strong>Expected Value</strong>: E = (O + 4M + P) / 6 - <strong>Standard Deviation</strong>: σ = (P - O) / 6 - <strong>Confidence Intervals</strong>: E ± 2σ (95% confidence)</p>
+<p><strong>Benefits:</strong> - <strong>Uncertainty</strong>: Explicitly accounts for risk - <strong>Realistic</strong>: More realistic than single-point estimates - <strong>Risk Management</strong>: Helps identify high-risk items - <strong>Communication</strong>: Clear about uncertainty levels</p>
+<p><strong>Drawbacks:</strong> - <strong>Complexity</strong>: More complex than single estimates - <strong>Subjectivity</strong>: Still relies on expert judgment - <strong>Overconfidence</strong>: May still underestimate uncertainty - <strong>Calculation</strong>: Requires mathematical calculations</p>
+<h3 id="planning-poker">Planning Poker</h3>
+<p>Planning Poker is a consensus-based estimation technique used in Agile development.</p>
+<p><strong>Process:</strong> 1. <strong>Present Story</strong>: Product owner presents user story 2. <strong>Individual Estimation</strong>: Each team member estimates privately 3. <strong>Reveal Estimates</strong>: All estimates are revealed simultaneously 4. <strong>Discuss Differences</strong>: Team discusses varying estimates 5. <strong>Re-estimate</strong>: Process repeats until consensus is reached</p>
+<p><strong>Benefits:</strong> - <strong>Consensus</strong>: Team agreement on estimates - <strong>Knowledge Sharing</strong>: Discussion improves understanding - <strong>Engagement</strong>: All team members participate - <strong>Learning</strong>: Team learns from each other</p>
+<p><strong>Drawbacks:</strong> - <strong>Time-Consuming</strong>: Can take significant time - <strong>Groupthink</strong>: May suppress individual opinions - <strong>Dominant Personalities</strong>: Some voices may be louder - <strong>Scope Creep</strong>: May lead to over-engineering</p>
+<h3 id="wideband-delphi">Wideband Delphi</h3>
+<p>Wideband Delphi is a structured approach to expert judgment estimation.</p>
+<p><strong>Process:</strong> 1. <strong>Select Experts</strong>: Choose 5-10 experts 2. <strong>Prepare Materials</strong>: Provide project information 3. <strong>Individual Estimates</strong>: Experts provide independent estimates 4. <strong>Collate Results</strong>: Compile and analyze estimates 5. <strong>Discuss Differences</strong>: Experts discuss varying estimates 6. <strong>Re-estimate</strong>: Process repeats until convergence</p>
+<p><strong>Benefits:</strong> - <strong>Structured</strong>: Formal process for expert judgment - <strong>Anonymous</strong>: Reduces influence of dominant personalities - <strong>Iterative</strong>: Refines estimates through discussion - <strong>Consensus</strong>: Reaches agreement among experts</p>
+<p><strong>Drawbacks:</strong> - <strong>Time-Intensive</strong>: Requires multiple rounds - <strong>Expert Availability</strong>: Needs experienced participants - <strong>Coordination</strong>: Complex to organize - <strong>Still Subjective</strong>: Based on expert judgment</p>
+<h2 id="estimation-best-practices">Estimation Best Practices</h2>
+<h3 id="use-multiple-techniques">1. Use Multiple Techniques</h3>
+<p>Combine different estimation approaches to improve accuracy.</p>
+<p><strong>Benefits:</strong> - <strong>Cross-Validation</strong>: Compare results from different methods - <strong>Risk Mitigation</strong>: Reduce impact of technique-specific biases - <strong>Learning</strong>: Understand strengths and weaknesses of each method - <strong>Confidence</strong>: Higher confidence in estimates</p>
+<h3 id="involve-the-right-people">2. Involve the Right People</h3>
+<p>Include people who will actually do the work in estimation.</p>
+<p><strong>Key Participants:</strong> - <strong>Developers</strong>: Technical implementation team - <strong>Architects</strong>: System design and integration - <strong>Testers</strong>: Quality assurance and testing - <strong>Product Owners</strong>: Business requirements and priorities</p>
+<h3 id="break-down-large-items">3. Break Down Large Items</h3>
+<p>Decompose large tasks into smaller, more estimable pieces.</p>
+<p><strong>Benefits:</strong> - <strong>Accuracy</strong>: Smaller items are easier to estimate - <strong>Visibility</strong>: Better understanding of work involved - <strong>Risk Management</strong>: Identify potential problem areas - <strong>Progress Tracking</strong>: Easier to track completion</p>
+<h3 id="account-for-uncertainty">4. Account for Uncertainty</h3>
+<p>Explicitly consider and communicate uncertainty in estimates.</p>
+<p><strong>Techniques:</strong> - <strong>Range Estimates</strong>: Provide min/max values - <strong>Confidence Levels</strong>: Express confidence in estimates - <strong>Risk Factors</strong>: Identify potential risks and impacts - <strong>Contingency</strong>: Include buffer for unknown factors</p>
+<h3 id="use-historical-data">5. Use Historical Data</h3>
+<p>Leverage past project data to improve estimation accuracy.</p>
+<p><strong>Data Sources:</strong> - <strong>Project Archives</strong>: Historical project data - <strong>Team Velocity</strong>: Past team performance - <strong>Similar Projects</strong>: Comparable work examples - <strong>Industry Benchmarks</strong>: External reference data</p>
+<h3 id="continuously-improve">6. Continuously Improve</h3>
+<p>Regularly review and improve estimation processes.</p>
+<p><strong>Improvement Activities:</strong> - <strong>Estimate vs. Actual</strong>: Compare estimates to actual results - <strong>Root Cause Analysis</strong>: Understand estimation errors - <strong>Process Refinement</strong>: Improve estimation techniques - <strong>Training</strong>: Develop team estimation skills</p>
+<h2 id="common-estimation-mistakes">Common Estimation Mistakes</h2>
+<h3 id="optimism-bias">1. Optimism Bias</h3>
+<p>Tendency to underestimate effort and overestimate capabilities.</p>
+<p><strong>Symptoms:</strong> - Consistently underestimating effort - Ignoring potential problems - Assuming best-case scenarios - Not accounting for learning curve</p>
+<p><strong>Solutions:</strong> - Use three-point estimation - Include pessimistic scenarios - Account for historical overruns - Add contingency buffers</p>
+<h3 id="anchoring">2. Anchoring</h3>
+<p>Being influenced by initial estimates or reference points.</p>
+<p><strong>Symptoms:</strong> - Estimates cluster around initial values - Difficulty adjusting from starting point - Influence of first person’s estimate - Resistance to changing estimates</p>
+<p><strong>Solutions:</strong> - Use anonymous estimation - Start with different reference points - Encourage independent thinking - Use multiple estimation rounds</p>
+<h3 id="scope-creep">3. Scope Creep</h3>
+<p>Not accounting for requirement changes and additions.</p>
+<p><strong>Symptoms:</strong> - Estimates don’t include all requirements - Missing integration and testing effort - Not considering non-functional requirements - Ignoring stakeholder feedback cycles</p>
+<p><strong>Solutions:</strong> - Define scope clearly - Include all work types - Account for change requests - Regular scope reviews</p>
+<h3 id="parkinsons-law">4. Parkinson’s Law</h3>
+<p>Work expands to fill available time.</p>
+<p><strong>Symptoms:</strong> - Estimates match available time - No pressure to be efficient - Padding estimates unnecessarily - Not challenging estimates</p>
+<p><strong>Solutions:</strong> - Use relative estimation - Focus on effort, not time - Challenge estimates - Use historical data</p>
+<h2 id="estimation-tools-and-techniques">Estimation Tools and Techniques</h2>
+<h3 id="estimation-tools">Estimation Tools</h3>
+<h4 id="jira">Jira</h4>
+<ul>
+<li>Story point estimation</li>
+<li>Velocity tracking</li>
+<li>Burndown charts</li>
+<li>Planning poker integration</li>
+</ul>
+<h4 id="microsoft-project">Microsoft Project</h4>
+<ul>
+<li>Task estimation</li>
+<li>Resource planning</li>
+<li>Timeline management</li>
+<li>Cost estimation</li>
+</ul>
+<h4 id="pivotal-tracker">Pivotal Tracker</h4>
+<ul>
+<li>Story point estimation</li>
+<li>Velocity tracking</li>
+<li>Release planning</li>
+<li>Team collaboration</li>
+</ul>
+<h4 id="estimation-apps">Estimation Apps</h4>
+<ul>
+<li>Planning Poker apps</li>
+<li>Estimation calculators</li>
+<li>Historical data analysis</li>
+<li>Team collaboration tools</li>
+</ul>
+<h3 id="estimation-templates">Estimation Templates</h3>
+<h4 id="story-estimation-template">Story Estimation Template</h4>
+<pre><code>Story: [Story Title]
+Description: [Story Description]
+Acceptance Criteria:
+- [Criterion 1]
+- [Criterion 2]
+- [Criterion 3]
+
+Estimation:
+- Story Points: [X]
+- Effort: [Y hours/days]
+- Complexity: [Low/Medium/High]
+- Risk: [Low/Medium/High]
+
+Dependencies:
+- [Dependency 1]
+- [Dependency 2]
+
+Assumptions:
+- [Assumption 1]
+- [Assumption 2]</code></pre>
+<h4 id="project-estimation-template">Project Estimation Template</h4>
+<pre><code>Project: [Project Name]
+Duration: [X weeks/months]
+Team Size: [X people]
+Effort: [X person-hours]
+
+Breakdown:
+- Analysis: [X hours]
+- Design: [X hours]
+- Development: [X hours]
+- Testing: [X hours]
+- Deployment: [X hours]
+
+Risks:
+- [Risk 1]: [Impact] [Probability]
+- [Risk 2]: [Impact] [Probability]
+
+Contingency: [X%]
+Total Effort: [X hours]</code></pre>
+<h2 id="conclusion">Conclusion</h2>
+<p>Estimation is a critical skill for solution architects and project managers. While it will never be perfect, using proven techniques, involving the right people, and continuously improving processes can significantly enhance estimation accuracy. The key is to understand that estimation is about reducing uncertainty, not eliminating it, and to use multiple techniques to cross-validate estimates.</p>
+<p>Remember that good estimation is a team effort that requires experience, data, and continuous improvement. Invest in developing estimation skills, use appropriate techniques for your context, and always communicate uncertainty clearly to stakeholders.</p>
+<hr />
+<h2 id="references">References</h2>
+<ul>
+<li>“Software Estimation: Demystifying the Black Art” by Steve McConnell</li>
+<li>“Agile Estimating and Planning” by Mike Cohn</li>
+<li>“The Mythical Man-Month” by Frederick Brooks</li>
+<li>“Software Project Survival Guide” by Steve McConnell</li>
+<li>“Planning Extreme Programming” by Kent Beck and Martin Fowler</li>
+<li>“Lean Software Development” by Mary and Tom Poppendieck</li>
+<li>“The Art of Project Management” by Scott Berkun</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/01-fundamentos/estimation-techniques.html">Marcar como leída</button><div class="paginacion"><a href="business-architecture.html"><span class="et">← Anterior</span>Business Architecture</a><a class="sig" href="presales-architecture.html"><span class="et">Siguiente →</span>Presales Architecture</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

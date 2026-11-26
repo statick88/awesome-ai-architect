@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Movement &amp; Lifecycle · M03 System Design y sistemas distribuidos</title>
+<meta name="description" content="Plan the full data lifecycle for AI systems: ingest, serve, evolve, and delete across lakes, indexes, caches, and training sets">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Data Movement &amp; Lifecycle · M03 System Design y sistemas distribuidos">
+<meta property="og:description" content="Plan the full data lifecycle for AI systems: ingest, serve, evolve, and delete across lakes, indexes, caches, and training sets">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/03-system-design/data-movement-and-lifecycle.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#quickstart-do-this-now">Quickstart (Do this now)</a></li><li class="h2"><a href="#the-idea-slightly-deeper">The Idea (Slightly deeper)</a></li><li class="h2"><a href="#diagram">Diagram</a></li><li class="h2"><a href="#key-concepts">Key Concepts</a></li><li class="h2"><a href="#when-to-use-this">When to Use This</a></li><li class="h2"><a href="#real-world-examples">Real-World Examples</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h2"><a href="#deep-dives-why-its-awesome">Deep Dives &amp;amp; “Why it’s awesome”</a></li><li class="h2"><a href="#next-steps">Next Steps</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M03 System Design y sistemas distribuidos</a><span>/</span><span>Data Movement &amp; Lifecycle</span></div><p class="tipo-contenido">lectura original</p><h1 id="data-movement-lifecycle">Data Movement &amp; Lifecycle</h1>
+<blockquote>
+<p>Treat data as something that flows through stages - ingest, serve, evolve, delete - so your AI answers stay fresh, traceable, and removable on demand.</p>
+</blockquote>
+<figure>
+<img src="../../img/system-design/data-movement-and-lifecycle.png" alt="data movement and lifecycle" />
+<figcaption aria-hidden="true">data movement and lifecycle</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Ingest</strong> is like receiving groceries - you check, label, and shelve them before anyone cooks with them.</li>
+<li><strong>Serve</strong> is like a pantry organized for quick reach - the same food is stored differently for search, analytics, and training.</li>
+<li><strong>Evolve</strong> is like rotating stock and updating recipes - documents, schemas, and embedding models change and indexes must follow.</li>
+<li><strong>Delete</strong> is like a product recall - you must find every copy of an item, including the ones in caches and backups.</li>
+</ul>
+<h2 id="quickstart-do-this-now">Quickstart (Do this now)</h2>
+<ol type="1">
+<li><strong>Inventory data copies</strong>: List every place a document lives - source, lake, chunks, embeddings, caches, logs, fine-tuning sets</li>
+<li><strong>Assign stable IDs</strong>: Give each source record an ID and version that every derived artifact carries</li>
+<li><strong>Build incremental sync</strong>: Use change data capture or content hashes so only changed items are reprocessed</li>
+<li><strong>Record lineage</strong>: Store the model, chunker, and pipeline versions used to create each index entry</li>
+<li><strong>Test a deletion</strong>: Delete one record and prove it vanished from search, caches, and exports</li>
+</ol>
+<h2 id="the-idea-slightly-deeper">The Idea (Slightly deeper)</h2>
+<p>AI systems multiply data. One source document becomes raw files, parsed text, <strong>chunks</strong>, <strong>embeddings</strong>, summaries, cached answers, evaluation sets, and sometimes training data. Each copy has its own freshness, access rules, and cost. The lifecycle view asks four questions at every stage: <em>where does it come from, who may see it, how does it change, and how does it die?</em></p>
+<p><strong>Ingest</strong> is where quality is decided: parsing, deduplication, PII detection, classification, and tenant tagging. Prefer an <strong>immutable raw zone</strong> plus reproducible processing, so you can rebuild indexes when you change the chunker or embedding model. <strong>Serve</strong> means choosing the right store per access pattern - a vector index for semantic retrieval, a relational or search store for filters, object storage for raw files, a feature store or lakehouse for analytics.</p>
+<p><strong>Evolve</strong> covers three kinds of change: <strong>content drift</strong> (documents updated), <strong>schema drift</strong> (new fields or formats), and <strong>model drift</strong> (a new embedding model invalidates every vector). Use <strong>versioned indexes with blue-green swaps</strong> instead of in-place mutation. <strong>Delete</strong> is the hardest: privacy requests, retention limits, and revoked consent must propagate through derived data. This works only if lineage links every derivative back to its source, and if <strong>tombstones</strong> flow through the same pipeline as inserts. Data that went into a fine-tuned model cannot be easily removed, so decide up front what may enter training.</p>
+<h2 id="diagram">Diagram</h2>
+<figure>
+<img src="../../img/diagrams/system-design/data-movement-and-lifecycle.png" alt="Data Movement and Lifecycle" />
+<figcaption aria-hidden="true">Data Movement and Lifecycle</figcaption>
+</figure>
+<h2 id="key-concepts">Key Concepts</h2>
+<ul>
+<li><strong>Change Data Capture (CDC)</strong>: Streaming source changes so downstream indexes update incrementally</li>
+<li><strong>Lineage</strong>: Traceable link from every chunk, vector, and answer back to its source and pipeline version</li>
+<li><strong>Medallion / Zoned Storage</strong>: Raw, cleaned, and curated layers with different guarantees</li>
+<li><strong>Index Versioning</strong>: Building a new index alongside the old one and swapping when validated</li>
+<li><strong>Tombstone Propagation</strong>: Delete markers that remove derived artifacts, not just the source row</li>
+<li><strong>Retention Policy</strong>: Rules for how long each class of data is kept, including logs and prompts</li>
+<li><strong>Re-embedding</strong>: Recomputing vectors when the embedding model or chunking strategy changes</li>
+</ul>
+<h2 id="when-to-use-this">When to Use This</h2>
+<ul>
+<li><strong>Use when</strong>: RAG or agents depend on documents that change daily or weekly</li>
+<li><strong>Use when</strong>: Regulations require erasure, retention limits, or audit of data use</li>
+<li><strong>Use when</strong>: You expect to swap embedding models, chunkers, or vector stores</li>
+<li><strong>Don’t use when</strong>: You are indexing a small, static corpus once for a demo</li>
+<li><strong>Consider alternatives</strong>: Query federated sources live via tools when copying data is not permitted</li>
+</ul>
+<h2 id="real-world-examples">Real-World Examples</h2>
+<ul>
+<li><strong>Apache Iceberg</strong>: Table format with snapshots and row-level deletes → <a href="https://iceberg.apache.org/docs/latest/">Iceberg docs</a> (time travel and deletes make lake data auditable and removable)</li>
+<li><strong>Delta Lake</strong>: ACID tables with change feeds → <a href="https://docs.delta.io/">Delta Lake docs</a> (powers incremental pipelines that feed downstream indexes)</li>
+<li><strong>OpenLineage</strong>: Open standard for lineage metadata → <a href="https://openlineage.io/docs/">OpenLineage</a> (connects pipeline runs to datasets for traceability)</li>
+<li><strong>LangChain indexing API</strong>: Record manager for sync and cleanup → <a href="https://python.langchain.com/docs/how_to/indexing/">Indexing guide</a> (avoids duplicate vectors and removes stale documents on re-ingestion)</li>
+<li><strong>pgvector</strong>: Vectors beside relational data → <a href="https://github.com/pgvector/pgvector">pgvector</a> (lets deletes and updates ride the same transaction as source records)</li>
+</ul>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<ul>
+<li><strong>Delete only the source</strong>: Embeddings, caches, and logs keep serving the “deleted” content</li>
+<li><strong>Mixed embedding versions</strong>: Old and new vectors in one index silently degrade retrieval</li>
+<li><strong>No raw zone</strong>: You cannot rebuild after a bug in parsing or chunking</li>
+<li><strong>Lost permissions at ingest</strong>: ACLs and tenant tags are dropped during chunking</li>
+<li><strong>Unbounded prompt logs</strong>: Conversation logs hold sensitive data forever with no retention policy</li>
+</ul>
+<h2 id="deep-dives-why-its-awesome">Deep Dives &amp; “Why it’s awesome”</h2>
+<ul>
+<li><strong><a href="https://gdpr-info.eu/art-17-gdpr/">GDPR Article 17: Right to erasure</a></strong> - The legal driver for end-to-end deletion design</li>
+<li><strong><a href="https://debezium.io/documentation/">Debezium documentation</a></strong> - Open-source CDC for streaming database changes into pipelines</li>
+<li><strong><a href="https://kafka.apache.org/documentation/">Apache Kafka documentation</a></strong> - Log-based backbone for moving and replaying data</li>
+<li><strong><a href="https://www.databricks.com/glossary/medallion-architecture">Databricks Medallion Architecture</a></strong> - Layered data quality model for lakehouse pipelines</li>
+<li><strong><a href="https://dataintensive.net/">Designing Data-Intensive Applications</a></strong> - Foundational book on derived data, replication, and evolution</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><strong>Learn more</strong>: <a href="event-driven-ai-pipelines.html">Event-Driven AI Pipelines</a> - Streaming ingestion and reprocessing triggers</li>
+<li><strong>Learn more</strong>: <a href="background-jobs-and-durable-workflows.html">Background Jobs &amp; Durable Workflows</a> - Reliable batch re-embedding and cleanup jobs</li>
+<li><strong>Dive deeper</strong>: <a href="caching-for-ai.html">Caching for AI</a> - Invalidating caches when data changes</li>
+<li><strong>Dive deeper</strong>: <a href="multi-region-and-ha.html">Multi-Region &amp; HA</a> - Replication and residency for stored data</li>
+<li><strong>Connect</strong>: <a href="../05-rag/data-lakes-and-marts.html">Data Lakes &amp; Marts</a> - Storage layers for AI-ready data</li>
+<li><strong>Connect</strong>: <a href="../05-rag/vector-stores-and-embeddings.html">Vector Stores &amp; Embeddings</a> - Index design and re-embedding strategies</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/03-system-design/data-movement-and-lifecycle.html">Marcar como leída</button><div class="paginacion"><a href="context-engineering-as-architecture.html"><span class="et">← Anterior</span>Context Engineering as Architecture</a><a class="sig" href="distributed-systems-foundations.html"><span class="et">Siguiente →</span>Distributed Systems Foundations</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

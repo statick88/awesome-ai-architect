@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rate Limiting &amp; Throughput · M03 System Design y sistemas distribuidos</title>
+<meta name="description" content="Token and QPS quotas, token buckets, concurrency control, and fair throughput for LLM APIs and self-hosted inference">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Rate Limiting &amp; Throughput · M03 System Design y sistemas distribuidos">
+<meta property="og:description" content="Token and QPS quotas, token buckets, concurrency control, and fair throughput for LLM APIs and self-hosted inference">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/03-system-design/rate-limiting-and-throughput.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#quickstart-do-this-now">Quickstart (Do this now)</a></li><li class="h2"><a href="#the-idea-slightly-deeper">The Idea (Slightly deeper)</a></li><li class="h2"><a href="#diagram">Diagram</a></li><li class="h2"><a href="#key-concepts">Key Concepts</a></li><li class="h2"><a href="#when-to-use-this">When to Use This</a></li><li class="h2"><a href="#real-world-examples">Real-World Examples</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h2"><a href="#deep-dives-why-its-awesome">Deep Dives &amp;amp; “Why it’s awesome”</a></li><li class="h2"><a href="#next-steps">Next Steps</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M03 System Design y sistemas distribuidos</a><span>/</span><span>Rate Limiting &amp; Throughput</span></div><p class="tipo-contenido">lectura original</p><h1 id="rate-limiting-throughput">Rate Limiting &amp; Throughput</h1>
+<blockquote>
+<p>Protect your models, your budget, and your other customers by limiting and shaping traffic in tokens, not just requests.</p>
+</blockquote>
+<figure>
+<img src="../../img/system-design/rate-limiting-and-throughput.png" alt="rate limiting and throughput" />
+<figcaption aria-hidden="true">rate limiting and throughput</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Rate limiting</strong> is like a nightclub bouncer - only so many people enter per minute, so the room never gets dangerously full.</li>
+<li><strong>Token buckets</strong> are like a jar that refills with coins at a steady pace - you can spend a burst, but then you wait for the refill.</li>
+<li><strong>Token-based quotas</strong> are like charging by the weight of luggage instead of the number of bags - one huge prompt costs more than ten tiny ones.</li>
+<li><strong>Concurrency limits</strong> are like checkout lanes - it doesn’t matter how fast people arrive, only how many can be served at once.</li>
+</ul>
+<h2 id="quickstart-do-this-now">Quickstart (Do this now)</h2>
+<ol type="1">
+<li><strong>Measure in tokens</strong>: Track input + output tokens per request, per user, per tenant, per minute</li>
+<li><strong>Choose limits at three levels</strong>: Per user (fairness), per tenant (contract), global (provider or GPU capacity)</li>
+<li><strong>Use a token bucket</strong>: Allows short bursts while enforcing a long-run average</li>
+<li><strong>Limit concurrency too</strong>: Cap in-flight requests per model replica and per tenant</li>
+<li><strong>Return helpful errors</strong>: HTTP 429 with <code>Retry-After</code> and remaining-quota headers</li>
+</ol>
+<h2 id="the-idea-slightly-deeper">The Idea (Slightly deeper)</h2>
+<p>Traditional rate limiting counts <strong>requests per second (QPS)</strong>. For LLMs, that is a poor proxy: a 50-token prompt and a 100,000-token prompt are both “one request” but differ in cost and GPU time by orders of magnitude. Providers therefore limit <strong>requests per minute (RPM)</strong> and <strong>tokens per minute (TPM)</strong> together, and your own limits should too. Because output length isn’t known upfront, estimate using <code>max_tokens</code>, reserve that amount, then <strong>reconcile</strong> with actual usage after completion.</p>
+<p>The standard algorithms are <strong>token bucket</strong> (refill at a fixed rate, allow bursts up to bucket size), <strong>leaky bucket</strong> (smooth output rate), and <strong>sliding window</strong> (accurate counts, more memory). Distributed limits need a shared store - commonly Redis with atomic scripts - or a gateway that enforces quotas centrally. Local, per-instance counters are fast but let total traffic exceed the limit as you scale out.</p>
+<p><strong>Throughput</strong> is the other half. Inference engines use <strong>continuous batching</strong>, so more concurrent requests increase total tokens/second but also raise latency per request. There is a knee in the curve: beyond saturation, latency explodes. Set concurrency limits near that knee, use <strong>queues with bounded depth</strong>, and apply <strong>priority classes</strong> so interactive traffic beats batch jobs. When you are over capacity, <strong>shed</strong> or <strong>queue</strong> deliberately rather than letting timeouts do it for you.</p>
+<p>Finally, quotas are a <strong>product and cost control</strong>. Budget caps per tenant, plan tiers, and spend alerts prevent a runaway agent loop from creating a surprise bill. Expose usage to customers so limits feel predictable rather than arbitrary.</p>
+<h2 id="diagram">Diagram</h2>
+<figure>
+<img src="../../img/diagrams/system-design/rate-limiting-and-throughput.png" alt="Rate Limiting &amp; Throughput" />
+<figcaption aria-hidden="true">Rate Limiting &amp; Throughput</figcaption>
+</figure>
+<h2 id="key-concepts">Key Concepts</h2>
+<ul>
+<li><strong>RPM / TPM</strong>: Requests per minute and tokens per minute - the two limits most LLM providers enforce</li>
+<li><strong>Token Bucket</strong>: Burst-friendly algorithm with a refill rate and capacity</li>
+<li><strong>Sliding Window</strong>: Counting events in a moving time window for precise limits</li>
+<li><strong>Concurrency Limit</strong>: Maximum in-flight requests, protecting GPU memory and latency</li>
+<li><strong>Priority Queues &amp; Fair Scheduling</strong>: Preventing one tenant or job class from starving others</li>
+<li><strong>Quota Reconciliation</strong>: Reserve estimated tokens upfront, adjust to actual usage after completion</li>
+<li><strong>Budget Caps</strong>: Hard or soft monetary limits per tenant, key, or agent run</li>
+</ul>
+<h2 id="when-to-use-this">When to Use This</h2>
+<ul>
+<li><strong>Use when</strong>: You serve multiple users or tenants from shared model capacity</li>
+<li><strong>Use when</strong>: You call providers with RPM/TPM limits and need to stay under them</li>
+<li><strong>Use when</strong>: Agents or batch jobs can generate unbounded calls</li>
+<li><strong>Don’t use when</strong>: A single-user local tool where limits only get in the way</li>
+<li><strong>Consider alternatives</strong>: Provisioned throughput or dedicated capacity if limits keep blocking legitimate traffic</li>
+</ul>
+<h2 id="real-world-examples">Real-World Examples</h2>
+<ul>
+<li><strong>OpenAI rate limits</strong>: RPM, TPM, and usage tiers → <a href="https://platform.openai.com/docs/guides/rate-limits">Rate limits</a> (documents headers and tiers, making client-side limiting practical)</li>
+<li><strong>Anthropic rate limits</strong>: Token bucket limits per model → <a href="https://docs.anthropic.com/en/api/rate-limits">Rate limits</a> (explicitly describes token-bucket behavior and input/output token limits)</li>
+<li><strong>Azure API Management token limits</strong>: Gateway-enforced TPM → <a href="https://learn.microsoft.com/en-us/azure/api-management/azure-openai-token-limit-policy">azure-openai-token-limit policy</a> (per-key or per-tenant token quotas without touching app code)</li>
+<li><strong>Amazon Bedrock quotas</strong>: Account and model quotas → <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/quotas.html">Bedrock quotas</a> (shows how TPM and RPM quotas apply and can be raised)</li>
+<li><strong>LiteLLM virtual keys</strong>: Per-key budgets and limits → <a href="https://docs.litellm.ai/docs/proxy/virtual_keys">Virtual keys</a> (spend tracking and rate limits per team or user in an open-source proxy)</li>
+<li><strong>Envoy global rate limiting</strong>: Distributed limits at the proxy → <a href="https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/other_features/global_rate_limiting">Global rate limiting</a> (shared limit service for consistent enforcement)</li>
+</ul>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<ul>
+<li><strong>Counting only requests</strong>: A few huge prompts exhaust capacity while QPS looks fine</li>
+<li><strong>Per-instance counters</strong>: Scale-out multiplies your effective limit</li>
+<li><strong>No output-token reservation</strong>: Long generations overshoot the quota after the fact</li>
+<li><strong>Retrying 429s immediately</strong>: Clients amplify the overload (see <a href="idempotency-retries-delivery.html">Idempotency, Retries &amp; Delivery</a>)</li>
+<li><strong>One global limit for everyone</strong>: A single heavy tenant causes 429s for all</li>
+</ul>
+<h2 id="deep-dives-why-its-awesome">Deep Dives &amp; “Why it’s awesome”</h2>
+<ul>
+<li><strong><a href="https://stripe.com/blog/rate-limiters">Scaling your API with rate limiters (Stripe)</a></strong> - Four limiter types, including load shedders, from a production API</li>
+<li><strong><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/rate-limiting-pattern">Rate Limiting pattern (Azure)</a></strong> - Design guidance for throttling and quota strategies</li>
+<li><strong><a href="https://en.wikipedia.org/wiki/Token_bucket">Token bucket</a></strong> - Algorithm background and variations</li>
+<li><strong><a href="https://redis.io/glossary/rate-limiting/">Redis rate limiting</a></strong> - Common distributed implementations on Redis</li>
+<li><strong><a href="https://learn.microsoft.com/en-us/azure/architecture/ai-ml/guide/azure-openai-gateway-guide">Azure OpenAI gateway guide</a></strong> - Architecture for quotas and chargeback in front of model endpoints</li>
+<li><strong><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling">Queue-Based Load Leveling</a></strong> - Smooth bursts into steady model consumption</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><strong>Learn more</strong>: <a href="ai-request-path-and-gateways.html">AI Request Path &amp; Gateways</a> - Enforce quotas where all traffic converges</li>
+<li><strong>Learn more</strong>: <a href="multi-tenancy-for-ai.html">Multi-Tenancy for AI</a> - Fair-share quotas and noisy-neighbor protection</li>
+<li><strong>Dive deeper</strong>: <a href="event-driven-ai-pipelines.html">Event-Driven AI Pipelines</a> - Queues as a throughput buffer</li>
+<li><strong>Connect</strong>: <a href="../09-infraestructura/inference-infrastructure.html">Inference Infrastructure</a> - Capacity planning for GPUs and accelerators</li>
+<li><strong>Connect</strong>: <a href="../01-fundamentos/estimation-techniques.html">Estimation Techniques</a> - Size capacity and cost from token volumes</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/03-system-design/rate-limiting-and-throughput.html">Marcar como leída</button><div class="paginacion"><a href="prompt-and-semantic-caching.html"><span class="et">← Anterior</span>Prompt &amp; Semantic Caching</a><a class="sig" href="realtime-and-multimodal-ai-architecture.html"><span class="et">Siguiente →</span>Realtime &amp; Multimodal AI Architecture</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

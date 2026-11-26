@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presales Architecture · M01 Fundamentos de arquitectura de software</title>
+<meta name="description" content="&gt; 📚 Part of the Awesome AI Architect../README.md knowledge base - Master presales architecture practices for winning proposals and successful project delivery">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Presales Architecture · M01 Fundamentos de arquitectura de software">
+<meta property="og:description" content="&gt; 📚 Part of the Awesome AI Architect../README.md knowledge base - Master presales architecture practices for winning proposals and successful project delivery">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/01-fundamentos/presales-architecture.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#overview">Overview</a></li><li class="h2"><a href="#presales-process-overview">Presales Process Overview</a></li><li class="h3"><a href="#opportunity-identification">1. Opportunity Identification</a></li><li class="h3"><a href="#requirements-gathering">2. Requirements Gathering</a></li><li class="h3"><a href="#solution-design">3. Solution Design</a></li><li class="h3"><a href="#proposal-development">4. Proposal Development</a></li><li class="h3"><a href="#presentation-and-defense">5. Presentation and Defense</a></li><li class="h2"><a href="#rfp-rfi-and-rfq-management">RFP, RFI, and RFQ Management</a></li><li class="h3"><a href="#request-for-information-rfi">Request for Information (RFI)</a></li><li class="h3"><a href="#request-for-proposal-rfp">Request for Proposal (RFP)</a></li><li class="h3"><a href="#request-for-quotation-rfq">Request for Quotation (RFQ)</a></li><li class="h2"><a href="#high-level-design-and-wbs">High-Level Design and WBS</a></li><li class="h3"><a href="#high-level-design-hld">High-Level Design (HLD)</a></li><li class="h3"><a href="#work-breakdown-structure-wbs">Work Breakdown Structure (WBS)</a></li><li class="h2"><a href="#resource-planning">Resource Planning</a></li><li class="h3"><a href="#team-structure">Team Structure</a></li><li class="h3"><a href="#skill-requirements">Skill Requirements</a></li><li class="h3"><a href="#resource-allocation">Resource Allocation</a></li><li class="h2"><a href="#pricing-models">Pricing Models</a></li><li class="h3"><a href="#fixed-price">Fixed Price</a></li><li class="h3"><a href="#time-and-materials-tm">Time and Materials (T&amp;amp;M)</a></li><li class="h3"><a href="#hybrid-models">Hybrid Models</a></li><li class="h3"><a href="#value-based-pricing">Value-Based Pricing</a></li><li class="h2"><a href="#contracts-and-legal-considerations">Contracts and Legal Considerations</a></li><li class="h3"><a href="#contract-types">Contract Types</a></li><li class="h3"><a href="#key-contract-terms">Key Contract Terms</a></li><li class="h2"><a href="#best-practices">Best Practices</a></li><li class="h3"><a href="#understand-the-client">1. Understand the Client</a></li><li class="h3"><a href="#build-credibility">2. Build Credibility</a></li><li class="h3"><a href="#manage-expectations">3. Manage Expectations</a></li><li class="h3"><a href="#differentiate-from-competition">4. Differentiate from Competition</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h3"><a href="#over-promising">1. Over-Promising</a></li><li class="h3"><a href="#under-scoping">2. Under-Scoping</a></li><li class="h3"><a href="#poor-communication">3. Poor Communication</a></li><li class="h3"><a href="#ignoring-commercial-aspects">4. Ignoring Commercial Aspects</a></li><li class="h2"><a href="#conclusion">Conclusion</a></li><li class="h2"><a href="#references">References</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M01 Fundamentos de arquitectura de software</a><span>/</span><span>Presales Architecture</span></div><p class="tipo-contenido">lectura original</p><h1 id="presales-architecture">Presales Architecture</h1>
+<blockquote>
+<p><strong>📚 Part of the <a href="../00-panorama/indice--raiz.html">Awesome AI Architect</a> knowledge base</strong> - Master presales architecture practices for winning proposals and successful project delivery</p>
+</blockquote>
+<figure>
+<img src="../../img/sa/presales-architecture.png" alt="Presales Architecture" />
+<figcaption aria-hidden="true">Presales Architecture</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<p><strong>Presales architecture is the art of designing and presenting technical solutions during the sales process.</strong> It bridges the gap between sales and delivery, ensuring that proposed solutions are both technically sound and commercially viable. Success requires balancing technical excellence with business acumen, timeline constraints, and resource limitations.</p>
+<p><strong>Key takeaway:</strong> Presales architecture is about building confidence through technical credibility while managing expectations and risks. It’s where technical vision meets commercial reality.</p>
+<h2 id="overview">Overview</h2>
+<p>Presales architecture involves designing, presenting, and defending technical solutions during the sales process. It requires architects to work closely with sales teams, understand client needs, and create compelling technical proposals that win business while setting realistic expectations for delivery.</p>
+<h2 id="presales-process-overview">Presales Process Overview</h2>
+<h3 id="opportunity-identification">1. Opportunity Identification</h3>
+<p><strong>Lead Qualification:</strong> - <strong>Budget</strong>: Does the client have adequate budget? - <strong>Authority</strong>: Who has decision-making power? - <strong>Need</strong>: Is there a genuine business need? - <strong>Timeline</strong>: Is the timeline realistic? - <strong>Competition</strong>: Who else is competing?</p>
+<p><strong>Technical Qualification:</strong> - <strong>Complexity</strong>: How complex is the technical challenge? - <strong>Technology</strong>: What technologies are involved? - <strong>Integration</strong>: What systems need to integrate? - <strong>Performance</strong>: What are the performance requirements? - <strong>Security</strong>: What are the security requirements?</p>
+<h3 id="requirements-gathering">2. Requirements Gathering</h3>
+<p><strong>Stakeholder Engagement:</strong> - <strong>Business Stakeholders</strong>: Understand business objectives - <strong>Technical Stakeholders</strong>: Understand technical constraints - <strong>End Users</strong>: Understand user needs and workflows - <strong>IT Operations</strong>: Understand operational requirements</p>
+<p><strong>Information Collection:</strong> - <strong>Current State</strong>: Document existing systems and processes - <strong>Future State</strong>: Define desired outcomes and capabilities - <strong>Constraints</strong>: Identify technical and business limitations - <strong>Success Criteria</strong>: Define measurable success metrics</p>
+<h3 id="solution-design">3. Solution Design</h3>
+<p><strong>High-Level Architecture:</strong> - <strong>System Overview</strong>: Overall system architecture - <strong>Component Design</strong>: Key system components - <strong>Integration Points</strong>: System integration approach - <strong>Technology Stack</strong>: Recommended technologies - <strong>Deployment Model</strong>: Infrastructure and deployment approach</p>
+<p><strong>Detailed Design:</strong> - <strong>Technical Specifications</strong>: Detailed technical requirements - <strong>Data Model</strong>: Data structure and relationships - <strong>API Design</strong>: Interface specifications - <strong>Security Model</strong>: Security architecture and controls - <strong>Performance Model</strong>: Performance characteristics and requirements</p>
+<h3 id="proposal-development">4. Proposal Development</h3>
+<p><strong>Technical Proposal:</strong> - <strong>Executive Summary</strong>: High-level solution overview - <strong>Technical Approach</strong>: Detailed technical solution - <strong>Implementation Plan</strong>: Project timeline and milestones - <strong>Resource Requirements</strong>: Team and skill requirements - <strong>Risk Assessment</strong>: Technical and project risks</p>
+<p><strong>Commercial Proposal:</strong> - <strong>Pricing Model</strong>: Cost structure and pricing - <strong>Payment Terms</strong>: Payment schedule and terms - <strong>Warranties</strong>: Technical and performance guarantees - <strong>Support</strong>: Ongoing support and maintenance - <strong>Terms and Conditions</strong>: Legal and commercial terms</p>
+<h3 id="presentation-and-defense">5. Presentation and Defense</h3>
+<p><strong>Client Presentations:</strong> - <strong>Technical Deep Dive</strong>: Detailed technical discussions - <strong>Demo Sessions</strong>: Proof of concept demonstrations - <strong>Q&amp;A Sessions</strong>: Addressing client questions and concerns - <strong>Reference Calls</strong>: Speaking with existing clients</p>
+<p><strong>Proposal Defense:</strong> - <strong>Technical Validation</strong>: Defending technical approach - <strong>Risk Mitigation</strong>: Addressing identified risks - <strong>Competitive Differentiation</strong>: Highlighting advantages - <strong>Value Proposition</strong>: Demonstrating business value</p>
+<h2 id="rfp-rfi-and-rfq-management">RFP, RFI, and RFQ Management</h2>
+<h3 id="request-for-information-rfi">Request for Information (RFI)</h3>
+<p><strong>Purpose:</strong> - Gather information about potential solutions - Understand market capabilities - Qualify vendors and solutions - Inform future RFP development</p>
+<p><strong>Response Strategy:</strong> - <strong>Comprehensive Information</strong>: Provide detailed capability overview - <strong>Differentiation</strong>: Highlight unique strengths and capabilities - <strong>References</strong>: Include relevant case studies and references - <strong>Thought Leadership</strong>: Demonstrate industry expertise</p>
+<p><strong>Key Sections:</strong> - <strong>Company Overview</strong>: Background and capabilities - <strong>Technical Capabilities</strong>: Technology expertise and experience - <strong>Industry Experience</strong>: Relevant project experience - <strong>Team Qualifications</strong>: Key personnel and their expertise - <strong>References</strong>: Client testimonials and case studies</p>
+<h3 id="request-for-proposal-rfp">Request for Proposal (RFP)</h3>
+<p><strong>Purpose:</strong> - Solicit detailed proposals for specific solutions - Compare vendor approaches and capabilities - Evaluate technical and commercial aspects - Make informed vendor selection</p>
+<p><strong>Response Strategy:</strong> - <strong>Compliance</strong>: Address all RFP requirements - <strong>Differentiation</strong>: Highlight competitive advantages - <strong>Value Proposition</strong>: Demonstrate business value - <strong>Risk Mitigation</strong>: Address potential concerns</p>
+<p><strong>Key Sections:</strong> - <strong>Executive Summary</strong>: High-level proposal overview - <strong>Technical Solution</strong>: Detailed technical approach - <strong>Implementation Plan</strong>: Project timeline and methodology - <strong>Commercial Terms</strong>: Pricing and commercial terms - <strong>Risk Management</strong>: Risk identification and mitigation - <strong>References</strong>: Relevant client references</p>
+<h3 id="request-for-quotation-rfq">Request for Quotation (RFQ)</h3>
+<p><strong>Purpose:</strong> - Obtain pricing for specific products or services - Compare vendor pricing and terms - Make procurement decisions - Execute commercial agreements</p>
+<p><strong>Response Strategy:</strong> - <strong>Competitive Pricing</strong>: Offer competitive rates - <strong>Value Packaging</strong>: Bundle services for maximum value - <strong>Terms Optimization</strong>: Favorable commercial terms - <strong>Quick Response</strong>: Fast turnaround time</p>
+<p><strong>Key Sections:</strong> - <strong>Pricing Schedule</strong>: Detailed pricing breakdown - <strong>Terms and Conditions</strong>: Commercial terms - <strong>Delivery Schedule</strong>: Timeline and milestones - <strong>Support and Maintenance</strong>: Ongoing service terms - <strong>Warranties</strong>: Product and service warranties</p>
+<h2 id="high-level-design-and-wbs">High-Level Design and WBS</h2>
+<h3 id="high-level-design-hld">High-Level Design (HLD)</h3>
+<p><strong>Purpose:</strong> - Provide architectural overview - Define system components and relationships - Establish technical approach - Guide detailed design phase</p>
+<p><strong>Key Elements:</strong> - <strong>System Architecture</strong>: Overall system structure - <strong>Component Design</strong>: Key system components - <strong>Integration Architecture</strong>: System integration approach - <strong>Technology Stack</strong>: Recommended technologies - <strong>Deployment Architecture</strong>: Infrastructure and deployment</p>
+<p><strong>HLD Template:</strong></p>
+<pre><code>1. Executive Summary
+2. System Overview
+3. Architecture Principles
+4. System Components
+5. Integration Points
+6. Technology Stack
+7. Deployment Model
+8. Security Architecture
+9. Performance Considerations
+10. Risk Assessment</code></pre>
+<h3 id="work-breakdown-structure-wbs">Work Breakdown Structure (WBS)</h3>
+<p><strong>Purpose:</strong> - Decompose project into manageable tasks - Define project scope and deliverables - Estimate effort and duration - Assign responsibilities and resources</p>
+<p><strong>WBS Levels:</strong> - <strong>Level 1</strong>: Project phases - <strong>Level 2</strong>: Major deliverables - <strong>Level 3</strong>: Work packages - <strong>Level 4</strong>: Individual tasks</p>
+<p><strong>WBS Template:</strong></p>
+<pre><code>1. Project Initiation
+   1.1 Project Setup
+   1.2 Team Assembly
+   1.3 Environment Setup
+
+2. Analysis and Design
+   2.1 Requirements Analysis
+   2.2 System Design
+   2.3 Technical Specifications
+
+3. Development
+   3.1 Core Development
+   3.2 Integration Development
+   3.3 Testing Development
+
+4. Testing
+   4.1 Unit Testing
+   4.2 Integration Testing
+   4.3 System Testing
+
+5. Deployment
+   5.1 Environment Preparation
+   5.2 System Deployment
+   5.3 Go-Live Support</code></pre>
+<h2 id="resource-planning">Resource Planning</h2>
+<h3 id="team-structure">Team Structure</h3>
+<p><strong>Core Team Roles:</strong> - <strong>Solution Architect</strong>: Technical leadership and design - <strong>Project Manager</strong>: Project coordination and delivery - <strong>Technical Leads</strong>: Domain-specific technical leadership - <strong>Developers</strong>: Implementation team - <strong>Testers</strong>: Quality assurance team - <strong>DevOps Engineers</strong>: Infrastructure and deployment</p>
+<p><strong>Extended Team:</strong> - <strong>Business Analysts</strong>: Requirements and business analysis - <strong>UX/UI Designers</strong>: User experience and interface design - <strong>Data Architects</strong>: Data modeling and architecture - <strong>Security Architects</strong>: Security design and implementation - <strong>Infrastructure Architects</strong>: Infrastructure design and deployment</p>
+<h3 id="skill-requirements">Skill Requirements</h3>
+<p><strong>Technical Skills:</strong> - <strong>Programming Languages</strong>: Relevant technology stack - <strong>Frameworks and Libraries</strong>: Modern development frameworks - <strong>Databases</strong>: Database design and optimization - <strong>Cloud Platforms</strong>: Cloud architecture and services - <strong>Integration</strong>: System integration and APIs - <strong>Security</strong>: Security best practices and implementation</p>
+<p><strong>Soft Skills:</strong> - <strong>Communication</strong>: Client and team communication - <strong>Problem Solving</strong>: Analytical and creative thinking - <strong>Leadership</strong>: Team leadership and mentoring - <strong>Collaboration</strong>: Cross-functional teamwork - <strong>Adaptability</strong>: Flexibility and learning agility - <strong>Client Management</strong>: Client relationship management</p>
+<h3 id="resource-allocation">Resource Allocation</h3>
+<p><strong>Allocation Strategies:</strong> - <strong>Dedicated Resources</strong>: Full-time team members - <strong>Shared Resources</strong>: Part-time team members - <strong>External Resources</strong>: Contractors and consultants - <strong>Offshore Resources</strong>: Remote team members</p>
+<p><strong>Resource Planning Considerations:</strong> - <strong>Availability</strong>: Team member availability and commitments - <strong>Skills</strong>: Required skills and experience levels - <strong>Cost</strong>: Resource costs and budget constraints - <strong>Timeline</strong>: Project timeline and resource requirements - <strong>Risk</strong>: Resource risks and mitigation strategies</p>
+<h2 id="pricing-models">Pricing Models</h2>
+<h3 id="fixed-price">Fixed Price</h3>
+<p><strong>Characteristics:</strong> - <strong>Fixed Cost</strong>: Agreed price regardless of effort - <strong>Scope Defined</strong>: Clear scope and deliverables - <strong>Risk Transfer</strong>: Vendor assumes cost risk - <strong>Payment Terms</strong>: Milestone-based payments</p>
+<p><strong>Benefits:</strong> - <strong>Budget Certainty</strong>: Client knows exact cost - <strong>Scope Control</strong>: Clear scope boundaries - <strong>Risk Management</strong>: Vendor manages cost risk - <strong>Simple Contract</strong>: Straightforward agreement</p>
+<p><strong>Drawbacks:</strong> - <strong>Scope Creep</strong>: Changes require contract modifications - <strong>Risk Premium</strong>: Higher price to cover risk - <strong>Limited Flexibility</strong>: Difficult to accommodate changes - <strong>Quality Risk</strong>: May compromise quality for cost</p>
+<h3 id="time-and-materials-tm">Time and Materials (T&amp;M)</h3>
+<p><strong>Characteristics:</strong> - <strong>Variable Cost</strong>: Cost based on actual effort - <strong>Flexible Scope</strong>: Scope can evolve - <strong>Shared Risk</strong>: Both parties share risk - <strong>Regular Billing</strong>: Periodic invoicing</p>
+<p><strong>Benefits:</strong> - <strong>Flexibility</strong>: Easy to accommodate changes - <strong>Transparency</strong>: Clear visibility into effort - <strong>Quality Focus</strong>: Focus on quality over cost - <strong>Adaptability</strong>: Can adjust approach as needed</p>
+<p><strong>Drawbacks:</strong> - <strong>Cost Uncertainty</strong>: Final cost unknown - <strong>Scope Creep</strong>: Risk of uncontrolled scope growth - <strong>Budget Risk</strong>: Client assumes cost risk - <strong>Management Overhead</strong>: Requires active management</p>
+<h3 id="hybrid-models">Hybrid Models</h3>
+<p><strong>Fixed Price + T&amp;M:</strong> - <strong>Core Scope</strong>: Fixed price for defined scope - <strong>Additional Work</strong>: T&amp;M for changes and additions - <strong>Risk Sharing</strong>: Balanced risk allocation - <strong>Flexibility</strong>: Accommodates scope changes</p>
+<p><strong>Outcome-Based Pricing:</strong> - <strong>Performance Metrics</strong>: Payment based on outcomes - <strong>Risk Sharing</strong>: Both parties share risk - <strong>Value Focus</strong>: Focus on business value - <strong>Innovation</strong>: Encourages innovative solutions</p>
+<h3 id="value-based-pricing">Value-Based Pricing</h3>
+<p><strong>Characteristics:</strong> - <strong>Business Value</strong>: Price based on business value - <strong>ROI Focus</strong>: Return on investment consideration - <strong>Outcome-Based</strong>: Payment tied to outcomes - <strong>Partnership</strong>: Long-term partnership approach</p>
+<p><strong>Benefits:</strong> - <strong>Value Alignment</strong>: Aligns with business objectives - <strong>Innovation</strong>: Encourages innovative solutions - <strong>Partnership</strong>: Builds long-term relationships - <strong>Competitive Advantage</strong>: Differentiates from competitors</p>
+<h2 id="contracts-and-legal-considerations">Contracts and Legal Considerations</h2>
+<h3 id="contract-types">Contract Types</h3>
+<p><strong>Master Service Agreement (MSA):</strong> - <strong>Framework Agreement</strong>: Establishes terms for future work - <strong>Standard Terms</strong>: Common terms and conditions - <strong>Work Orders</strong>: Specific project agreements - <strong>Long-term Relationship</strong>: Ongoing business relationship</p>
+<p><strong>Statement of Work (SOW):</strong> - <strong>Project Specific</strong>: Details for specific project - <strong>Scope Definition</strong>: Clear scope and deliverables - <strong>Timeline</strong>: Project timeline and milestones - <strong>Terms</strong>: Project-specific terms and conditions</p>
+<p><strong>Service Level Agreement (SLA):</strong> - <strong>Performance Standards</strong>: Defined performance metrics - <strong>Service Levels</strong>: Expected service levels - <strong>Penalties</strong>: Consequences for non-performance - <strong>Monitoring</strong>: Performance monitoring and reporting</p>
+<h3 id="key-contract-terms">Key Contract Terms</h3>
+<p><strong>Intellectual Property:</strong> - <strong>Ownership</strong>: Who owns developed IP - <strong>Licensing</strong>: License terms for existing IP - <strong>Confidentiality</strong>: Protection of confidential information - <strong>Work Product</strong>: Ownership of work products</p>
+<p><strong>Liability and Indemnification:</strong> - <strong>Liability Limits</strong>: Maximum liability exposure - <strong>Indemnification</strong>: Protection against third-party claims - <strong>Insurance</strong>: Required insurance coverage - <strong>Force Majeure</strong>: Protection against unforeseen events</p>
+<p><strong>Payment Terms:</strong> - <strong>Payment Schedule</strong>: When payments are due - <strong>Payment Methods</strong>: How payments are made - <strong>Late Payment</strong>: Consequences of late payment - <strong>Currency</strong>: Payment currency and exchange rates</p>
+<p><strong>Termination:</strong> - <strong>Termination Rights</strong>: When either party can terminate - <strong>Notice Period</strong>: Required notice for termination - <strong>Termination Fees</strong>: Costs associated with termination - <strong>Transition</strong>: Transition of work and knowledge</p>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="understand-the-client">1. Understand the Client</h3>
+<p><strong>Business Context:</strong> - <strong>Industry</strong>: Understand industry dynamics and challenges - <strong>Business Model</strong>: How the client makes money - <strong>Competitive Position</strong>: Market position and competitive advantages - <strong>Strategic Goals</strong>: Long-term business objectives</p>
+<p><strong>Technical Context:</strong> - <strong>Current Systems</strong>: Existing technology landscape - <strong>Technical Constraints</strong>: Technology limitations and requirements - <strong>Integration Needs</strong>: System integration requirements - <strong>Performance Requirements</strong>: Technical performance expectations</p>
+<h3 id="build-credibility">2. Build Credibility</h3>
+<p><strong>Technical Expertise:</strong> - <strong>Deep Knowledge</strong>: Demonstrate deep technical knowledge - <strong>Industry Experience</strong>: Show relevant industry experience - <strong>Thought Leadership</strong>: Share insights and best practices - <strong>Innovation</strong>: Propose innovative solutions</p>
+<p><strong>Client References:</strong> - <strong>Case Studies</strong>: Detailed project case studies - <strong>Client Testimonials</strong>: Client recommendations and feedback - <strong>Reference Calls</strong>: Direct client references - <strong>Success Stories</strong>: Quantified success metrics</p>
+<h3 id="manage-expectations">3. Manage Expectations</h3>
+<p><strong>Realistic Proposals:</strong> - <strong>Honest Assessment</strong>: Realistic timeline and effort estimates - <strong>Risk Communication</strong>: Clear communication of risks and challenges - <strong>Scope Definition</strong>: Clear scope boundaries and assumptions - <strong>Change Management</strong>: Process for handling scope changes</p>
+<p><strong>Stakeholder Alignment:</strong> - <strong>Multiple Stakeholders</strong>: Engage all relevant stakeholders - <strong>Consensus Building</strong>: Build consensus on approach and expectations - <strong>Regular Communication</strong>: Maintain regular communication throughout - <strong>Expectation Management</strong>: Continuously manage and adjust expectations</p>
+<h3 id="differentiate-from-competition">4. Differentiate from Competition</h3>
+<p><strong>Unique Value Proposition:</strong> - <strong>Technical Advantages</strong>: Superior technical approach - <strong>Industry Expertise</strong>: Deep industry knowledge and experience - <strong>Innovation</strong>: Innovative solutions and approaches - <strong>Partnership</strong>: Long-term partnership approach</p>
+<p><strong>Competitive Analysis:</strong> - <strong>Competitor Strengths</strong>: Understand competitor advantages - <strong>Competitor Weaknesses</strong>: Identify competitor limitations - <strong>Differentiation</strong>: Highlight unique advantages - <strong>Positioning</strong>: Position against competition</p>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<h3 id="over-promising">1. Over-Promising</h3>
+<p><strong>Symptoms:</strong> - Unrealistic timelines and budgets - Promising features not in scope - Underestimating complexity - Ignoring technical constraints</p>
+<p><strong>Solutions:</strong> - Honest assessment of capabilities - Realistic timeline and budget estimates - Clear scope definition - Risk communication and mitigation</p>
+<h3 id="under-scoping">2. Under-Scoping</h3>
+<p><strong>Symptoms:</strong> - Missing critical requirements - Incomplete technical specifications - Unclear deliverables - Missing integration requirements</p>
+<p><strong>Solutions:</strong> - Comprehensive requirements gathering - Detailed technical analysis - Clear deliverable definition - Stakeholder validation</p>
+<h3 id="poor-communication">3. Poor Communication</h3>
+<p><strong>Symptoms:</strong> - Unclear technical explanations - Misaligned expectations - Lack of stakeholder engagement - Poor proposal presentation</p>
+<p><strong>Solutions:</strong> - Clear and concise communication - Regular stakeholder engagement - Professional proposal presentation - Effective technical demonstrations</p>
+<h3 id="ignoring-commercial-aspects">4. Ignoring Commercial Aspects</h3>
+<p><strong>Symptoms:</strong> - Focus only on technical aspects - Ignoring pricing and commercial terms - Poor contract negotiation - Lack of commercial awareness</p>
+<p><strong>Solutions:</strong> - Balance technical and commercial aspects - Understand pricing and commercial terms - Effective contract negotiation - Commercial awareness and training</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Presales architecture is a critical discipline that requires balancing technical excellence with commercial acumen. Success depends on understanding client needs, designing compelling solutions, and effectively communicating value propositions. By following best practices, managing expectations, and avoiding common pitfalls, architects can significantly contribute to winning proposals and successful project delivery.</p>
+<p>Remember that presales architecture is about building confidence through technical credibility while managing risks and expectations. It’s where technical vision meets commercial reality, and success requires both technical expertise and business acumen.</p>
+<hr />
+<h2 id="references">References</h2>
+<ul>
+<li>“The Art of the Start” by Guy Kawasaki</li>
+<li>“Crossing the Chasm” by Geoffrey Moore</li>
+<li>“Solution Selling” by Michael Bosworth</li>
+<li>“SPIN Selling” by Neil Rackham</li>
+<li>“The Challenger Sale” by Matthew Dixon and Brent Adamson</li>
+<li>“Presales Architecture” by various industry practitioners</li>
+<li>“Technical Sales” by various industry experts</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/01-fundamentos/presales-architecture.html">Marcar como leída</button><div class="paginacion"><a href="estimation-techniques.html"><span class="et">← Anterior</span>Estimation Techniques</a><a class="sig" href="architecture-modeling.html"><span class="et">Siguiente →</span>Architecture Modeling</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

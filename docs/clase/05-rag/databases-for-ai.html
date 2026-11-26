@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Databases for AI · M05 RAG y gestión del conocimiento</title>
+<meta name="description" content="Compare relational databases, vector stores, feature stores, and metadata catalogs in AI systems">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Databases for AI · M05 RAG y gestión del conocimiento">
+<meta property="og:description" content="Compare relational databases, vector stores, feature stores, and metadata catalogs in AI systems">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/05-rag/databases-for-ai.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#tldr">TL;DR</a></li><li class="h2"><a href="#quickstart-do-this-now">Quickstart (Do this now)</a></li><li class="h2"><a href="#the-idea-slightly-deeper">The Idea (Slightly deeper)</a></li><li class="h2"><a href="#diagram">Diagram</a></li><li class="h2"><a href="#key-concepts">Key Concepts</a></li><li class="h2"><a href="#database-performance-cost-comparison">Database Performance &amp;amp; Cost Comparison</a></li><li class="h3"><a href="#relational-databases">Relational Databases</a></li><li class="h3"><a href="#vector-stores">Vector Stores</a></li><li class="h3"><a href="#feature-stores">Feature Stores</a></li><li class="h3"><a href="#metadata-catalogs">Metadata Catalogs</a></li><li class="h2"><a href="#decision-tree-which-database-for-ai">Decision Tree: Which Database for AI?</a></li><li class="h2"><a href="#when-to-use-this">When to Use This</a></li><li class="h2"><a href="#real-world-examples">Real-World Examples</a></li><li class="h2"><a href="#implementation-checklist">Implementation Checklist</a></li><li class="h3"><a href="#phase-1-foundation">Phase 1: Foundation</a></li><li class="h3"><a href="#phase-2-vector-search">Phase 2: Vector Search</a></li><li class="h3"><a href="#phase-3-feature-management">Phase 3: Feature Management</a></li><li class="h3"><a href="#phase-4-metadata-governance">Phase 4: Metadata &amp;amp; Governance</a></li><li class="h2"><a href="#common-pitfalls">Common Pitfalls</a></li><li class="h2"><a href="#deep-dives-why-its-awesome">Deep Dives &amp;amp; “Why it’s awesome”</a></li><li class="h3"><a href="#relational-databases-1">Relational Databases</a></li><li class="h3"><a href="#vector-stores-1">Vector Stores</a></li><li class="h3"><a href="#feature-stores-1">Feature Stores</a></li><li class="h3"><a href="#metadata-governance">Metadata &amp;amp; Governance</a></li><li class="h3"><a href="#database-comparison-tools">Database Comparison Tools</a></li><li class="h2"><a href="#next-steps">Next Steps</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M05 RAG y gestión del conocimiento</a><span>/</span><span>Databases for AI</span></div><p class="tipo-contenido">lectura original</p><h1 id="databases-for-ai">Databases for AI</h1>
+<blockquote>
+<p>Choose the right database technology for each part of your AI stack.</p>
+</blockquote>
+<figure>
+<img src="../../img/db-for-ai.png" alt="databases for ai" />
+<figcaption aria-hidden="true">databases for ai</figcaption>
+</figure>
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li><strong>Relational databases</strong> store structured records and transactional data (ACID compliance, 1-10ms queries).</li>
+<li><strong>Vector stores</strong> index embeddings for similarity search (50-200ms for 1M+ vectors).</li>
+<li><strong>Feature stores</strong> manage versioned ML features for training and serving (10-100ms feature retrieval).</li>
+<li><strong>Metadata catalogs</strong> track datasets, models, and lineage (enables data governance and compliance).</li>
+</ul>
+<h2 id="quickstart-do-this-now">Quickstart (Do this now)</h2>
+<ol type="1">
+<li>Start with a relational database for source-of-truth business data.</li>
+<li>Generate embeddings and load them into a vector store for semantic search.</li>
+<li>Use a feature store to share validated features between training and inference.</li>
+<li>Register datasets and models in a metadata catalog for discoverability.</li>
+</ol>
+<h2 id="the-idea-slightly-deeper">The Idea (Slightly deeper)</h2>
+<p>Traditional applications rely on relational databases for consistent transactions and reporting. AI systems add new storage needs: - <strong>Vector stores</strong> power RAG and recommendation systems by searching high-dimensional embeddings. - <strong>Feature stores</strong> provide a central hub for engineered features, ensuring training/serving consistency. - <strong>Metadata catalogs</strong> document datasets, models, and experiments so teams can trace lineage and reuse assets. These components complement relational systems rather than replace them.</p>
+<h2 id="diagram">Diagram</h2>
+<figure>
+<img src="../../img/diagrams/databases-for-ai.svg" alt="Databases for AI Diagram" />
+<figcaption aria-hidden="true">Databases for AI Diagram</figcaption>
+</figure>
+<h2 id="key-concepts">Key Concepts</h2>
+<ul>
+<li><strong>ACID vs. Similarity</strong>: relational DBs guarantee transactions; vector stores focus on nearest neighbor search.</li>
+<li><strong>Offline vs. Online Features</strong>: feature stores separate batch-generated features from low-latency serving layers.</li>
+<li><strong>Lineage Tracking</strong>: metadata catalogs record where data comes from and how models were built.</li>
+</ul>
+<h2 id="database-performance-cost-comparison">Database Performance &amp; Cost Comparison</h2>
+<h3 id="relational-databases">Relational Databases</h3>
+<table>
+<thead>
+<tr>
+<th>Database</th>
+<th>Query Latency</th>
+<th>Throughput</th>
+<th>Cost/Month</th>
+<th>Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PostgreSQL</td>
+<td>1-5ms</td>
+<td>10K-100K QPS</td>
+<td>$50-500</td>
+<td>General purpose, ACID</td>
+</tr>
+<tr>
+<td>MySQL</td>
+<td>1-3ms</td>
+<td>20K-200K QPS</td>
+<td>$30-300</td>
+<td>High throughput</td>
+</tr>
+<tr>
+<td>SQLite</td>
+<td>0.1-1ms</td>
+<td>1K-10K QPS</td>
+<td>$0</td>
+<td>Development, embedded</td>
+</tr>
+<tr>
+<td>CockroachDB</td>
+<td>2-10ms</td>
+<td>5K-50K QPS</td>
+<td>$100-1000</td>
+<td>Distributed, global</td>
+</tr>
+</tbody>
+</table>
+<h3 id="vector-stores">Vector Stores</h3>
+<table>
+<thead>
+<tr>
+<th>Database</th>
+<th>Query Latency</th>
+<th>Vectors Supported</th>
+<th>Cost/Month</th>
+<th>Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pinecone</td>
+<td>50-100ms</td>
+<td>1M-1B+</td>
+<td>$70-700</td>
+<td>Managed, scalable</td>
+</tr>
+<tr>
+<td>Weaviate</td>
+<td>20-80ms</td>
+<td>1M-100M</td>
+<td>$0-500</td>
+<td>Open source, flexible</td>
+</tr>
+<tr>
+<td>Chroma</td>
+<td>10-50ms</td>
+<td>1K-10M</td>
+<td>$0-100</td>
+<td>Development, simple</td>
+</tr>
+<tr>
+<td>Qdrant</td>
+<td>30-100ms</td>
+<td>1M-1B+</td>
+<td>$0-300</td>
+<td>Self-hosted, fast</td>
+</tr>
+</tbody>
+</table>
+<h3 id="feature-stores">Feature Stores</h3>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Feature Retrieval</th>
+<th>Throughput</th>
+<th>Cost/Month</th>
+<th>Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feast</td>
+<td>10-50ms</td>
+<td>1K-10K QPS</td>
+<td>$0-200</td>
+<td>Open source, flexible</td>
+</tr>
+<tr>
+<td>Tecton</td>
+<td>5-20ms</td>
+<td>10K-100K QPS</td>
+<td>$500-5000</td>
+<td>Enterprise, managed</td>
+</tr>
+<tr>
+<td>Hopsworks</td>
+<td>20-100ms</td>
+<td>1K-5K QPS</td>
+<td>$200-2000</td>
+<td>Full ML platform</td>
+</tr>
+<tr>
+<td>AWS Feature Store</td>
+<td>10-30ms</td>
+<td>5K-50K QPS</td>
+<td>$100-1000</td>
+<td>AWS ecosystem</td>
+</tr>
+</tbody>
+</table>
+<h3 id="metadata-catalogs">Metadata Catalogs</h3>
+<table style="width:99%;">
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 28%" />
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Search Latency</th>
+<th>Storage</th>
+<th>Cost/Month</th>
+<th>Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MLflow</td>
+<td>100-500ms</td>
+<td>1GB-1TB</td>
+<td>$0-100</td>
+<td>Model tracking</td>
+</tr>
+<tr>
+<td>DataHub</td>
+<td>200-1000ms</td>
+<td>10GB-10TB</td>
+<td>$0-500</td>
+<td>Data lineage</td>
+</tr>
+<tr>
+<td>Apache Atlas</td>
+<td>500-2000ms</td>
+<td>100GB-100TB</td>
+<td>$0-1000</td>
+<td>Enterprise governance</td>
+</tr>
+<tr>
+<td>AWS Glue</td>
+<td>100-300ms</td>
+<td>1TB-100TB</td>
+<td>$200-2000</td>
+<td>AWS ecosystem</td>
+</tr>
+</tbody>
+</table>
+<h2 id="decision-tree-which-database-for-ai">Decision Tree: Which Database for AI?</h2>
+<pre><code>Start: Need to store data for AI system
+│
+├─ What type of data?
+│  ├─ Structured records → Relational DB (PostgreSQL, MySQL)
+│  ├─ Embeddings/vectors → Vector Store (Pinecone, Weaviate)
+│  ├─ ML features → Feature Store (Feast, Tecton)
+│  └─ Metadata/lineage → Metadata Catalog (MLflow, DataHub)
+│
+├─ What&#39;s your scale?
+│  ├─ &lt; 1M records → SQLite, Chroma (simple)
+│  ├─ 1M-100M records → PostgreSQL, Weaviate (balanced)
+│  └─ &gt; 100M records → CockroachDB, Pinecone (distributed)
+│
+├─ What&#39;s your latency requirement?
+│  ├─ &lt; 10ms → Relational DB or Feature Store
+│  ├─ 10-100ms → Vector Store or managed services
+│  └─ &gt; 100ms → Metadata Catalog (batch processing)
+│
+└─ What&#39;s your budget?
+   ├─ &lt; $100/month → Open source (PostgreSQL, Feast, MLflow)
+   ├─ $100-1000/month → Managed services (Pinecone, Tecton)
+   └─ &gt; $1000/month → Enterprise platforms (AWS, enterprise features)</code></pre>
+<h2 id="when-to-use-this">When to Use This</h2>
+<ul>
+<li><strong>Relational DBs</strong>: Transactional data, user records, business logic, ACID compliance needed</li>
+<li><strong>Vector Stores</strong>: Semantic search, RAG systems, recommendation engines, similarity matching</li>
+<li><strong>Feature Stores</strong>: ML training/serving consistency, feature sharing across teams</li>
+<li><strong>Metadata Catalogs</strong>: Data governance, model tracking, compliance, lineage requirements</li>
+</ul>
+<h2 id="real-world-examples">Real-World Examples</h2>
+<ul>
+<li><strong>PostgreSQL</strong>: Reliable relational database with JSON and vector extensions → <a href="https://www.postgresql.org/">PostgreSQL</a></li>
+<li><strong>Pinecone</strong>: Managed vector database for semantic search → <a href="https://www.pinecone.io/">Pinecone</a></li>
+<li><strong>Feast</strong>: Open-source feature store → <a href="https://feast.dev/">Feast</a></li>
+<li><strong>MLflow Model Registry</strong>: Metadata catalog for model tracking → <a href="https://mlflow.org/">MLflow</a></li>
+</ul>
+<h2 id="implementation-checklist">Implementation Checklist</h2>
+<h3 id="phase-1-foundation">Phase 1: Foundation</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>Relational Database Setup</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox" />Choose database (PostgreSQL for most cases)</label></li>
+<li><label><input type="checkbox" />Design schema for business data</label></li>
+<li><label><input type="checkbox" />Set up connection pooling</label></li>
+<li><label><input type="checkbox" />Configure backups and monitoring</label></li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>Basic Data Pipeline</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox" />Set up data ingestion from sources</label></li>
+<li><label><input type="checkbox" />Implement data validation and cleaning</label></li>
+<li><label><input type="checkbox" />Create data quality checks</label></li>
+<li><label><input type="checkbox" />Document data schemas</label></li>
+</ul></li>
+</ul>
+<h3 id="phase-2-vector-search">Phase 2: Vector Search</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>Vector Store Implementation</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox" />Choose vector database (Pinecone for managed, Weaviate for open source)</label></li>
+<li><label><input type="checkbox" />Generate embeddings for existing data</label></li>
+<li><label><input type="checkbox" />Set up vector indexing and search</label></li>
+<li><label><input type="checkbox" />Implement similarity search APIs</label></li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>RAG Integration</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox" />Connect vector store to LLM</label></li>
+<li><label><input type="checkbox" />Implement retrieval and generation pipeline</label></li>
+<li><label><input type="checkbox" />Add metadata filtering</label></li>
+<li><label><input type="checkbox" />Test search quality and performance</label></li>
+</ul></li>
+</ul>
+<h3 id="phase-3-feature-management">Phase 3: Feature Management</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>Feature Store Setup</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox" />Choose feature store (Feast for open source, Tecton for enterprise)</label></li>
+<li><label><input type="checkbox" />Define feature schemas and transformations</label></li>
+<li><label><input type="checkbox" />Set up offline feature computation</label></li>
+<li><label><input type="checkbox" />Implement online feature serving</label></li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>ML Pipeline Integration</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox" />Connect features to training pipelines</label></li>
+<li><label><input type="checkbox" />Implement feature validation</label></li>
+<li><label><input type="checkbox" />Set up feature monitoring</label></li>
+<li><label><input type="checkbox" />Add feature versioning</label></li>
+</ul></li>
+</ul>
+<h3 id="phase-4-metadata-governance">Phase 4: Metadata &amp; Governance</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>Metadata Catalog</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox" />Choose catalog (MLflow for models, DataHub for data)</label></li>
+<li><label><input type="checkbox" />Set up data lineage tracking</label></li>
+<li><label><input type="checkbox" />Implement model registry</label></li>
+<li><label><input type="checkbox" />Add experiment tracking</label></li>
+</ul></li>
+<li><label><input type="checkbox" /><strong>Data Governance</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox" />Set up access controls</label></li>
+<li><label><input type="checkbox" />Implement data quality monitoring</label></li>
+<li><label><input type="checkbox" />Add compliance reporting</label></li>
+<li><label><input type="checkbox" />Create data documentation</label></li>
+</ul></li>
+</ul>
+<h2 id="common-pitfalls">Common Pitfalls</h2>
+<ul>
+<li><strong>Embedding drift</strong>: forgetting to reindex vector stores when models change</li>
+<li><strong>Feature skew</strong>: training and serving pipelines calculate features differently</li>
+<li><strong>Untracked experiments</strong>: losing lineage by skipping metadata catalogs</li>
+<li><strong>Over-engineering</strong>: using complex databases when simple ones suffice</li>
+<li><strong>No monitoring</strong>: missing performance issues and data quality problems</li>
+</ul>
+<h2 id="deep-dives-why-its-awesome">Deep Dives &amp; “Why it’s awesome”</h2>
+<h3 id="relational-databases-1">Relational Databases</h3>
+<ul>
+<li><strong><a href="https://github.com/pgvector/pgvector">PostgreSQL pgvector</a></strong> - Add vector search capabilities to PostgreSQL</li>
+<li><strong><a href="https://dev.mysql.com/doc/refman/8.0/en/optimization.html">MySQL Performance Tuning</a></strong> - Official MySQL optimization guide</li>
+<li><strong><a href="https://www.cockroachlabs.com/docs/stable/architecture/overview.html">CockroachDB Architecture</a></strong> - Distributed SQL database design</li>
+</ul>
+<h3 id="vector-stores-1">Vector Stores</h3>
+<ul>
+<li><strong><a href="https://docs.pinecone.io/">Pinecone Documentation</a></strong> - Managed vector database with automatic scaling</li>
+<li><strong><a href="https://weaviate.io/developers/weaviate/current/vector-db/vector-search.html">Weaviate Vector Search Guide</a></strong> - Open-source vector database implementation</li>
+<li><strong><a href="https://qdrant.tech/documentation/guides/performance/">Qdrant Performance Guide</a></strong> - High-performance vector search optimization</li>
+</ul>
+<h3 id="feature-stores-1">Feature Stores</h3>
+<ul>
+<li><strong><a href="https://docs.feast.dev/concepts/architecture/">Feast Architecture</a></strong> - How feature stores manage offline and online data</li>
+<li><strong><a href="https://docs.tecton.ai/">Tecton Feature Store</a></strong> - Enterprise-grade feature platform</li>
+<li><strong><a href="https://docs.hopsworks.ai/feature-store/">Hopsworks Feature Store</a></strong> - Full ML platform with feature management</li>
+</ul>
+<h3 id="metadata-governance">Metadata &amp; Governance</h3>
+<ul>
+<li><strong><a href="https://mlflow.org/docs/latest/model-registry.html">MLflow Model Registry</a></strong> - Model versioning and lifecycle management</li>
+<li><strong><a href="https://datahubproject.io/docs/architecture/">DataHub Architecture</a></strong> - LinkedIn’s data discovery and lineage platform</li>
+<li><strong><a href="https://atlas.apache.org/">Apache Atlas Documentation</a></strong> - Enterprise data governance and metadata management</li>
+</ul>
+<h3 id="database-comparison-tools">Database Comparison Tools</h3>
+<ul>
+<li><strong><a href="https://db-engines.com/en/ranking">DB-Engines Ranking</a></strong> - Database popularity and feature comparison</li>
+<li><strong><a href="https://zilliz.com/comparison">Vector Database Comparison</a></strong> - Detailed comparison of vector database options</li>
+<li><strong><a href="https://www.featurestore.org/">Feature Store Comparison</a></strong> - Comprehensive feature store evaluation</li>
+</ul>
+<h2 id="next-steps">Next Steps</h2>
+<ul>
+<li><strong>Learn more</strong>: <a href="vector-stores-and-embeddings.html">Vector Stores &amp; Embeddings</a> - Dig into similarity search.</li>
+<li><strong>Try it</strong>: <a href="https://docs.feast.dev/getting-started/quickstart">Feast Quickstart</a> - Build your first feature repository.</li>
+<li><strong>Connect</strong>: <a href="https://www.openml.org/">OpenML Metadata</a> - Explore community datasets and metadata.</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/05-rag/databases-for-ai.html">Marcar como leída</button><div class="paginacion"><a href="data-lakes-and-marts.html"><span class="et">← Anterior</span>Data Lakes &amp; Marts</a><a class="sig" href="genetic-memory.html"><span class="et">Siguiente →</span>Genetic Memory</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=110; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
