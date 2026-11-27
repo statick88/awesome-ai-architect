@@ -147,6 +147,16 @@ Each page follows a consistent structure:
 - **Common Pitfalls** - What to avoid and how
 - **Next Steps** - Where to learn more
 
+## 🛠️ Desarrollo del sitio del curso
+
+La versión estática se genera desde Markdown y se valida de forma reproducible:
+
+```sh
+make check
+```
+
+Consulta [`CONTRIBUTING.md`](CONTRIBUTING.md) para requisitos y flujo de build y normas de colaboración, y [`SECURITY.md`](SECURITY.md) para reportar vulnerabilidades.
+
 ## 📄 License
 
 This project is licensed under the MIT License—see the [LICENSE](LICENSE) file for details.

@@ -3,3 +3,6 @@
 .cursor/rules/*.mdc
 .claude/
 .DS_Store
+.build/
+__pycache__/
+*.py[cod]

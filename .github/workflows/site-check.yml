@@ -1,0 +1,32 @@
+name: Validate static course site
+
+on:
+  pull_request:
+  push:
+    branches: [main, es-EC]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Pandoc
+        run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends pandoc
+
+      - name: Build and validate the static site
+        run: make check

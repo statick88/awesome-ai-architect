@@ -32,12 +32,17 @@ import plantillas  # noqa: E402
 EXT_IMG = (".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".avif")
 
 avisos = []
+entradas_requeridas_faltantes = []
 AUDIO_POR_LECCION = {}
 AUDIO_DISPONIBLE = set()
 
 
 def aviso(msg):
     avisos.append(msg)
+
+
+def entrada_requerida_faltante(msg):
+    entradas_requeridas_faltantes.append(msg)
 
 
 # --------------------------------------------------------------------------
@@ -139,7 +144,7 @@ def resolver_href(href, logical, mapa_paginas):
         nueva = mapa_paginas[abs_ruta]
         return rel_ruta(nueva, MAPA_PAGINA_ACTUAL) + ("#" + frag if frag else ""), True
     # static files copied verbatim to the site root
-    if abs_ruta in ("LICENSE", "NOAI-ADDENDUM.md"):
+    if abs_ruta in ("LICENSE", "NOAI-ADDENDUM.md", "CONTRIBUTING.md", "SECURITY.md"):
         return rel_ruta(abs_ruta, MAPA_PAGINA_ACTUAL) + ("#" + frag if frag else ""), True
     # images and static files living under the site root (img/...)
     if abs_ruta.startswith("img/") or abs_ruta.lower().endswith(EXT_IMG):
@@ -206,6 +211,8 @@ def argumentos(argv=None):
 
 def main(argv=None):
     global DOCS, AUDIO_POR_LECCION
+    avisos.clear()
+    entradas_requeridas_faltantes.clear()
     args = argumentos(argv)
     DOCS = os.path.abspath(args.output)
     if os.path.exists(DOCS):
@@ -358,7 +365,7 @@ def main(argv=None):
     else:
         aviso("MISSING DIR: img")
 
-    for extra in ("LICENSE", "NOAI-ADDENDUM.md"):
+    for extra in ("LICENSE", "NOAI-ADDENDUM.md", "CONTRIBUTING.md", "SECURITY.md"):
         src = os.path.join(REPO, extra)
         if os.path.isfile(src):
             shutil.copy(src, os.path.join(DOCS, extra))
@@ -372,13 +379,15 @@ def main(argv=None):
                                     "w", encoding="utf-8"), ensure_ascii=False)
 
     # ---- verification ----------------------------------------------------
-    verificar(plan, total)
+    rotos, imgs_faltan = verificar(plan, total)
+    fallar_si_defectos(rotos, imgs_faltan)
 
     print("\n=== warnings: %d ===" % len(avisos))
     for a in avisos[:60]:
         print(" -", a)
     if len(avisos) > 60:
         print(" ... and %d more" % (len(avisos) - 60))
+    fallar_si_faltan_entradas_requeridas(entradas_requeridas_faltantes)
 
 
 def resumen_de(lec):
@@ -655,6 +664,20 @@ def verificar(plan, total):
     return rotos, imgs_faltan
 
 
+def fallar_si_defectos(enlaces_rotos, imagenes_faltantes):
+    """Exit non-zero when the generated site has broken local references."""
+    if enlaces_rotos or imagenes_faltantes:
+        print("validation failed: generated site contains broken local references", file=sys.stderr)
+        raise SystemExit(1)
+
+
+def fallar_si_faltan_entradas_requeridas(entradas_faltantes):
+    """Exit non-zero when a configured publication input is unavailable."""
+    if entradas_faltantes:
+        print("validation failed: generated site has missing configured inputs", file=sys.stderr)
+        raise SystemExit(1)
+
+
 def preparar_audios(lecciones):
     """Package configured lesson audio only for lessons included in this build."""
     global AUDIO_DISPONIBLE
@@ -666,7 +689,7 @@ def preparar_audios(lecciones):
         relativo = audio.get("archivo", "")
         fuente = os.path.abspath(os.path.join(REPO, relativo))
         if not relativo or os.path.commonpath((REPO, fuente)) != REPO or not os.path.isfile(fuente):
-            aviso("OPTIONAL AUDIO NOT FOUND: %s" % relativo)
+            entrada_requerida_faltante("MISSING AUDIO: %s" % relativo)
             continue
         destino_dir = os.path.join(DOCS, "media")
         os.makedirs(destino_dir, exist_ok=True)
