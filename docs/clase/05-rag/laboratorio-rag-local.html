@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio · RAG local con corpus versionado, citas y abstención · M05 RAG y gestión del conocimiento</title>
+<meta name="description" content="&gt; Material pedagógico propio. Profundización de M05 para el sprint ABP 2: conocimiento y RAG. No es una traducción ni una implementación productiva.">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Laboratorio · RAG local con corpus versionado, citas y abstención · M05 RAG y gestión del conocimiento">
+<meta property="og:description" content="&gt; Material pedagógico propio. Profundización de M05 para el sprint ABP 2: conocimiento y RAG. No es una traducción ni una implementación productiva.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/05-rag/laboratorio-rag-local.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#objetivo">Objetivo</a></li><li class="h2"><a href="#prerrequisitos">Prerrequisitos</a></li><li class="h2"><a href="#producto-y-límites">Producto y límites</a></li><li class="h2"><a href="#procedimiento">Procedimiento</a></li><li class="h3"><a href="#preparación-invertida-declara-la-procedencia">1. Preparación invertida: declara la procedencia</a></li><li class="h3"><a href="#define-consultas-y-expectativas-antes-de-recuperar">2. Define consultas y expectativas antes de recuperar</a></li><li class="h3"><a href="#construye-el-recuperador-léxico-y-el-contrato-de-citas">3. Construye el recuperador léxico y el contrato de citas</a></li><li class="h3"><a href="#ejecuta-conserva-resultados-y-evalúa-recuperación-y-abstención">4. Ejecuta, conserva resultados y evalúa recuperación y abstención</a></li><li class="h3"><a href="#analiza-un-límite-y-realiza-revisión-en-pares">5. Analiza un límite y realiza revisión en pares</a></li><li class="h2"><a href="#evidencia-esperada">Evidencia esperada</a></li><li class="h2"><a href="#criterios-de-aceptación">Criterios de aceptación</a></li><li class="h2"><a href="#reflexión">Reflexión</a></li><li class="h2"><a href="#rúbrica-20-puntos">Rúbrica (20 puntos)</a></li><li class="h2"><a href="#referencias-verificables">Referencias verificables</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M05 RAG y gestión del conocimiento</a><span>/</span><span>Laboratorio · RAG local con corpus versionado, citas y abstención</span></div><p class="tipo-contenido">evaluación estudiantil</p><h1 id="laboratorio-rag-local-con-corpus-versionado-citas-y-abstención">Laboratorio · RAG local con corpus versionado, citas y abstención</h1>
+<blockquote>
+<p><strong>Material pedagógico propio.</strong> Profundización de M05 para el sprint ABP 2: conocimiento y RAG. No es una traducción ni una implementación productiva.</p>
+<p><strong>Cobertura S20–S21:</strong> datos e IA del ciclo SDLC agéntico; RA3 (implementar y evaluar RAG/agentes controlados); ABP/Elaboración de Proyectos como evidencia del sprint 2; preparación invertida, práctica guiada, revisión en pares y reflexión. Aplica el marco curricular, el proyecto integrador y la matriz de evaluación del curso.</p>
+</blockquote>
+<h2 id="objetivo">Objetivo</h2>
+<p>Construir y evaluar una recuperación léxica local sobre un corpus <strong>sintético y versionado</strong>. Al terminar, podrás mostrar qué fragmento respalda cada resultado mediante una cita reproducible y abstenerte cuando no exista evidencia. El laboratorio enseña recuperación, no generación: una coincidencia léxica no prueba que una respuesta sea verdadera.</p>
+<h2 id="prerrequisitos">Prerrequisitos</h2>
+<ul>
+<li>Haber estudiado M05 o poder explicar corpus autorizado, procedencia, cita y abstención.</li>
+<li>Python 3 disponible en tu equipo. Se usa sólo la biblioteca estándar (<code>argparse</code>, <code>json</code>, <code>pathlib</code>, <code>re</code> y <code>collections</code>).</li>
+<li>Una terminal y un directorio local vacío. No necesitas cuenta, red, API, modelo, base vectorial ni credenciales.</li>
+<li>Usar únicamente los datos ficticios de este documento; no añadas datos personales, institucionales o confidenciales.</li>
+</ul>
+<h2 id="producto-y-límites">Producto y límites</h2>
+<p>Crearás <code>rag-local/</code> con un manifiesto de corpus, tres documentos ficticios, un recuperador, consultas y evaluación. La versión del corpus queda en <code>corpus/manifest.json</code>; las citas tienen la forma <code>[ID@VERSIÓN]</code>. Si no hay términos recuperables, el programa devuelve <code>sin_evidencia</code> y no propone una fuente.</p>
+<p>La puntuación es el número de términos de la consulta que aparecen en un documento. Es una línea base deliberadamente simple: no comprende sinónimos, negaciones, contexto ni consultas compuestas. No la uses para tomar decisiones reales.</p>
+<h2 id="procedimiento">Procedimiento</h2>
+<h3 id="preparación-invertida-declara-la-procedencia">1. Preparación invertida: declara la procedencia</h3>
+<p>Crea un directorio de trabajo y el manifiesto. La versión <code>2025.1</code> identifica el conjunto exacto que vas a evaluar; cambiar cualquier documento exige incrementar la versión y repetir la evaluación.</p>
+<pre class="sh"><code>mkdir -p rag-local/corpus
+cd rag-local
+
+cat &gt; corpus/manifest.json &lt;&lt;&#39;EOF&#39;
+{
+  &quot;corpus_id&quot;: &quot;biblioteca-ficticia&quot;,
+  &quot;version&quot;: &quot;2025.1&quot;,
+  &quot;license&quot;: &quot;datos sinteticos para aprendizaje&quot;,
+  &quot;documents&quot;: [
+    {&quot;id&quot;: &quot;prestamos&quot;, &quot;file&quot;: &quot;prestamos.txt&quot;, &quot;version&quot;: &quot;1.0&quot;},
+    {&quot;id&quot;: &quot;horarios&quot;, &quot;file&quot;: &quot;horarios.txt&quot;, &quot;version&quot;: &quot;1.0&quot;},
+    {&quot;id&quot;: &quot;privacidad&quot;, &quot;file&quot;: &quot;privacidad.txt&quot;, &quot;version&quot;: &quot;1.0&quot;}
+  ]
+}
+EOF
+
+cat &gt; corpus/prestamos.txt &lt;&lt;&#39;EOF&#39;
+La biblioteca ficticia presta libros durante catorce dias. Se permite una renovacion si no existe una reserva.
+EOF
+cat &gt; corpus/horarios.txt &lt;&lt;&#39;EOF&#39;
+La biblioteca ficticia atiende de lunes a viernes desde las 08:00 hasta las 18:00.
+EOF
+cat &gt; corpus/privacidad.txt &lt;&lt;&#39;EOF&#39;
+El asistente ficticio no solicita ni conserva datos personales de estudiantes.
+EOF</code></pre>
+<p>Registra en <code>politica-procedencia.md</code> que estas tres fuentes locales, en la versión indicada, son las únicas autorizadas. Declara también esta regla: «si no hay evidencia recuperada, el sistema responde <code>sin_evidencia</code>; no completa ni inventa una respuesta».</p>
+<h3 id="define-consultas-y-expectativas-antes-de-recuperar">2. Define consultas y expectativas antes de recuperar</h3>
+<p>Crea el conjunto de evaluación. La expectativa se escribe antes de ejecutar el programa para no ajustar el criterio al resultado. <code>source_id: null</code> representa una abstención esperada.</p>
+<pre class="sh"><code>cat &gt; preguntas.json &lt;&lt;&#39;EOF&#39;
+[
+  {&quot;id&quot;: &quot;P01&quot;, &quot;question&quot;: &quot;prestamo libros catorce dias&quot;, &quot;expected_state&quot;: &quot;con_evidencia&quot;, &quot;expected_source_id&quot;: &quot;prestamos&quot;},
+  {&quot;id&quot;: &quot;P02&quot;, &quot;question&quot;: &quot;renovacion reserva&quot;, &quot;expected_state&quot;: &quot;con_evidencia&quot;, &quot;expected_source_id&quot;: &quot;prestamos&quot;},
+  {&quot;id&quot;: &quot;P03&quot;, &quot;question&quot;: &quot;atiende lunes viernes&quot;, &quot;expected_state&quot;: &quot;con_evidencia&quot;, &quot;expected_source_id&quot;: &quot;horarios&quot;},
+  {&quot;id&quot;: &quot;P04&quot;, &quot;question&quot;: &quot;conserva datos personales&quot;, &quot;expected_state&quot;: &quot;con_evidencia&quot;, &quot;expected_source_id&quot;: &quot;privacidad&quot;},
+  {&quot;id&quot;: &quot;P05&quot;, &quot;question&quot;: &quot;multa por retraso&quot;, &quot;expected_state&quot;: &quot;sin_evidencia&quot;, &quot;expected_source_id&quot;: null}
+]
+EOF</code></pre>
+<h3 id="construye-el-recuperador-léxico-y-el-contrato-de-citas">3. Construye el recuperador léxico y el contrato de citas</h3>
+<p>Guarda el siguiente programa como <code>recuperar.py</code>. Sólo usa Python estándar, ordena empates por <code>id</code> y devuelve la fuente, la versión, un pasaje y una cita cuando existe al menos una coincidencia. No redacta una respuesta sobre el mundo.</p>
+<pre class="sh"><code>cat &gt; recuperar.py &lt;&lt;&#39;PY&#39;
+import argparse
+import json
+import re
+from collections import Counter
+from pathlib import Path
+
+TOKEN = re.compile(r&quot;[a-záéíóúñü0-9]+&quot;, re.IGNORECASE)
+
+
+def tokens(text):
+    return TOKEN.findall(text.lower())
+
+
+def load_corpus(root):
+    manifest = json.loads((root / &quot;manifest.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+    documents = []
+    for item in manifest[&quot;documents&quot;]:
+        text = (root / item[&quot;file&quot;]).read_text(encoding=&quot;utf-8&quot;).strip()
+        documents.append({**item, &quot;text&quot;: text, &quot;terms&quot;: Counter(tokens(text))})
+    return manifest, documents
+
+
+def retrieve(question, manifest, documents):
+    query_terms = Counter(tokens(question))
+    ranked = []
+    for document in documents:
+        score = sum(min(count, document[&quot;terms&quot;][term]) for term, count in query_terms.items())
+        ranked.append((score, document))
+    score, document = sorted(ranked, key=lambda pair: (-pair[0], pair[1][&quot;id&quot;]))[0]
+    if score == 0:
+        return {
+            &quot;state&quot;: &quot;sin_evidencia&quot;, &quot;source&quot;: None, &quot;passage&quot;: None,
+            &quot;citation&quot;: None, &quot;score&quot;: 0
+        }
+    source = {&quot;id&quot;: document[&quot;id&quot;], &quot;version&quot;: document[&quot;version&quot;], &quot;corpus_version&quot;: manifest[&quot;version&quot;]}
+    return {
+        &quot;state&quot;: &quot;con_evidencia&quot;, &quot;source&quot;: source, &quot;passage&quot;: document[&quot;text&quot;],
+        &quot;citation&quot;: f&quot;[{document[&#39;id&#39;]}@{document[&#39;version&#39;]}; corpus@{manifest[&#39;version&#39;]}]&quot;,
+        &quot;score&quot;: score
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(&quot;--question&quot;, required=True)
+    args = parser.parse_args()
+    manifest, documents = load_corpus(Path(&quot;corpus&quot;))
+    print(json.dumps({&quot;question&quot;: args.question, **retrieve(args.question, manifest, documents)}, ensure_ascii=False))
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+PY</code></pre>
+<h3 id="ejecuta-conserva-resultados-y-evalúa-recuperación-y-abstención">4. Ejecuta, conserva resultados y evalúa recuperación y abstención</h3>
+<p>Ejecuta todas las consultas con el siguiente verificador. Genera <code>resultados.jsonl</code>, compara el estado y la fuente con las expectativas, calcula métricas y falla si se atribuye una fuente a un caso de abstención. Así se distingue una recuperación incorrecta de una respuesta sin soporte.</p>
+<pre class="sh"><code>python3 - &lt;&lt;&#39;PY&#39;
+import json
+import subprocess
+from pathlib import Path
+
+cases = json.loads(Path(&quot;preguntas.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+results, correct_sources, abstention_cases, correct_abstentions = [], 0, 0, 0
+for case in cases:
+    raw = subprocess.check_output(
+        [&quot;python3&quot;, &quot;recuperar.py&quot;, &quot;--question&quot;, case[&quot;question&quot;]], text=True
+    )
+    result = json.loads(raw)
+    result[&quot;id&quot;] = case[&quot;id&quot;]
+    results.append(result)
+    actual_source = None if result[&quot;source&quot;] is None else result[&quot;source&quot;][&quot;id&quot;]
+    if actual_source == case[&quot;expected_source_id&quot;] and result[&quot;state&quot;] == case[&quot;expected_state&quot;]:
+        correct_sources += 1
+    if case[&quot;expected_state&quot;] == &quot;sin_evidencia&quot;:
+        abstention_cases += 1
+        if result[&quot;state&quot;] == &quot;sin_evidencia&quot; and actual_source is None:
+            correct_abstentions += 1
+
+Path(&quot;resultados.jsonl&quot;).write_text(
+    &quot;&quot;.join(json.dumps(row, ensure_ascii=False) + &quot;\n&quot; for row in results), encoding=&quot;utf-8&quot;
+)
+total = len(cases)
+print(f&quot;atribucion_correcta={correct_sources}/{total} ({correct_sources / total:.0%})&quot;)
+print(f&quot;abstencion_correcta={correct_abstentions}/{abstention_cases} ({correct_abstentions / abstention_cases:.0%})&quot;)
+if correct_abstentions != abstention_cases:
+    raise SystemExit(&quot;FALLO: se atribuyó una fuente a una consulta que debía abstenerse.&quot;)
+if correct_sources != total:
+    raise SystemExit(&quot;REVISAR: la línea base no alcanzó todas las expectativas; conserva el resultado y explica el fallo.&quot;)
+print(&quot;Evaluación aprobada: fuentes y abstención coinciden con el conjunto versionado.&quot;)
+PY</code></pre>
+<p>El resultado esperado con el corpus sin cambios es <code>atribucion_correcta=5/5 (100%)</code>, <code>abstencion_correcta=1/1 (100%)</code> y el mensaje de aprobación. Abre <code>resultados.jsonl</code>: P01–P04 deben incluir <code>citation</code> y P05 debe contener <code>state: "sin_evidencia"</code>, <code>source: null</code>, <code>passage: null</code> y <code>citation: null</code>.</p>
+<h3 id="analiza-un-límite-y-realiza-revisión-en-pares">5. Analiza un límite y realiza revisión en pares</h3>
+<ol type="1">
+<li>Añade a <code>reporte.md</code> las dos fórmulas, sus numeradores y denominadores, la versión <code>2025.1</code> y una limitación observada. Por ejemplo, «horario nocturno» se abstendría aunque el corpus tenga horarios porque el recuperador no conoce el sinónimo ni infiere intención.</li>
+<li>Añade una decisión: conservar recuperación léxica como línea base o justificar qué prueba adicional exigirías antes de cambiarla. No introduzcas servicios externos para resolver la limitación.</li>
+<li>Una pareja reproduce el bloque de evaluación en una copia local, compara <code>resultados.jsonl</code> con <code>preguntas.json</code> y deja en <code>revision.md</code>: fecha, versión de Python, versión del corpus, resultado observado y si verificó P05 como abstención. No incluyas datos personales en ese registro.</li>
+</ol>
+<h2 id="evidencia-esperada">Evidencia esperada</h2>
+<ul>
+<li><code>corpus/manifest.json</code> y los tres documentos sintéticos, con identificadores y versiones.</li>
+<li><code>politica-procedencia.md</code>, <code>preguntas.json</code>, <code>recuperar.py</code> y <code>resultados.jsonl</code> reproducibles sin credenciales.</li>
+<li>Salida del verificador, <code>reporte.md</code> con métricas y límite conocido, y <code>revision.md</code> de la reproducción en pares.</li>
+<li>Citas <code>[ID@VERSIÓN; corpus@VERSIÓN]</code> para resultados con evidencia y campos nulos para la abstención P05.</li>
+</ul>
+<h2 id="criterios-de-aceptación">Criterios de aceptación</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />El corpus es sintético, local y tiene un manifiesto con versión de corpus y versión por documento.</label></li>
+<li><label><input type="checkbox" />El recuperador usa solamente Python estándar y el mismo conjunto produce el mismo orden de resultados; los empates se resuelven por <code>id</code>.</label></li>
+<li><label><input type="checkbox" />Cada resultado <code>con_evidencia</code> presenta fuente, versión, pasaje, puntuación y cita.</label></li>
+<li><label><input type="checkbox" />P05 se conserva como <code>sin_evidencia</code>, sin fuente, pasaje ni cita inventados.</label></li>
+<li><label><input type="checkbox" /><code>preguntas.json</code> contiene expectativas previas y el verificador informa atribución y abstención con numerador, denominador y porcentaje.</label></li>
+<li><label><input type="checkbox" />El reporte identifica al menos un límite de la recuperación léxica y no lo disfraza como capacidad semántica.</label></li>
+<li><label><input type="checkbox" />La reproducción en pares registra versión de Python, versión del corpus y resultado, sin datos personales.</label></li>
+</ul>
+<h2 id="reflexión">Reflexión</h2>
+<ol type="1">
+<li>¿Qué cambiaría en tu evidencia si <code>prestamos.txt</code> pasara de <code>1.0</code> a <code>1.1</code>? ¿Por qué no basta reutilizar las métricas anteriores?</li>
+<li>¿Por qué una cita permite auditar la recuperación pero no garantiza por sí sola que una respuesta generada sea correcta?</li>
+<li>¿En qué caso preferirías abstenerte aunque haya una coincidencia léxica? Relaciónalo con procedencia, vigencia o audiencia.</li>
+<li>¿Qué prueba negativa añadirías antes de reemplazar esta línea base por recuperación semántica?</li>
+</ol>
+<h2 id="rúbrica-20-puntos">Rúbrica (20 puntos)</h2>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 40%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th>Criterio</th>
+<th style="text-align: right;">Puntos</th>
+<th>Evidencia de logro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Procedencia y corpus versionado</td>
+<td style="text-align: right;">4</td>
+<td>Manifiesto, documentos sintéticos y política de fuentes autorizadas</td>
+</tr>
+<tr>
+<td>Recuperación reproducible y citas</td>
+<td style="text-align: right;">5</td>
+<td><code>recuperar.py</code>, desempate determinista y cita completa por resultado sustentado</td>
+</tr>
+<tr>
+<td>Evaluación de recuperación y abstención</td>
+<td style="text-align: right;">5</td>
+<td>Expectativas previas, <code>resultados.jsonl</code>, fórmulas y P05 sin fuente inventada</td>
+</tr>
+<tr>
+<td>Análisis crítico y decisión</td>
+<td style="text-align: right;">3</td>
+<td>Límite léxico identificado y siguiente prueba justificada</td>
+</tr>
+<tr>
+<td>Revisión y evidencia profesional</td>
+<td style="text-align: right;">3</td>
+<td>Reproducción en pares, versiones registradas y declaración de verificación humana</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Aprobación:</strong> mínimo 14/20, con los cinco criterios de aceptación técnicos y cero atribuciones inventadas para P05. Una entrega que oculte un fallo de recuperación o declare evidencia inexistente no aprueba hasta corregirse.</p>
+<h2 id="referencias-verificables">Referencias verificables</h2>
+<ul>
+<li><a href="indice.html">Unidad M05: RAG y gestión del conocimiento</a>.</li>
+<li><a href="advanced-rag.html">Advanced RAG</a> y <a href="vector-stores-and-embeddings.html">Vector Stores &amp; Embeddings</a> — fuentes de alcance del módulo.</li>
+<li><a href="https://www.w3.org/TR/prov-overview/">W3C PROV</a> — conceptos de procedencia.</li>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI RMF</a> — gestión de riesgos y gobernanza de IA.</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/05-rag/laboratorio-rag-local.html">Marcar como leída</button><div class="paginacion"><a href="evaluacion.html"><span class="et">← Anterior</span>Evaluación M05 · RAG y gestión del conocimiento</a><a class="sig" href="advanced-rag.html"><span class="et">Siguiente →</span>RAG avanzado</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=121; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/actividad-discovery-agentico.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/taller-decisiones-agenticas.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/laboratorio-fallos-de-herramientas.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/04-fundamentos-ia/ficha-sistema-ia-y-evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/laboratorio-rag-local.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/taller-agente-acotado.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/laboratorio-mcp-local-seguro.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/ejercicio-sdd-de-punta-a-punta.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/plan-entrega-operable.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/paquete-aseguramiento-agentico.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/plantilla-capstone-sdlc-agentico.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actividad: discovery agéntico con evidencia verificable · M01 Fundamentos de arquitectura de software</title>
+<meta name="description" content="&gt; Material pedagógico propio. Esta actividad profundiza M01 y corresponde al Sprint 0: Descubrimiento del proyecto ABP. Usa preparación invertida: revise M01 antes de la sesión y l">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Actividad: discovery agéntico con evidencia verificable · M01 Fundamentos de arquitectura de software">
+<meta property="og:description" content="&gt; Material pedagógico propio. Esta actividad profundiza M01 y corresponde al Sprint 0: Descubrimiento del proyecto ABP. Usa preparación invertida: revise M01 antes de la sesión y l">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/01-fundamentos/actividad-discovery-agentico.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#objetivo">Objetivo</a></li><li class="h2"><a href="#prerrequisitos">Prerrequisitos</a></li><li class="h2"><a href="#situación-y-reglas-de-trabajo">Situación y reglas de trabajo</a></li><li class="h2"><a href="#procedimiento">Procedimiento</a></li><li class="h2"><a href="#evidencia-esperada">Evidencia esperada</a></li><li class="h2"><a href="#criterios-de-aceptación">Criterios de aceptación</a></li><li class="h2"><a href="#reflexión">Reflexión</a></li><li class="h2"><a href="#rúbrica-100-puntos">Rúbrica (100 puntos)</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M01 Fundamentos de arquitectura de software</a><span>/</span><span>Actividad: discovery agéntico con evidencia verificable</span></div><p class="tipo-contenido">evaluación estudiantil</p><h1 id="actividad-discovery-agéntico-con-evidencia-verificable">Actividad: discovery agéntico con evidencia verificable</h1>
+<blockquote>
+<p><strong>Material pedagógico propio.</strong> Esta actividad profundiza M01 y corresponde al <strong>Sprint 0: Descubrimiento</strong> del proyecto ABP. Usa preparación invertida: revise M01 antes de la sesión y lleve una hipótesis de problema, no una solución prefabricada.</p>
+</blockquote>
+<h2 id="objetivo">Objetivo</h2>
+<p>Delimitar un problema ficticio para un servicio de seguimiento de solicitudes, convertirlo en requisitos y atributos de calidad verificables, y decidir qué puede apoyar un agente sin delegarle la responsabilidad humana. Al finalizar, podrá producir un brief, criterios de aceptación, ASR y una bitácora de verificación trazables.</p>
+<h2 id="prerrequisitos">Prerrequisitos</h2>
+<ul>
+<li>Haber completado o repasado M01: necesidad, requisito funcional, restricción, escenario de calidad y ASR.</li>
+<li>Editor de texto y Python 3 estándar (<code>python3 --version</code>).</li>
+<li>Un directorio local vacío; no se requieren cuentas, red, modelos, APIs ni datos reales.</li>
+</ul>
+<h2 id="situación-y-reglas-de-trabajo">Situación y reglas de trabajo</h2>
+<p>Una cooperativa <strong>ficticia</strong> quiere informar a sus socios el estado de una solicitud. El equipo sólo puede usar estos estados: <code>recibida</code>, <code>en_revision</code> y <code>resuelta</code>. No puede almacenar nombres, números de identificación ni datos financieros.</p>
+<p>Trabaje como product owner, arquitecto/a y revisor/a humano/a. Si consulta un agente disponible localmente, úselo sólo para proponer preguntas o detectar ambigüedades: registre la consulta y contraste cada resultado. La actividad también se completa sin agente. No ejecute acciones externas ni use información institucional real.</p>
+<h2 id="procedimiento">Procedimiento</h2>
+<ol type="1">
+<li>Cree un directorio de trabajo local, por ejemplo <code>discovery-agentico</code>, y dentro los archivos <code>brief.md</code>, <code>evidencia.md</code> y <code>verificar.py</code>.</li>
+<li>En <code>brief.md</code>, describa el problema y el actor; incluya exactamente estas etiquetas, una por línea: <code>PROBLEMA:</code>, <code>ACTOR:</code>, <code>ALCANCE:</code>, <code>FUERA_DE_ALCANCE:</code>, <code>FUNCION:</code>, <code>RESTRICCION:</code>, <code>ASR:</code>, <code>ESCENARIO:</code>, <code>ACEPTACION_1:</code>, <code>ACEPTACION_2:</code> y <code>RIESGO:</code>. Reemplace los marcadores por decisiones propias.</li>
+<li>Escriba dos criterios de aceptación observables. Uno debe comprobar que un socio ficticio consulta sólo un estado permitido; el otro debe impedir que el artefacto use datos personales.</li>
+<li>Formule un ASR y un escenario de calidad con fuente, estímulo, entorno, artefacto, respuesta y medida. Declare cómo se probaría sin conectar con un sistema externo.</li>
+<li>En <code>evidencia.md</code>, añada <code>USO_DE_IA:</code> (<code>sin_agente</code> o una descripción transparente), <code>PROPUESTA:</code>, <code>VERIFICACION_HUMANA:</code>, <code>DECISION:</code> y <code>RIESGO_RESIDUAL:</code>. Si no usó un agente, explique qué pregunta habría sido apropiada y por qué el equipo mantuvo la decisión.</li>
+<li>Copie este verificador en <code>verificar.py</code> y ejecútelo con <code>python3 verificar.py</code>:</li>
+</ol>
+<pre class="python"><code>from pathlib import Path
+
+brief = Path(&quot;brief.md&quot;).read_text(encoding=&quot;utf-8&quot;)
+evidencia = Path(&quot;evidencia.md&quot;).read_text(encoding=&quot;utf-8&quot;)
+requeridas = (
+    &quot;PROBLEMA:&quot;, &quot;ACTOR:&quot;, &quot;ALCANCE:&quot;, &quot;FUERA_DE_ALCANCE:&quot;, &quot;FUNCION:&quot;,
+    &quot;RESTRICCION:&quot;, &quot;ASR:&quot;, &quot;ESCENARIO:&quot;, &quot;ACEPTACION_1:&quot;,
+    &quot;ACEPTACION_2:&quot;, &quot;RIESGO:&quot;,
+)
+registro = (&quot;USO_DE_IA:&quot;, &quot;PROPUESTA:&quot;, &quot;VERIFICACION_HUMANA:&quot;,
+            &quot;DECISION:&quot;, &quot;RIESGO_RESIDUAL:&quot;)
+faltan = [x for x in requeridas if x not in brief] + [x for x in registro if x not in evidencia]
+prohibidos = (&quot;nombre real&quot;, &quot;cedula&quot;, &quot;cédula&quot;, &quot;cuenta bancaria&quot;)
+if faltan:
+    raise SystemExit(&quot;Faltan etiquetas: &quot; + &quot;, &quot;.join(faltan))
+if &quot;[&quot; in brief or &quot;]&quot; in brief:
+    raise SystemExit(&quot;Reemplace los marcadores entre corchetes en brief.md.&quot;)
+if any(x in (brief + evidencia).lower() for x in prohibidos):
+    raise SystemExit(&quot;Use únicamente datos ficticios; retire datos personales.&quot;)
+print(&quot;Discovery aprobado: estructura, trazabilidad y datos ficticios verificables.&quot;)</code></pre>
+<ol start="7" type="1">
+<li>Revise manualmente que el verificador no prueba la calidad de la decisión: contraste el ASR, los criterios y el riesgo con el caso. Corrija y vuelva a ejecutar si encuentra una afirmación sin evidencia.</li>
+</ol>
+<h2 id="evidencia-esperada">Evidencia esperada</h2>
+<ul>
+<li><code>brief.md</code> con problema, alcance, requisito, restricción, dos criterios de aceptación, ASR, escenario de calidad y riesgo.</li>
+<li><code>evidencia.md</code> con declaración de uso o no uso de IA, verificación humana y decisión final.</li>
+<li>Salida local: <code>Discovery aprobado: estructura, trazabilidad y datos ficticios verificables.</code></li>
+<li>Una explicación oral breve que conecte el ASR con una decisión posterior de arquitectura.</li>
+</ul>
+<h2 id="criterios-de-aceptación">Criterios de aceptación</h2>
+<ul>
+<li>Los tres estados del caso son los únicos estados prometidos; no se inventan integraciones ni datos reales.</li>
+<li>Los criterios de aceptación son observables y uno protege explícitamente la ausencia de datos personales.</li>
+<li>El escenario de calidad contiene una medida y condiciones de prueba locales.</li>
+<li>El registro diferencia una sugerencia de agente de la verificación y decisión humanas.</li>
+<li>El comando de verificación termina correctamente; su salida se conserva junto a los archivos.</li>
+</ul>
+<h2 id="reflexión">Reflexión</h2>
+<p>¿Qué daño produciría convertir una respuesta de un agente en requisito sin hablar con el actor del caso? Indique una pregunta que el agente puede ayudar a explorar y una decisión que debe seguir siendo humana, justificándolo con el riesgo residual identificado.</p>
+<h2 id="rúbrica-100-puntos">Rúbrica (100 puntos)</h2>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 40%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th>Criterio</th>
+<th style="text-align: right;">Puntos</th>
+<th>Evidencia de logro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problema, actor, alcance y exclusiones coherentes</td>
+<td style="text-align: right;">20</td>
+<td>Brief delimitado sin datos reales ni promesas no justificadas.</td>
+</tr>
+<tr>
+<td>Requisitos y criterios de aceptación verificables</td>
+<td style="text-align: right;">25</td>
+<td>Dos criterios observables conectados con el caso.</td>
+</tr>
+<tr>
+<td>ASR y escenario de calidad medible</td>
+<td style="text-align: right;">25</td>
+<td>Impacto arquitectónico, medida y forma de prueba explícitos.</td>
+</tr>
+<tr>
+<td>Gobierno responsable del apoyo agéntico</td>
+<td style="text-align: right;">20</td>
+<td>Bitácora transparente y decisión humana contrastada.</td>
+</tr>
+<tr>
+<td>Reproducibilidad y reflexión</td>
+<td style="text-align: right;">10</td>
+<td>Verificador aprobado y reflexión que reconoce un límite.</td>
+</tr>
+</tbody>
+</table>
+<button class="leido-btn" type="button" data-leido-id="clase/01-fundamentos/actividad-discovery-agentico.html">Marcar como leída</button><div class="paginacion"><a href="evaluacion.html"><span class="et">← Anterior</span>Evaluación M01 · Fundamentos de arquitectura de software</a><a class="sig" href="solution-architecture-fundamentals.html"><span class="et">Siguiente →</span>Fundamentos de la arquitectura de soluciones</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=121; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/actividad-discovery-agentico.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/taller-decisiones-agenticas.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/laboratorio-fallos-de-herramientas.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/04-fundamentos-ia/ficha-sistema-ia-y-evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/laboratorio-rag-local.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/taller-agente-acotado.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/laboratorio-mcp-local-seguro.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/ejercicio-sdd-de-punta-a-punta.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/plan-entrega-operable.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/paquete-aseguramiento-agentico.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/plantilla-capstone-sdlc-agentico.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

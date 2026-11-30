@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan M09 · Entrega operable sin nube · M09 Infraestructura y escalabilidad</title>
+<meta name="description" content="&gt; Alineación: M09, proyecto integrador: sprint 5 operación; RA5.">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Plan M09 · Entrega operable sin nube · M09 Infraestructura y escalabilidad">
+<meta property="og:description" content="&gt; Alineación: M09, proyecto integrador: sprint 5 operación; RA5.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/09-infraestructura/plan-entrega-operable.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#objetivo">Objetivo</a></li><li class="h2"><a href="#prerrequisitos">Prerrequisitos</a></li><li class="h2"><a href="#procedimiento">Procedimiento</a></li><li class="h3"><a href="#cree-el-espacio-aislado-y-la-estructura-de-la-liberación">1. Cree el espacio aislado y la estructura de la liberación</a></li><li class="h3"><a href="#separe-la-configuración-del-artefacto">2. Separe la configuración del artefacto</a></li><li class="h3"><a href="#documente-supuestos-de-capacidad-y-decisión-de-liberación">3. Documente supuestos de capacidad y decisión de liberación</a></li><li class="h3"><a href="#cree-pruebas-deterministas-de-operación">4. Cree pruebas deterministas de operación</a></li><li class="h3"><a href="#simule-la-puerta-de-ci-local">5. Simule la puerta de CI local</a></li><li class="h3"><a href="#simule-y-decida-la-reversión">6. Simule y decida la reversión</a></li><li class="h3"><a href="#haga-revisión-de-pares-y-cierre-la-evidencia">7. Haga revisión de pares y cierre la evidencia</a></li><li class="h2"><a href="#evidencia-esperada">Evidencia esperada</a></li><li class="h2"><a href="#criterios-de-aceptación">Criterios de aceptación</a></li><li class="h2"><a href="#reflexión">Reflexión</a></li><li class="h2"><a href="#rúbrica-20-puntos">Rúbrica (20 puntos)</a></li><li class="h2"><a href="#cobertura-s20s21">Cobertura S20–S21</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M09 Infraestructura y escalabilidad</a><span>/</span><span>Plan M09 · Entrega operable sin nube</span></div><p class="tipo-contenido">evaluación estudiantil</p><h1 id="plan-m09-entrega-operable-sin-nube">Plan M09 · Entrega operable sin nube</h1>
+<blockquote>
+<p><strong>Material pedagógico propio (es-EC).</strong></p>
+<p><strong>Alineación:</strong> M09, proyecto integrador: sprint 5 (operación); RA5.</p>
+<p><strong>Metodología:</strong> ABP / Elaboración de Proyectos. Preparación invertida con la <a href="indice.html">unidad M09</a>, práctica guiada en equipos y revisión/decisión humana antes de liberar.</p>
+<p><strong>Seguridad:</strong> simulación completamente local con Python 3 estándar. No requiere red, cuenta, proveedor cloud, contenedor, paquete, secreto, token ni datos reales. No publique ni ejecute el artefacto fuera de su directorio de práctica.</p>
+</blockquote>
+<h2 id="objetivo">Objetivo</h2>
+<p>Preparar una liberación local de un servicio ficticio de matrícula que sea <strong>operable</strong>: un artefacto versionado, configuración separada del código, supuestos de capacidad explícitos, una puerta de CI simulada y una decisión de reversión verificable. La meta no es desplegar ni demostrar rendimiento real; es dejar evidencia para que una persona pueda decidir si libera, detiene o revierte.</p>
+<h2 id="prerrequisitos">Prerrequisitos</h2>
+<ul>
+<li>Haber completado o leído la <a href="indice.html">unidad M09</a>, en especial carga, SLO, capacidad, métricas y condición de revisión.</li>
+<li>Python 3 estándar disponible localmente: <code>python3 --version</code>.</li>
+<li>Editor de texto y terminal local.</li>
+<li>Comprender que un artefacto de práctica no es un servicio productivo ni una estimación de capacidad real.</li>
+</ul>
+<p>No se necesita una cuenta cloud, Docker, Git remoto, CI externo, datos de matrícula ni una herramienta de IA. Si se usó una IA para redactar, se declara y se contrasta al final; no puede sustituir la decisión de liberación.</p>
+<h2 id="procedimiento">Procedimiento</h2>
+<h3 id="cree-el-espacio-aislado-y-la-estructura-de-la-liberación">1. Cree el espacio aislado y la estructura de la liberación</h3>
+<p>Trabaje fuera del repositorio del curso. Use solamente los datos ficticios siguientes:</p>
+<pre class="sh"><code>mkdir -p ~/plan-entrega-operable/{release,config,evidencia}
+cd ~/plan-entrega-operable</code></pre>
+<p>Cree <code>release/servicio.py</code>:</p>
+<pre class="python"><code>import json
+import os
+from pathlib import Path
+
+
+def cargar_configuracion():
+    ruta = Path(os.environ.get(&quot;CONFIG_RUTA&quot;, &quot;config/operacion.json&quot;))
+    configuracion = json.loads(ruta.read_text(encoding=&quot;utf-8&quot;))
+    requeridas = {&quot;version&quot;, &quot;max_solicitudes_lote&quot;, &quot;slo_latencia_ms&quot;, &quot;modo&quot;}
+    if set(configuracion) != requeridas:
+        raise ValueError(&quot;Configuración incompleta o con campos no permitidos&quot;)
+    if configuracion[&quot;modo&quot;] not in {&quot;normal&quot;, &quot;espera&quot;}:
+        raise ValueError(&quot;Modo no permitido&quot;)
+    if not all(isinstance(configuracion[campo], int) and configuracion[campo] &gt; 0
+               for campo in (&quot;max_solicitudes_lote&quot;, &quot;slo_latencia_ms&quot;)):
+        raise ValueError(&quot;Los límites deben ser enteros positivos&quot;)
+    return configuracion
+
+
+def atender(solicitudes, configuracion):
+    if len(solicitudes) &gt; configuracion[&quot;max_solicitudes_lote&quot;]:
+        return {&quot;estado&quot;: &quot;en_espera&quot;, &quot;aceptadas&quot;: 0}
+    if configuracion[&quot;modo&quot;] == &quot;espera&quot;:
+        return {&quot;estado&quot;: &quot;en_espera&quot;, &quot;aceptadas&quot;: 0}
+    return {&quot;estado&quot;: &quot;aceptada&quot;, &quot;aceptadas&quot;: len(solicitudes)}
+
+
+if __name__ == &quot;__main__&quot;:
+    config = cargar_configuracion()
+    print(&quot;ARTEFACTO_LISTO version=&quot; + config[&quot;version&quot;])</code></pre>
+<p>El archivo es el <strong>artefacto de liberación</strong> de práctica. Su versión se declara en configuración para que la evidencia pueda relacionar código, configuración y decisión, sin afirmar que sea un empaquetado de producción.</p>
+<h3 id="separe-la-configuración-del-artefacto">2. Separe la configuración del artefacto</h3>
+<p>Cree <code>config/operacion.json</code> con valores ficticios y sin secretos:</p>
+<pre class="json"><code>{
+  &quot;version&quot;: &quot;v1-local&quot;,
+  &quot;max_solicitudes_lote&quot;: 3,
+  &quot;slo_latencia_ms&quot;: 500,
+  &quot;modo&quot;: &quot;normal&quot;
+}</code></pre>
+<p>No escriba contraseñas, URLs privadas, tokens ni datos de estudiantes. La separación significa que <code>release/servicio.py</code> no contiene los límites operativos: los recibe desde <code>config/operacion.json</code>. Para probar otra capacidad o activar espera se modifica una copia de configuración, no el artefacto.</p>
+<h3 id="documente-supuestos-de-capacidad-y-decisión-de-liberación">3. Documente supuestos de capacidad y decisión de liberación</h3>
+<p>Cree <code>plan-operacion.md</code> con todas las etiquetas siguientes, sin marcadores como <code>[pendiente]</code>:</p>
+<pre class="text"><code>ARTEFACTO:
+VERSION:
+CONFIGURACION:
+CARGA_SUPUESTA:
+HORIZONTE:
+CAPACIDAD_LOTE:
+SLO:
+METRICA:
+UMBRAL_DETENCION:
+DEPENDENCIAS:
+RIESGO_RESIDUAL:
+DECISION_LIBERACION:
+RESPONSABLE_HUMANO:
+IA_USADA:</code></pre>
+<p>Use supuestos explícitos, no mediciones inventadas. Por ejemplo, puede declarar que el ejercicio procesa como máximo tres solicitudes ficticias por lote y que una cuarta se deriva a espera. El <code>SLO:</code> debe describir el objetivo ficticio de latencia del archivo de configuración; no afirme haber medido 500 ms. En <code>DEPENDENCIAS:</code> indique Python 3 y el archivo local de configuración. En <code>UMBRAL_DETENCION:</code> describa que una solicitud por encima del lote o el modo <code>espera</code> impiden liberar como servicio normal.</p>
+<p><code>DECISION_LIBERACION:</code> sólo puede ser <code>liberar_localmente</code>, <code>detener</code> o <code>revertir</code>. Justifique la decisión después de ejecutar la puerta local y la simulación de reversión.</p>
+<h3 id="cree-pruebas-deterministas-de-operación">4. Cree pruebas deterministas de operación</h3>
+<p>Cree <code>pruebas_operacion.py</code>:</p>
+<pre class="python"><code>import json
+import os
+import tempfile
+import unittest
+from pathlib import Path
+
+from release.servicio import atender, cargar_configuracion
+
+
+class OperacionTest(unittest.TestCase):
+    def setUp(self):
+        self.config = {
+            &quot;version&quot;: &quot;v1-local&quot;,
+            &quot;max_solicitudes_lote&quot;: 3,
+            &quot;slo_latencia_ms&quot;: 500,
+            &quot;modo&quot;: &quot;normal&quot;,
+        }
+
+    def test_acepta_hasta_capacidad_declarada(self):
+        resultado = atender([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;], self.config)
+        self.assertEqual({&quot;estado&quot;: &quot;aceptada&quot;, &quot;aceptadas&quot;: 3}, resultado)
+
+    def test_deriva_exceso_sin_aumentar_capacidad(self):
+        resultado = atender([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;d&quot;], self.config)
+        self.assertEqual({&quot;estado&quot;: &quot;en_espera&quot;, &quot;aceptadas&quot;: 0}, resultado)
+
+    def test_modo_espera_detiene_admision(self):
+        config_espera = {**self.config, &quot;modo&quot;: &quot;espera&quot;}
+        self.assertEqual(&quot;en_espera&quot;, atender([&quot;a&quot;], config_espera)[&quot;estado&quot;])
+
+    def test_configuracion_separada_es_valida(self):
+        with tempfile.TemporaryDirectory() as directorio:
+            ruta = Path(directorio) / &quot;operacion.json&quot;
+            ruta.write_text(json.dumps(self.config), encoding=&quot;utf-8&quot;)
+            anterior = os.environ.get(&quot;CONFIG_RUTA&quot;)
+            os.environ[&quot;CONFIG_RUTA&quot;] = str(ruta)
+            try:
+                self.assertEqual(self.config, cargar_configuracion())
+            finally:
+                if anterior is None:
+                    del os.environ[&quot;CONFIG_RUTA&quot;]
+                else:
+                    os.environ[&quot;CONFIG_RUTA&quot;] = anterior
+
+
+if __name__ == &quot;__main__&quot;:
+    unittest.main(verbosity=2)</code></pre>
+<p>Las solicitudes <code>a</code> a <code>d</code> son identificadores sintéticos; no los reemplace por nombres, códigos ni registros reales.</p>
+<h3 id="simule-la-puerta-de-ci-local">5. Simule la puerta de CI local</h3>
+<p>Cree <code>ci_local.py</code>:</p>
+<pre class="python"><code>from pathlib import Path
+import subprocess
+import sys
+
+etiquetas = (
+    &quot;ARTEFACTO:&quot;, &quot;VERSION:&quot;, &quot;CONFIGURACION:&quot;, &quot;CARGA_SUPUESTA:&quot;,
+    &quot;HORIZONTE:&quot;, &quot;CAPACIDAD_LOTE:&quot;, &quot;SLO:&quot;, &quot;METRICA:&quot;,
+    &quot;UMBRAL_DETENCION:&quot;, &quot;DEPENDENCIAS:&quot;, &quot;RIESGO_RESIDUAL:&quot;,
+    &quot;DECISION_LIBERACION:&quot;, &quot;RESPONSABLE_HUMANO:&quot;, &quot;IA_USADA:&quot;,
+)
+texto = Path(&quot;plan-operacion.md&quot;).read_text(encoding=&quot;utf-8&quot;)
+faltan = [etiqueta for etiqueta in etiquetas if etiqueta not in texto]
+if faltan or &quot;[&quot; in texto or &quot;]&quot; in texto:
+    raise SystemExit(&quot;FALLA_DOCUMENTACION: &quot; + &quot;, &quot;.join(faltan))
+
+resultado = subprocess.run([sys.executable, &quot;-m&quot;, &quot;unittest&quot;, &quot;-v&quot;], text=True)
+if resultado.returncode:
+    raise SystemExit(&quot;FALLA_CI_LOCAL: no liberar ni revertir sin investigar&quot;)
+print(&quot;CI_LOCAL_APROBADA: documentación y 4 pruebas operativas verificadas&quot;)</code></pre>
+<p>Ejecute la puerta y conserve la salida:</p>
+<pre class="sh"><code>python3 ci_local.py | tee evidencia/ci-aprobada.txt
+python3 release/servicio.py | tee evidencia/artefacto.txt</code></pre>
+<p>La puerta local prueba únicamente el contrato de este kata: límite de lote, separación de configuración y modo de espera. No mide rendimiento, seguridad, concurrencia, disponibilidad ni capacidad de un proveedor.</p>
+<h3 id="simule-y-decida-la-reversión">6. Simule y decida la reversión</h3>
+<p>Cree una copia de la configuración que representa la liberación anterior segura:</p>
+<pre class="sh"><code>cp config/operacion.json config/operacion-anterior.json
+python3 - &lt;&lt;&#39;PY&#39;
+import json
+from pathlib import Path
+ruta = Path(&quot;config/operacion-anterior.json&quot;)
+config = json.loads(ruta.read_text(encoding=&quot;utf-8&quot;))
+config[&quot;version&quot;] = &quot;v0-local&quot;
+config[&quot;modo&quot;] = &quot;espera&quot;
+ruta.write_text(json.dumps(config, indent=2) + &quot;\n&quot;, encoding=&quot;utf-8&quot;)
+PY
+CONFIG_RUTA=config/operacion-anterior.json python3 release/servicio.py | tee evidencia/reversion-simulada.txt</code></pre>
+<p>Cree <code>decision-reversion.md</code> con estas etiquetas:</p>
+<pre class="text"><code>SENAL_DE_REVERSIÓN:
+EVIDENCIA_OBSERVADA:
+ACCION_LOCAL:
+CONFIGURACION_ANTERIOR:
+ESTADO_ESPERADO:
+VALIDACION_POSTERIOR:
+AUTORIZACION_HUMANA:
+RIESGO_TRAS_REVERSION:</code></pre>
+<p>La señal debe basarse en el contrato local, por ejemplo una solicitud que excede el límite o una puerta de CI fallida. <code>ACCION_LOCAL:</code> debe indicar el uso de <code>config/operacion-anterior.json</code>, nunca un cambio contra una plataforma real. <code>AUTORIZACION_HUMANA:</code> identifica quién decide <code>revertir</code>; no la delegue a un agente. La validación posterior debe citar <code>evidencia/reversion-simulada.txt</code> y esperar <code>ARTEFACTO_LISTO version=v0-local</code>.</p>
+<h3 id="haga-revisión-de-pares-y-cierre-la-evidencia">7. Haga revisión de pares y cierre la evidencia</h3>
+<p>Una persona revisa artefacto, configuración, supuestos y evidencia; otra explica qué condición detendría la liberación. Agregue al final de <code>plan-operacion.md</code>:</p>
+<pre class="text"><code>REVISION_PARES:
+HALLAZGO:
+RESPUESTA_Y_DECISION:</code></pre>
+<p>Si usó IA, complete <code>IA_USADA:</code> con herramienta, propósito, salida revisada y verificación humana. Si no la usó, escriba <code>no usada</code>. Una salida de IA sin contraste es evidencia insuficiente.</p>
+<h2 id="evidencia-esperada">Evidencia esperada</h2>
+<ul>
+<li><code>release/servicio.py</code> como artefacto local identificado por versión.</li>
+<li><code>config/operacion.json</code> y <code>config/operacion-anterior.json</code>, sin secretos y separados del código.</li>
+<li><code>plan-operacion.md</code> con carga supuesta, SLO, umbral de detención, riesgo y decisión humana.</li>
+<li><code>pruebas_operacion.py</code>, <code>ci_local.py</code>, <code>evidencia/ci-aprobada.txt</code> y <code>evidencia/artefacto.txt</code>.</li>
+<li><code>decision-reversion.md</code> y <code>evidencia/reversion-simulada.txt</code> que muestren la decisión y el estado de la configuración anterior.</li>
+<li>Declaración verificable de revisión de pares y de uso/no uso de IA.</li>
+</ul>
+<h2 id="criterios-de-aceptación">Criterios de aceptación</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />El artefacto local ejecuta e identifica la versión configurada, sin red ni credenciales.</label></li>
+<li><label><input type="checkbox" />La configuración está fuera de <code>release/</code>, contiene sólo los cuatro campos permitidos y no incluye secretos ni datos reales.</label></li>
+<li><label><input type="checkbox" />El plan distingue carga asumida de capacidad medida y define SLO, métrica, umbral, dependencia, riesgo y responsable.</label></li>
+<li><label><input type="checkbox" />Las cuatro pruebas pasan y <code>python3 ci_local.py</code> informa <code>CI_LOCAL_APROBADA</code>.</label></li>
+<li><label><input type="checkbox" />Una solicitud sobre el límite y el modo <code>espera</code> producen admisión segura en espera, no una aceptación ficticia.</label></li>
+<li><label><input type="checkbox" />La reversión usa la configuración anterior local, tiene autorización humana y deja evidencia del estado esperado.</label></li>
+<li><label><input type="checkbox" />La evidencia declara límites: no se afirma rendimiento, disponibilidad, seguridad ni despliegue real.</label></li>
+<li><label><input type="checkbox" />La revisión de pares y la declaración de IA conectan evidencia con la decisión final de liberar, detener o revertir.</label></li>
+</ul>
+<h2 id="reflexión">Reflexión</h2>
+<ol type="1">
+<li>¿Qué dato medido necesitaría antes de convertir el supuesto de tres solicitudes por lote en una decisión de producción?</li>
+<li>¿Por qué separar configuración de artefacto mejora una reversión, pero no elimina el riesgo de una configuración incorrecta?</li>
+<li>Si la CI local aprueba y la señal operativa sigue degradada, ¿qué decisión humana tomaría y qué evidencia faltaría?</li>
+<li>¿Qué efecto externo requeriría una aprobación distinta de la simulación local y por qué un agente no debería ejecutarlo autónomamente?</li>
+</ol>
+<h2 id="rúbrica-20-puntos">Rúbrica (20 puntos)</h2>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 40%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th>Criterio</th>
+<th style="text-align: right;">Puntos</th>
+<th>Evidencia de logro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Artefacto y configuración separada</td>
+<td style="text-align: right;">4</td>
+<td>Código local identificable, configuración validada y sin secretos</td>
+</tr>
+<tr>
+<td>Supuestos de capacidad y operabilidad</td>
+<td style="text-align: right;">4</td>
+<td>Carga asumida, SLO, métrica, umbral, dependencias y riesgos distinguibles de mediciones</td>
+</tr>
+<tr>
+<td>Pruebas y CI simulada</td>
+<td style="text-align: right;">4</td>
+<td>Cuatro pruebas deterministas y puerta local aprobada</td>
+</tr>
+<tr>
+<td>Decisión de reversión segura</td>
+<td style="text-align: right;">4</td>
+<td>Señal, configuración anterior, autorización humana y validación posterior</td>
+</tr>
+<tr>
+<td>Evidencia profesional y gobierno de IA</td>
+<td style="text-align: right;">4</td>
+<td>Revisión de pares, límites declarados, decisión defendible y uso de IA contrastado</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Nivel de aprobación:</strong> 14/20, con obligatorio en pruebas/CI, configuración sin secretos y decisión de reversión humana. No aprueba una entrega que use servicios externos, presente métricas no medidas o delegue la liberación/reversión a una IA.</p>
+<h2 id="cobertura-s20s21">Cobertura S20–S21</h2>
+<ul>
+<li><strong>S20:</strong> cubre la etapa de <em>release</em> y operación del SDLC agéntico desde arquitectura (supuestos y límites), desarrollo (artefacto), QA (pruebas y CI local), seguridad/operación (configuración sin secretos, admisión segura y reversión) y didáctica ABP. Aplica preparación invertida antes de la práctica, colaboración estructurada durante la revisión y reflexión después de producir evidencia.</li>
+<li><strong>S21:</strong> implementa el marco curricular en M09 y Sprint 5 con RA5: entrega reproducible, configuración separada, capacidad declarada, puerta de calidad, decisión humana de reversión y evidencia operativa local. Mantiene el proyecto integrador verificable sin nube, credenciales, red ni efectos externos.</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/09-infraestructura/plan-entrega-operable.html">Marcar como leída</button><div class="paginacion"><a href="evaluacion.html"><span class="et">← Anterior</span>Evaluación M09 · Infraestructura y escalabilidad</a><a class="sig" href="cloud-infrastructure.html"><span class="et">Siguiente →</span>Cloud Infrastructure</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=121; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/actividad-discovery-agentico.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/taller-decisiones-agenticas.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/laboratorio-fallos-de-herramientas.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/04-fundamentos-ia/ficha-sistema-ia-y-evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/laboratorio-rag-local.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/taller-agente-acotado.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/laboratorio-mcp-local-seguro.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/ejercicio-sdd-de-punta-a-punta.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/plan-entrega-operable.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/paquete-aseguramiento-agentico.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/plantilla-capstone-sdlc-agentico.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

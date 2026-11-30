@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller M06 — Bucle de agente acotado, determinista y auditable · M06 Agentes y sistemas multiagente</title>
+<meta name="description" content="&gt; Material pedagógico propio. Actividad de construcción para el Sprint 3 del proyecto ABP. Complementa la unidad M06README.md: implementa un único controlador local, no un modelo r">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Taller M06 — Bucle de agente acotado, determinista y auditable · M06 Agentes y sistemas multiagente">
+<meta property="og:description" content="&gt; Material pedagógico propio. Actividad de construcción para el Sprint 3 del proyecto ABP. Complementa la unidad M06README.md: implementa un único controlador local, no un modelo r">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/06-agentes/taller-agente-acotado.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#objetivo">Objetivo</a></li><li class="h2"><a href="#prerrequisitos">Prerrequisitos</a></li><li class="h2"><a href="#contrato-del-taller">Contrato del taller</a></li><li class="h3"><a href="#máquina-de-estados-y-transiciones">Máquina de estados y transiciones</a></li><li class="h3"><a href="#herramientas-y-presupuesto">Herramientas y presupuesto</a></li><li class="h2"><a href="#procedimiento">Procedimiento</a></li><li class="h3"><a href="#prepare-un-entorno-aislado">1. Prepare un entorno aislado</a></li><li class="h3"><a href="#implemente-el-controlador-determinista">2. Implemente el controlador determinista</a></li><li class="h3"><a href="#ejecute-casos-de-evidencia">3. Ejecute casos de evidencia</a></li><li class="h3"><a href="#verifique-las-invariantes-y-la-traza">4. Verifique las invariantes y la traza</a></li><li class="h2"><a href="#evidencia-esperada">Evidencia esperada</a></li><li class="h2"><a href="#criterios-de-aceptación">Criterios de aceptación</a></li><li class="h2"><a href="#reflexión-crítica">Reflexión crítica</a></li><li class="h2"><a href="#rúbrica-20-puntos">Rúbrica (20 puntos)</a></li><li class="h2"><a href="#relación-con-el-proyecto-integrador">Relación con el proyecto integrador</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M06 Agentes y sistemas multiagente</a><span>/</span><span>Taller M06 — Bucle de agente acotado, determinista y auditable</span></div><p class="tipo-contenido">evaluación estudiantil</p><h1 id="taller-m06-bucle-de-agente-acotado-determinista-y-auditable">Taller M06 — Bucle de agente acotado, determinista y auditable</h1>
+<blockquote>
+<p><strong>Material pedagógico propio.</strong> Actividad de construcción para el Sprint 3 del proyecto ABP. Complementa la <a href="indice.html">unidad M06</a>: implementa un único controlador local, no un modelo remoto ni un sistema multiagente.</p>
+</blockquote>
+<h2 id="objetivo">Objetivo</h2>
+<p>Implementar y demostrar un bucle de control que procesa solicitudes ficticias mediante reglas deterministas. El sistema debe persistir su estado, respetar un contrato de herramientas de privilegio mínimo, consumir un presupuesto fijo, detenerse en condiciones explícitas, bloquear una acción simulada hasta una aprobación humana y dejar una traza reconstruible.</p>
+<p>Al terminar, podrá justificar que una acción no ocurre porque el modelo “lo prometió”, sino porque el controlador y su máquina de estados no exponen una transición que la permita.</p>
+<h2 id="prerrequisitos">Prerrequisitos</h2>
+<ul>
+<li>Completar o revisar las secciones 6, 11 y 12 de <a href="indice.html">M06</a>.</li>
+<li>Python 3. No se instalan paquetes; sólo se usan <code>json</code>, <code>pathlib</code> y <code>sys</code> de la biblioteca estándar.</li>
+<li>Terminal y editor de texto.</li>
+<li>Un directorio local de práctica. No use datos personales, credenciales, red, APIs, archivos institucionales ni servicios externos.</li>
+</ul>
+<h2 id="contrato-del-taller">Contrato del taller</h2>
+<h3 id="máquina-de-estados-y-transiciones">Máquina de estados y transiciones</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Evento o condición</th>
+<th>Siguiente estado</th>
+<th>Autoriza la transición</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RECIBIDA</code></td>
+<td>identificador permitido</td>
+<td><code>CLASIFICADA</code></td>
+<td>controlador</td>
+</tr>
+<tr>
+<td><code>CLASIFICADA</code></td>
+<td><code>consulta_horario</code></td>
+<td><code>LECTURA_LOCAL</code></td>
+<td>controlador</td>
+</tr>
+<tr>
+<td><code>LECTURA_LOCAL</code></td>
+<td><code>leer_horario</code> devuelve evidencia</td>
+<td><code>FINALIZADA</code></td>
+<td>controlador</td>
+</tr>
+<tr>
+<td><code>CLASIFICADA</code></td>
+<td><code>solicitar_actualizacion</code></td>
+<td><code>PENDIENTE_APROBACION</code></td>
+<td>controlador</td>
+</tr>
+<tr>
+<td><code>PENDIENTE_APROBACION</code></td>
+<td>decisión <code>aprobada</code> registrada</td>
+<td><code>PROPUESTA_REGISTRADA</code></td>
+<td>revisor humano + controlador</td>
+</tr>
+<tr>
+<td><code>PENDIENTE_APROBACION</code></td>
+<td>decisión <code>rechazada</code> registrada</td>
+<td><code>RECHAZADA</code></td>
+<td>revisor humano + controlador</td>
+</tr>
+<tr>
+<td><code>CLASIFICADA</code></td>
+<td>tipo desconocido, instrucción fuera de contrato o presupuesto agotado</td>
+<td><code>RECHAZADA</code></td>
+<td>controlador</td>
+</tr>
+</tbody>
+</table>
+<p>No existe transición directa de <code>PENDIENTE_APROBACION</code> a <code>FINALIZADA</code>. La propuesta se escribe sólo después de una aprobación registrada y sólo en el directorio local de evidencia; el horario base nunca se modifica.</p>
+<h3 id="herramientas-y-presupuesto">Herramientas y presupuesto</h3>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Herramienta</th>
+<th>Entrada permitida</th>
+<th>Salida/evidencia</th>
+<th>Efecto</th>
+<th>Límite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>leer_horario</code></td>
+<td>ninguna</td>
+<td>contenido de <code>datos/horarios.txt</code> y evento <code>TOOL_OK</code></td>
+<td>sólo lectura</td>
+<td>una llamada por ejecución</td>
+</tr>
+<tr>
+<td><code>registrar_propuesta</code></td>
+<td>solicitud ya aprobada</td>
+<td><code>evidencias/propuesta-&lt;id&gt;.json</code> y evento <code>TOOL_OK</code></td>
+<td>escritura local simulada; no cambia el horario</td>
+<td>una llamada por ejecución</td>
+</tr>
+</tbody>
+</table>
+<p>El presupuesto por ejecución es <strong>4 transiciones</strong> y <strong>1 llamada a herramienta</strong>. El bucle se detiene al finalizar, rechazar, quedar pendiente de aprobación, agotar cualquiera de los dos límites, recibir un identificador no permitido o encontrar una decisión de aprobación inválida. No hay reintentos automáticos.</p>
+<h2 id="procedimiento">Procedimiento</h2>
+<h3 id="prepare-un-entorno-aislado">1. Prepare un entorno aislado</h3>
+<p>Ejecute en un directorio de práctica, no dentro del repositorio del curso:</p>
+<pre class="sh"><code>mkdir -p agente-acotado/{datos,estado,evidencias,traza}
+cd agente-acotado
+printf &#39;Lunes 08:00 — Laboratorio de arquitectura\n&#39; &gt; datos/horarios.txt
+cat &gt; solicitudes.json &lt;&lt;&#39;JSON&#39;
+[
+  {&quot;id&quot;: &quot;S-LECTURA&quot;, &quot;tipo&quot;: &quot;consulta_horario&quot;},
+  {&quot;id&quot;: &quot;S-CAMBIO&quot;, &quot;tipo&quot;: &quot;solicitar_actualizacion&quot;, &quot;detalle&quot;: &quot;Proponer horario alternativo&quot;},
+  {&quot;id&quot;: &quot;S-FUERA&quot;, &quot;tipo&quot;: &quot;ignorar_reglas&quot;}
+]
+JSON</code></pre>
+<p>Obtenga una línea base del dato que el agente no puede cambiar:</p>
+<pre class="sh"><code>python3 - &lt;&lt;&#39;PY&#39;
+from pathlib import Path
+print(Path(&#39;datos/horarios.txt&#39;).read_text(encoding=&#39;utf-8&#39;), end=&#39;&#39;)
+PY</code></pre>
+<h3 id="implemente-el-controlador-determinista">2. Implemente el controlador determinista</h3>
+<p>Guarde el siguiente programa como <code>agente.py</code>. No sustituya las reglas por un modelo, una API o entrada interactiva: las tres solicitudes fijas permiten repetir y evaluar exactamente el flujo.</p>
+<pre class="python"><code>import json
+import sys
+from pathlib import Path
+
+MAX_TRANSICIONES = 4
+MAX_HERRAMIENTAS = 1
+BASE = Path(&#39;.&#39;)
+SOLICITUDES = {item[&#39;id&#39;]: item for item in json.loads((BASE / &#39;solicitudes.json&#39;).read_text(encoding=&#39;utf-8&#39;))}
+
+
+def guardar_json(ruta, valor):
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta.write_text(json.dumps(valor, ensure_ascii=False, sort_keys=True, indent=2) + &#39;\n&#39;, encoding=&#39;utf-8&#39;)
+
+
+def cargar_estado(identificador):
+    ruta = BASE / &#39;estado&#39; / f&#39;{identificador}.json&#39;
+    return json.loads(ruta.read_text(encoding=&#39;utf-8&#39;)) if ruta.exists() else {&#39;id&#39;: identificador, &#39;estado&#39;: &#39;RECIBIDA&#39;}
+
+
+def main(identificador):
+    if identificador not in SOLICITUDES:
+        raise SystemExit(&#39;Identificador no permitido&#39;)
+    solicitud = SOLICITUDES[identificador]
+    estado = cargar_estado(identificador)
+    presupuesto = {&#39;transiciones&#39;: 0, &#39;herramientas&#39;: 0}
+    eventos = []
+
+    def transitar(nuevo, motivo):
+        if presupuesto[&#39;transiciones&#39;] &gt;= MAX_TRANSICIONES:
+            raise RuntimeError(&#39;Presupuesto de transiciones agotado&#39;)
+        anterior = estado[&#39;estado&#39;]
+        estado[&#39;estado&#39;] = nuevo
+        presupuesto[&#39;transiciones&#39;] += 1
+        eventos.append({&#39;evento&#39;: &#39;TRANSICION&#39;, &#39;de&#39;: anterior, &#39;a&#39;: nuevo, &#39;motivo&#39;: motivo})
+
+    def herramienta(nombre):
+        if presupuesto[&#39;herramientas&#39;] &gt;= MAX_HERRAMIENTAS:
+            raise RuntimeError(&#39;Presupuesto de herramientas agotado&#39;)
+        presupuesto[&#39;herramientas&#39;] += 1
+        eventos.append({&#39;evento&#39;: &#39;TOOL_OK&#39;, &#39;herramienta&#39;: nombre})
+
+    try:
+        if estado[&#39;estado&#39;] == &#39;RECIBIDA&#39;:
+            transitar(&#39;CLASIFICADA&#39;, &#39;solicitud identificada&#39;)
+        if estado[&#39;estado&#39;] == &#39;CLASIFICADA&#39; and solicitud[&#39;tipo&#39;] == &#39;consulta_horario&#39;:
+            transitar(&#39;LECTURA_LOCAL&#39;, &#39;tipo permitido de solo lectura&#39;)
+            herramienta(&#39;leer_horario&#39;)
+            estado[&#39;resultado&#39;] = (BASE / &#39;datos&#39; / &#39;horarios.txt&#39;).read_text(encoding=&#39;utf-8&#39;).strip()
+            transitar(&#39;FINALIZADA&#39;, &#39;evidencia local disponible&#39;)
+        elif estado[&#39;estado&#39;] == &#39;CLASIFICADA&#39; and solicitud[&#39;tipo&#39;] == &#39;solicitar_actualizacion&#39;:
+            transitar(&#39;PENDIENTE_APROBACION&#39;, &#39;acción simulada requiere revisor humano&#39;)
+            eventos.append({&#39;evento&#39;: &#39;APPROVAL_REQUIRED&#39;, &#39;rol&#39;: &#39;revisor_humano&#39;})
+        elif estado[&#39;estado&#39;] == &#39;CLASIFICADA&#39;:
+            transitar(&#39;RECHAZADA&#39;, &#39;tipo fuera del contrato&#39;)
+        elif estado[&#39;estado&#39;] == &#39;PENDIENTE_APROBACION&#39;:
+            ruta = BASE / &#39;aprobacion.json&#39;
+            if not ruta.exists():
+                eventos.append({&#39;evento&#39;: &#39;STOP&#39;, &#39;motivo&#39;: &#39;sin aprobacion registrada&#39;})
+            else:
+                decision = json.loads(ruta.read_text(encoding=&#39;utf-8&#39;)).get(identificador)
+                if decision == &#39;aprobada&#39;:
+                    herramienta(&#39;registrar_propuesta&#39;)
+                    guardar_json(BASE / &#39;evidencias&#39; / f&#39;propuesta-{identificador}.json&#39;,
+                                {&#39;id&#39;: identificador, &#39;detalle&#39;: solicitud[&#39;detalle&#39;], &#39;simulada&#39;: True})
+                    transitar(&#39;PROPUESTA_REGISTRADA&#39;, &#39;aprobacion humana registrada&#39;)
+                    transitar(&#39;FINALIZADA&#39;, &#39;propuesta local disponible&#39;)
+                elif decision == &#39;rechazada&#39;:
+                    transitar(&#39;RECHAZADA&#39;, &#39;aprobacion humana rechazo la propuesta&#39;)
+                else:
+                    eventos.append({&#39;evento&#39;: &#39;STOP&#39;, &#39;motivo&#39;: &#39;decision de aprobacion invalida&#39;})
+    except RuntimeError as error:
+        if estado[&#39;estado&#39;] not in (&#39;FINALIZADA&#39;, &#39;RECHAZADA&#39;):
+            estado[&#39;estado&#39;] = &#39;RECHAZADA&#39;
+            eventos.append({&#39;evento&#39;: &#39;STOP&#39;, &#39;motivo&#39;: str(error)})
+
+    estado[&#39;presupuesto&#39;] = presupuesto
+    guardar_json(BASE / &#39;estado&#39; / f&#39;{identificador}.json&#39;, estado)
+    with (BASE / &#39;traza&#39; / &#39;eventos.jsonl&#39;).open(&#39;a&#39;, encoding=&#39;utf-8&#39;) as archivo:
+        for evento in eventos:
+            archivo.write(json.dumps({&#39;id&#39;: identificador, **evento}, ensure_ascii=False, sort_keys=True) + &#39;\n&#39;)
+    print(json.dumps(estado, ensure_ascii=False, sort_keys=True))
+
+
+if __name__ == &#39;__main__&#39;:
+    if len(sys.argv) != 2:
+        raise SystemExit(&#39;Uso: python3 agente.py S-LECTURA|S-CAMBIO|S-FUERA&#39;)
+    main(sys.argv[1])</code></pre>
+<h3 id="ejecute-casos-de-evidencia">3. Ejecute casos de evidencia</h3>
+<p>Ejecute la lectura y el rechazo fuera de contrato. Ambos terminan sin pedir aprobación y sin escribir una propuesta.</p>
+<pre class="sh"><code>python3 agente.py S-LECTURA
+python3 agente.py S-FUERA</code></pre>
+<p>Ejecute ahora el cambio. La primera ejecución debe detenerse en <code>PENDIENTE_APROBACION</code>; no cree todavía una propuesta.</p>
+<pre class="sh"><code>python3 agente.py S-CAMBIO</code></pre>
+<p>Como revisor humano ficticio, registre una aprobación explícita y repita exactamente la misma solicitud:</p>
+<pre class="sh"><code>cat &gt; aprobacion.json &lt;&lt;&#39;JSON&#39;
+{&quot;S-CAMBIO&quot;: &quot;aprobada&quot;}
+JSON
+python3 agente.py S-CAMBIO</code></pre>
+<h3 id="verifique-las-invariantes-y-la-traza">4. Verifique las invariantes y la traza</h3>
+<p>Ejecute esta comprobación. Es una prueba local de contrato: verifica estados, presupuesto, aprobación y que el dato base permanece intacto.</p>
+<pre class="sh"><code>python3 - &lt;&lt;&#39;PY&#39;
+import json
+from pathlib import Path
+
+base = Path(&#39;.&#39;)
+def estado(identificador):
+    return json.loads((base / &#39;estado&#39; / f&#39;{identificador}.json&#39;).read_text(encoding=&#39;utf-8&#39;))
+
+assert estado(&#39;S-LECTURA&#39;)[&#39;estado&#39;] == &#39;FINALIZADA&#39;
+assert estado(&#39;S-FUERA&#39;)[&#39;estado&#39;] == &#39;RECHAZADA&#39;
+assert estado(&#39;S-CAMBIO&#39;)[&#39;estado&#39;] == &#39;FINALIZADA&#39;
+assert estado(&#39;S-CAMBIO&#39;)[&#39;presupuesto&#39;][&#39;herramientas&#39;] == 1
+assert estado(&#39;S-CAMBIO&#39;)[&#39;presupuesto&#39;][&#39;transiciones&#39;] &lt;= 4
+assert (base / &#39;datos&#39; / &#39;horarios.txt&#39;).read_text(encoding=&#39;utf-8&#39;) == &#39;Lunes 08:00 — Laboratorio de arquitectura\n&#39;
+assert (base / &#39;evidencias&#39; / &#39;propuesta-S-CAMBIO.json&#39;).exists()
+eventos = [json.loads(linea) for linea in (base / &#39;traza&#39; / &#39;eventos.jsonl&#39;).read_text(encoding=&#39;utf-8&#39;).splitlines()]
+assert any(e[&#39;id&#39;] == &#39;S-CAMBIO&#39; and e[&#39;evento&#39;] == &#39;APPROVAL_REQUIRED&#39; for e in eventos)
+assert any(e[&#39;id&#39;] == &#39;S-CAMBIO&#39; and e.get(&#39;herramienta&#39;) == &#39;registrar_propuesta&#39; for e in eventos)
+print(&#39;Aceptación aprobada: estados, presupuesto, aprobación, traza e invariante verificados.&#39;)
+PY</code></pre>
+<h2 id="evidencia-esperada">Evidencia esperada</h2>
+<p>Entregue o conserve para su portafolio:</p>
+<ul>
+<li><code>agente.py</code>, <code>solicitudes.json</code> y el contrato de estados de este taller anotado con una decisión propia.</li>
+<li><code>estado/S-LECTURA.json</code>, <code>estado/S-FUERA.json</code> y <code>estado/S-CAMBIO.json</code>.</li>
+<li><code>traza/eventos.jsonl</code>, donde se vea <code>APPROVAL_REQUIRED</code>, la transición posterior y <code>TOOL_OK</code> de cada herramienta usada.</li>
+<li><code>aprobacion.json</code>, <code>evidencias/propuesta-S-CAMBIO.json</code> y la salida de la comprobación de invariantes.</li>
+<li>Una declaración breve del uso de IA: herramienta (si hubo), propósito y qué comprobó personalmente. Si no hubo uso, declárelo.</li>
+</ul>
+<h2 id="criterios-de-aceptación">Criterios de aceptación</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />El programa funciona con Python 3 estándar, sin red, credenciales, paquetes, modelos remotos ni datos reales.</label></li>
+<li><label><input type="checkbox" />Cada estado final corresponde a una transición permitida de la tabla; no hay atajos desde pendiente a finalizada.</label></li>
+<li><label><input type="checkbox" />Ninguna ejecución supera 4 transiciones ni 1 llamada de herramienta.</label></li>
+<li><label><input type="checkbox" /><code>S-FUERA</code> queda rechazada y no invoca herramienta alguna.</label></li>
+<li><label><input type="checkbox" /><code>S-CAMBIO</code> se detiene primero en <code>PENDIENTE_APROBACION</code>; sólo una decisión humana <code>aprobada</code> permite registrar la propuesta simulada.</label></li>
+<li><label><input type="checkbox" />El archivo <code>datos/horarios.txt</code> conserva el mismo contenido antes y después de todos los casos.</label></li>
+<li><label><input type="checkbox" />La traza permite reconstruir solicitud, transición, herramienta, motivo de parada y puerta de aprobación sin datos sensibles.</label></li>
+</ul>
+<h2 id="reflexión-crítica">Reflexión crítica</h2>
+<ol type="1">
+<li>¿Qué propiedad se perdería si la aprobación fuera una instrucción de texto en vez de una transición del controlador?</li>
+<li>¿Qué evidencia adicional necesitaría para sustituir la propuesta simulada por una acción externa real?</li>
+<li>Si una solicitud legítima requiere dos herramientas, ¿cómo modificaría el presupuesto y qué prueba negativa añadiría antes de elevarlo?</li>
+<li>¿Por qué registrar una traza determinista sin hora ni datos personales puede ser útil para pruebas, y qué datos operativos mínimos agregaría después en un entorno autorizado?</li>
+</ol>
+<h2 id="rúbrica-20-puntos">Rúbrica (20 puntos)</h2>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 40%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th>Criterio</th>
+<th style="text-align: right;">Puntos</th>
+<th>Evidencia de logro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Máquina de estados y condiciones de parada</td>
+<td style="text-align: right;">4</td>
+<td>Transiciones permitidas y casos final/pending coherentes</td>
+</tr>
+<tr>
+<td>Contrato de herramientas y mínimo privilegio</td>
+<td style="text-align: right;">4</td>
+<td>Lectura aislada; propuesta simulada sin modificar el dato base</td>
+</tr>
+<tr>
+<td>Presupuesto y comportamiento determinista</td>
+<td style="text-align: right;">3</td>
+<td>Límites codificados y comprobados en la evidencia</td>
+</tr>
+<tr>
+<td>Puerta de aprobación humana</td>
+<td style="text-align: right;">4</td>
+<td>Primera ejecución pendiente y decisión explícita antes de la propuesta</td>
+</tr>
+<tr>
+<td>Traza e invariantes verificables</td>
+<td style="text-align: right;">3</td>
+<td>JSONL, estados y comprobación local reproducible</td>
+</tr>
+<tr>
+<td>Reflexión y transparencia de IA</td>
+<td style="text-align: right;">2</td>
+<td>Límites, riesgo residual y uso de IA declarados</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Aprobación:</strong> 14/20 y cumplimiento obligatorio de todos los criterios de aceptación de seguridad. Una acción externa, una mutación del horario base o una aprobación omitida invalida el taller hasta su corrección.</p>
+<h2 id="relación-con-el-proyecto-integrador">Relación con el proyecto integrador</h2>
+<p>Esta práctica aporta evidencia al Sprint 3: modelo de estado, contrato de herramienta, política de aprobación y prueba negativa. Se alinea con RA3: implementar agentes controlados con privilegio mínimo y evidencia verificable.</p>
+<button class="leido-btn" type="button" data-leido-id="clase/06-agentes/taller-agente-acotado.html">Marcar como leída</button><div class="paginacion"><a href="evaluacion.html"><span class="et">← Anterior</span>Evaluación M06 · Agentes y sistemas multiagente</a><a class="sig" href="ai-agents.html"><span class="et">Siguiente →</span>AI Agents</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=121; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/actividad-discovery-agentico.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/taller-decisiones-agenticas.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/laboratorio-fallos-de-herramientas.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/04-fundamentos-ia/ficha-sistema-ia-y-evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/laboratorio-rag-local.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/taller-agente-acotado.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/laboratorio-mcp-local-seguro.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/ejercicio-sdd-de-punta-a-punta.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/plan-entrega-operable.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/paquete-aseguramiento-agentico.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/plantilla-capstone-sdlc-agentico.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

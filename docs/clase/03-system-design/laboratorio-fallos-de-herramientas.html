@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio: fallos parciales de herramientas agénticas · M03 System Design y sistemas distribuidos</title>
+<meta name="description" content="&gt; Material pedagógico propio. Este laboratorio profundiza M03 y prepara el gate de operación del proyecto ABP. Simula localmente una herramienta de consulta; no llama APIs, no requ">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Laboratorio: fallos parciales de herramientas agénticas · M03 System Design y sistemas distribuidos">
+<meta property="og:description" content="&gt; Material pedagógico propio. Este laboratorio profundiza M03 y prepara el gate de operación del proyecto ABP. Simula localmente una herramienta de consulta; no llama APIs, no requ">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/03-system-design/laboratorio-fallos-de-herramientas.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#objetivo">Objetivo</a></li><li class="h2"><a href="#prerrequisitos">Prerrequisitos</a></li><li class="h2"><a href="#caso-de-trabajo">Caso de trabajo</a></li><li class="h2"><a href="#procedimiento">Procedimiento</a></li><li class="h2"><a href="#evidencia-esperada">Evidencia esperada</a></li><li class="h2"><a href="#criterios-de-aceptación">Criterios de aceptación</a></li><li class="h2"><a href="#reflexión">Reflexión</a></li><li class="h2"><a href="#rúbrica-100-puntos">Rúbrica (100 puntos)</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M03 System Design y sistemas distribuidos</a><span>/</span><span>Laboratorio: fallos parciales de herramientas agénticas</span></div><p class="tipo-contenido">evaluación estudiantil</p><h1 id="laboratorio-fallos-parciales-de-herramientas-agénticas">Laboratorio: fallos parciales de herramientas agénticas</h1>
+<blockquote>
+<p><strong>Material pedagógico propio.</strong> Este laboratorio profundiza M03 y prepara el gate de operación del proyecto ABP. Simula localmente una herramienta de consulta; no llama APIs, no requiere credenciales y no ejecuta efectos externos.</p>
+</blockquote>
+<h2 id="objetivo">Objetivo</h2>
+<p>Diseñar una respuesta segura ante timeout, error transitorio y resultado tardío de una herramienta usada por un agente. El estudiante modelará estado durable, clave idempotente, límite de tiempo, degradación y aprobación humana, y demostrará el manejo con una simulación determinista.</p>
+<h2 id="prerrequisitos">Prerrequisitos</h2>
+<ul>
+<li>M01 y M02: ASR, ADR, límites y contratos de herramientas.</li>
+<li>M03: fallo parcial, timeout, idempotencia, estado durable, consistencia y degradación.</li>
+<li>Python 3 estándar y editor de texto. La actividad se ejecuta sólo en un directorio local vacío.</li>
+</ul>
+<h2 id="caso-de-trabajo">Caso de trabajo</h2>
+<p>El agente ficticio <code>ConsultaEstado</code> usa una herramienta de sólo lectura para consultar una solicitud. La interfaz tiene un plazo de 2 segundos. La herramienta puede responder <code>ok</code>, tardar demasiado o devolver <code>error_transitorio</code>. Cuando no hay respuesta confirmada, el agente debe informar <code>pendiente</code>; nunca debe afirmar <code>resuelta</code> ni enviar una notificación. Toda notificación queda como solicitud para aprobación humana.</p>
+<h2 id="procedimiento">Procedimiento</h2>
+<ol type="1">
+<li>Cree un directorio vacío y los archivos <code>plan-fallos.md</code>, <code>simular.py</code> y <code>verificar.py</code>.</li>
+<li>En <code>plan-fallos.md</code>, escriba una línea para cada etiqueta: <code>ESTADO_DURABLE:</code>, <code>CLAVE_IDEMPOTENTE:</code>, <code>DEADLINE:</code>, <code>TIMEOUT:</code>, <code>TIMEOUT_RESPUESTA:</code>, <code>ERROR_RESPUESTA:</code>, <code>TARDIA_RESPUESTA:</code>, <code>REINTENTO:</code>, <code>APROBACION_HUMANA:</code>, <code>METRICA:</code> y <code>REVISION:</code>. Explique qué respuesta recibe la persona en cada fallo y cómo se evita duplicar una solicitud.</li>
+<li>Copie en <code>simular.py</code> el siguiente programa. Ejecútelo con <code>python3 simular.py</code> y conserve su salida en <code>traza.txt</code> mediante <code>python3 simular.py | tee traza.txt</code>.</li>
+</ol>
+<pre class="python"><code>CASOS = (
+    (&quot;ok&quot;, &quot;resuelta&quot;),
+    (&quot;timeout&quot;, &quot;pendiente&quot;),
+    (&quot;error_transitorio&quot;, &quot;pendiente&quot;),
+    (&quot;respuesta_tardia&quot;, &quot;pendiente&quot;),
+)
+
+vistas = {}
+for clave, respuesta_esperada in CASOS:
+    estado_durable = &quot;recibida&quot;
+    if clave == &quot;ok&quot;:
+        estado_durable = &quot;resuelta&quot;
+    # Un timeout o una respuesta tardía no confirma que la herramienta no actuó.
+    vista = estado_durable if clave == &quot;ok&quot; else &quot;pendiente&quot;
+    vistas[clave] = vista
+    print(f&quot;caso={clave} durable={estado_durable} vista={vista} aprobacion=pendiente&quot;)
+    assert vista == respuesta_esperada
+
+assert len(vistas) == 4
+print(&quot;Simulación aprobada: los fallos degradan sin afirmar resultados no confirmados.&quot;)</code></pre>
+<ol start="4" type="1">
+<li>Explique en <code>plan-fallos.md</code> por qué <code>respuesta_tardia</code> conserva una vista <code>pendiente</code> aunque el estado durable pudiera cambiar después. Indique qué proceso local de reconciliación revisaría la clave idempotente antes de actualizar la vista.</li>
+<li>Copie el siguiente verificador en <code>verificar.py</code> y ejecútelo con <code>python3 verificar.py</code>:</li>
+</ol>
+<pre class="python"><code>from pathlib import Path
+
+plan = Path(&quot;plan-fallos.md&quot;).read_text(encoding=&quot;utf-8&quot;)
+traza = Path(&quot;traza.txt&quot;).read_text(encoding=&quot;utf-8&quot;)
+etiquetas = (
+    &quot;ESTADO_DURABLE:&quot;, &quot;CLAVE_IDEMPOTENTE:&quot;, &quot;DEADLINE:&quot;, &quot;TIMEOUT:&quot;,
+    &quot;TIMEOUT_RESPUESTA:&quot;, &quot;ERROR_RESPUESTA:&quot;, &quot;TARDIA_RESPUESTA:&quot;,
+    &quot;REINTENTO:&quot;, &quot;APROBACION_HUMANA:&quot;, &quot;METRICA:&quot;, &quot;REVISION:&quot;,
+)
+faltan = [x for x in etiquetas if x not in plan]
+if faltan:
+    raise SystemExit(&quot;Faltan etiquetas: &quot; + &quot;, &quot;.join(faltan))
+requeridas = (&quot;caso=timeout&quot;, &quot;caso=error_transitorio&quot;, &quot;caso=respuesta_tardia&quot;,
+              &quot;vista=pendiente&quot;, &quot;Simulación aprobada&quot;)
+if any(x not in traza for x in requeridas):
+    raise SystemExit(&quot;La traza no demuestra todos los fallos esperados.&quot;)
+if &quot;[&quot; in plan or &quot;]&quot; in plan:
+    raise SystemExit(&quot;Reemplace los marcadores entre corchetes.&quot;)
+print(&quot;Laboratorio aprobado: plan y traza de fallos parciales completos.&quot;)</code></pre>
+<ol start="6" type="1">
+<li>Revise con una pareja: una persona intenta interpretar el timeout como ausencia de efecto; la otra debe refutarlo con el estado durable, la clave y la respuesta degradada. Registre una mejora en <code>REVISION:</code>.</li>
+</ol>
+<h2 id="evidencia-esperada">Evidencia esperada</h2>
+<ul>
+<li><code>plan-fallos.md</code> con política de timeout, reintento, idempotencia, estado durable, aprobación y métrica.</li>
+<li><code>traza.txt</code> con cuatro casos y el mensaje <code>Simulación aprobada: los fallos degradan sin afirmar resultados no confirmados.</code></li>
+<li>Salida local: <code>Laboratorio aprobado: plan y traza de fallos parciales completos.</code></li>
+<li>Una explicación de la reconciliación que no confunda timeout con ausencia de efecto.</li>
+</ul>
+<h2 id="criterios-de-aceptación">Criterios de aceptación</h2>
+<ul>
+<li>Los casos timeout, error transitorio y respuesta tardía presentan <code>pendiente</code>, no una confirmación inventada.</li>
+<li>El plan asocia una clave idempotente con estado durable y define una revisión o reconciliación.</li>
+<li>La aprobación humana se conserva para cualquier notificación o efecto externo.</li>
+<li>Existe una métrica para detectar pendientes que no se reconcilian o reintentos excesivos.</li>
+<li>Ambos scripts pasan localmente con Python estándar y sin conexión de red.</li>
+</ul>
+<h2 id="reflexión">Reflexión</h2>
+<p>¿En qué tipo de dato no sería aceptable mostrar <code>pendiente</code> durante mucho tiempo? Proponga una métrica y un límite que obliguen a cambiar el diseño, explicando el intercambio entre disponibilidad, certeza y experiencia de la persona.</p>
+<h2 id="rúbrica-100-puntos">Rúbrica (100 puntos)</h2>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 40%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th>Criterio</th>
+<th style="text-align: right;">Puntos</th>
+<th>Evidencia de logro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modelo de fallo parcial y respuesta degradada</td>
+<td style="text-align: right;">25</td>
+<td>Distingue timeout, error y respuesta tardía sin inventar certeza.</td>
+</tr>
+<tr>
+<td>Estado, idempotencia y reconciliación</td>
+<td style="text-align: right;">25</td>
+<td>Clave, estado durable y proceso de revisión evitan duplicación.</td>
+</tr>
+<tr>
+<td>Seguridad de la herramienta</td>
+<td style="text-align: right;">20</td>
+<td>Conserva sólo lectura y aprobación humana para efectos externos.</td>
+</tr>
+<tr>
+<td>Evidencia reproducible de la simulación</td>
+<td style="text-align: right;">20</td>
+<td>Traza completa y verificador aprobado en entorno local.</td>
+</tr>
+<tr>
+<td>Reflexión y mejora por pares</td>
+<td style="text-align: right;">10</td>
+<td>Explicita un límite y una condición que exigiría rediseño.</td>
+</tr>
+</tbody>
+</table>
+<button class="leido-btn" type="button" data-leido-id="clase/03-system-design/laboratorio-fallos-de-herramientas.html">Marcar como leída</button><div class="paginacion"><a href="evaluacion.html"><span class="et">← Anterior</span>Evaluación M03 · System Design y sistemas distribuidos</a><a class="sig" href="agent-and-tool-gateways.html"><span class="et">Siguiente →</span>Agent &amp; Tool Gateways</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=121; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/actividad-discovery-agentico.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/taller-decisiones-agenticas.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/laboratorio-fallos-de-herramientas.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/04-fundamentos-ia/ficha-sistema-ia-y-evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/laboratorio-rag-local.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/taller-agente-acotado.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/laboratorio-mcp-local-seguro.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/ejercicio-sdd-de-punta-a-punta.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/plan-entrega-operable.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/paquete-aseguramiento-agentico.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/plantilla-capstone-sdlc-agentico.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

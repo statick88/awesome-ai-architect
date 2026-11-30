@@ -64,17 +64,17 @@
   },
   "unidades_autor": {
     "M00": ["modulos/00-panorama/README.md", "modulos/00-panorama/evaluacion.md"],
-    "M01": ["modulos/01-fundamentos/README.md", "modulos/01-fundamentos/evaluacion.md"],
-    "M02": ["modulos/02-patrones-estilos/README.md", "modulos/02-patrones-estilos/evaluacion.md"],
-    "M03": ["modulos/03-system-design/README.md", "modulos/03-system-design/evaluacion.md"],
-    "M04": ["modulos/04-fundamentos-ia/README.md", "modulos/04-fundamentos-ia/evaluacion.md"],
-    "M05": ["modulos/05-rag-conocimiento/README.md", "modulos/05-rag-conocimiento/evaluacion.md"],
-    "M06": ["modulos/06-agentes-multiagente/README.md", "modulos/06-agentes-multiagente/evaluacion.md"],
-    "M07": ["modulos/07-skills-mcp-contexto/README.md", "modulos/07-skills-mcp-contexto/evaluacion.md"],
-    "M08": ["modulos/08-sdd-desarrollo-ia/README.md", "modulos/08-sdd-desarrollo-ia/evaluacion.md"],
-    "M09": ["modulos/09-infraestructura-escalabilidad/README.md", "modulos/09-infraestructura-escalabilidad/evaluacion.md"],
-    "M10": ["modulos/10-seguridad-evaluacion-observabilidad/README.md", "modulos/10-seguridad-evaluacion-observabilidad/evaluacion.md"],
-    "M11": ["modulos/11-proyecto-integrador/README.md", "modulos/11-proyecto-integrador/evaluacion.md"]
+    "M01": ["modulos/01-fundamentos/README.md", "modulos/01-fundamentos/evaluacion.md", "modulos/01-fundamentos/actividad-discovery-agentico.md"],
+    "M02": ["modulos/02-patrones-estilos/README.md", "modulos/02-patrones-estilos/evaluacion.md", "modulos/02-patrones-estilos/taller-decisiones-agenticas.md"],
+    "M03": ["modulos/03-system-design/README.md", "modulos/03-system-design/evaluacion.md", "modulos/03-system-design/laboratorio-fallos-de-herramientas.md"],
+    "M04": ["modulos/04-fundamentos-ia/README.md", "modulos/04-fundamentos-ia/evaluacion.md", "modulos/04-fundamentos-ia/ficha-sistema-ia-y-evaluacion.md"],
+    "M05": ["modulos/05-rag-conocimiento/README.md", "modulos/05-rag-conocimiento/evaluacion.md", "modulos/05-rag-conocimiento/laboratorio-rag-local.md"],
+    "M06": ["modulos/06-agentes-multiagente/README.md", "modulos/06-agentes-multiagente/evaluacion.md", "modulos/06-agentes-multiagente/taller-agente-acotado.md"],
+    "M07": ["modulos/07-skills-mcp-contexto/README.md", "modulos/07-skills-mcp-contexto/evaluacion.md", "modulos/07-skills-mcp-contexto/laboratorio-mcp-local-seguro.md"],
+    "M08": ["modulos/08-sdd-desarrollo-ia/README.md", "modulos/08-sdd-desarrollo-ia/evaluacion.md", "modulos/08-sdd-desarrollo-ia/ejercicio-sdd-de-punta-a-punta.md"],
+    "M09": ["modulos/09-infraestructura-escalabilidad/README.md", "modulos/09-infraestructura-escalabilidad/evaluacion.md", "modulos/09-infraestructura-escalabilidad/plan-entrega-operable.md"],
+    "M10": ["modulos/10-seguridad-evaluacion-observabilidad/README.md", "modulos/10-seguridad-evaluacion-observabilidad/evaluacion.md", "modulos/10-seguridad-evaluacion-observabilidad/paquete-aseguramiento-agentico.md"],
+    "M11": ["modulos/11-proyecto-integrador/README.md", "modulos/11-proyecto-integrador/evaluacion.md", "modulos/11-proyecto-integrador/plantilla-capstone-sdlc-agentico.md"]
   },
   "modulo": [
     { "id": "M00", "slug": "00-panorama", "icono": "🗺️",

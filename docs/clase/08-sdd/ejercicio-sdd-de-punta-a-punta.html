@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejercicio M08 · Ciclo SDD agéntico de punta a punta · M08 SDD y desarrollo asistido por IA</title>
+<meta name="description" content="&gt; Alineación: M08, proyecto integrador: sprint 4 calidad y entrega; RA4.">
+<meta name="generator" content="sitio/estatico">
+<meta property="og:title" content="Ejercicio M08 · Ciclo SDD agéntico de punta a punta · M08 SDD y desarrollo asistido por IA">
+<meta property="og:description" content="&gt; Alineación: M08, proyecto integrador: sprint 4 calidad y entrega; RA4.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="../../assets/estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127959;</text></svg>">
+
+</head>
+<body data-pagina="clase/08-sdd/ejercicio-sdd-de-punta-a-punta.html">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="../../index.html">
+      <span class="marca-ico" aria-hidden="true">&#127959;</span>
+      <span class="marca-txt">Academia de Arquitectura de Software e IA<small>es-EC</small></span>
+    </a>
+    <nav class="barra-nav" aria-label="Principal">
+      <a href="../../index.html#temario">Temario</a>
+      <a href="../../index.html#como">Cómo funciona</a>
+      <a href="../../index.html#repositorio">Repositorio</a>
+    </nav>
+    <button class="buscador-btn" id="btn-buscar" type="button" aria-label="Buscar">
+      <span>Buscar lecciones&hellip;</span><kbd>&#8984;K</kbd>
+    </button>
+  </div>
+</header>
+<main id="contenido">
+<div class="articulo"><nav class="indice" aria-label="Índice de la lección"><div class="indice-t">En esta lección</div><ul><li class="h2"><a href="#objetivo">Objetivo</a></li><li class="h2"><a href="#prerrequisitos">Prerrequisitos</a></li><li class="h2"><a href="#procedimiento">Procedimiento</a></li><li class="h3"><a href="#prepare-el-kata-local-y-su-línea-base">1. Prepare el kata local y su línea base</a></li><li class="h3"><a href="#escriba-la-especificación-antes-de-editar">2. Escriba la especificación antes de editar</a></li><li class="h3"><a href="#investigue-sin-cambiar-el-producto">3. Investigue sin cambiar el producto</a></li><li class="h3"><a href="#planifique-y-fije-el-límite-del-cambio">4. Planifique y fije el límite del cambio</a></li><li class="h3"><a href="#produzca-una-prueba-roja-red">5. Produzca una prueba roja (RED)</a></li><li class="h3"><a href="#implemente-el-cambio-mínimo-green">6. Implemente el cambio mínimo (GREEN)</a></li><li class="h3"><a href="#registre-la-crítica-de-revisión-asistida-por-ia">7. Registre la crítica de revisión asistida por IA</a></li><li class="h3"><a href="#tome-la-decisión-humana-de-integración">8. Tome la decisión humana de integración</a></li><li class="h2"><a href="#evidencia-esperada">Evidencia esperada</a></li><li class="h2"><a href="#criterios-de-aceptación">Criterios de aceptación</a></li><li class="h2"><a href="#reflexión">Reflexión</a></li><li class="h2"><a href="#rúbrica-20-puntos">Rúbrica (20 puntos)</a></li><li class="h2"><a href="#cobertura-s20s21">Cobertura S20–S21</a></li></ul></nav><article class="cuerpo"><div class="migas"><a href="../../index.html">Inicio</a><span>/</span><a href="index.html">M08 SDD y desarrollo asistido por IA</a><span>/</span><span>Ejercicio M08 · Ciclo SDD agéntico de punta a punta</span></div><p class="tipo-contenido">evaluación estudiantil</p><h1 id="ejercicio-m08-ciclo-sdd-agéntico-de-punta-a-punta">Ejercicio M08 · Ciclo SDD agéntico de punta a punta</h1>
+<blockquote>
+<p><strong>Material pedagógico propio.</strong></p>
+<p><strong>Alineación:</strong> M08, proyecto integrador: sprint 4 (calidad y entrega); RA4.</p>
+<p><strong>Metodología:</strong> ABP / Elaboración de Proyectos como evidencia incremental, con preparación invertida, práctica guiada, revisión crítica y decisión humana.</p>
+<p><strong>Seguridad:</strong> kata local y ficticio; Python estándar y Git local; sin red, cuentas, credenciales, paquetes, repositorios remotos ni sistemas reales.</p>
+</blockquote>
+<h2 id="objetivo">Objetivo</h2>
+<p>Completar un cambio pequeño con el ciclo completo de <em>Specification-Driven Development</em> (SDD): convertir una necesidad en especificación, investigar el comportamiento existente, elaborar un plan, limitar el <em>diff</em>, construir una prueba que falle, implementar el cambio, ejecutar controles automáticos, registrar una crítica de revisión asistida por IA y tomar una decisión humana explícita.</p>
+<p>El kata representa reservas ficticias de biblioteca. La regla nueva es: una misma persona no puede tener dos reservas del mismo libro en la misma franja. No se modifica una reserva existente ni se bloquean reservas de otras personas.</p>
+<h2 id="prerrequisitos">Prerrequisitos</h2>
+<ul>
+<li>Haber leído la <a href="indice.html">unidad M08</a> y comprender objetivo, no objetivo, criterio de aceptación y radio de cambio.</li>
+<li>Python 3 estándar disponible: <code>python3 --version</code>.</li>
+<li>Git disponible localmente: <code>git --version</code>.</li>
+<li>Editor de texto y terminal local.</li>
+</ul>
+<p>No se requiere cuenta, token, extensión, modelo, servicio de IA ni conexión de red. La crítica de IA de este ejercicio es un <em>fixture</em> pedagógico fijo para que el flujo sea reproducible; no debe presentarse como una revisión real de un proveedor.</p>
+<h2 id="procedimiento">Procedimiento</h2>
+<h3 id="prepare-el-kata-local-y-su-línea-base">1. Prepare el kata local y su línea base</h3>
+<p>Trabaje fuera de un repositorio de trabajo y únicamente con estos datos ficticios:</p>
+<pre class="sh"><code>mkdir -p ~/kata-sdd-reservas
+cd ~/kata-sdd-reservas
+git init
+git config user.name &quot;Estudiante Kata&quot;
+git config user.email &quot;estudiante@kata.local&quot;</code></pre>
+<p>Cree <code>reservas.py</code>:</p>
+<pre class="python"><code>def reservar(reservas, persona, libro, franja):
+    &quot;&quot;&quot;Registra una reserva ficticia y devuelve una copia del listado.&quot;&quot;&quot;
+    nueva_reserva = (persona, libro, franja)
+    return {&quot;estado&quot;: &quot;aceptada&quot;, &quot;reservas&quot;: reservas + [nueva_reserva]}</code></pre>
+<p>Cree <code>test_reservas.py</code>:</p>
+<pre class="python"><code>import unittest
+
+from reservas import reservar
+
+
+class ReservasTest(unittest.TestCase):
+    def test_acepta_primera_reserva(self):
+        resultado = reservar([], &quot;Ana&quot;, &quot;Clean Code&quot;, &quot;lunes-10&quot;)
+        self.assertEqual(&quot;aceptada&quot;, resultado[&quot;estado&quot;])
+        self.assertEqual(
+            [(&quot;Ana&quot;, &quot;Clean Code&quot;, &quot;lunes-10&quot;)], resultado[&quot;reservas&quot;]
+        )
+
+
+if __name__ == &quot;__main__&quot;:
+    unittest.main()</code></pre>
+<p>Ejecute la línea base y consérvela:</p>
+<pre class="sh"><code>python3 -m unittest -v | tee evidencia-linea-base.txt
+git add reservas.py test_reservas.py
+git commit -m &quot;kata: linea base de reservas&quot;</code></pre>
+<p>La prueba debe pasar. <code>evidencia-linea-base.txt</code> no se incluye en el cambio de producto: es evidencia local de que el kata empezó conocido y estable.</p>
+<h3 id="escriba-la-especificación-antes-de-editar">2. Escriba la especificación antes de editar</h3>
+<p>Cree <code>especificacion.md</code> con las etiquetas siguientes. Escriba respuestas concretas, no marcadores como <code>[pendiente]</code>.</p>
+<pre class="text"><code>OBJETIVO:
+ACTOR_Y_CONTEXTO:
+CRITERIO_ACEPTACION_1:
+CRITERIO_ACEPTACION_2:
+CASO_BORDE:
+NO_OBJETIVO:
+CONTRATO_DE_SALIDA:
+RADIO_AUTORIZADO:
+ARCHIVOS_PROHIBIDOS:
+RIESGO:
+PRUEBA_DE_ACEPTACION:</code></pre>
+<p>La especificación debe exigir que la segunda reserva idéntica devuelva <code>estado</code> igual a <code>rechazada_duplicada</code> y conserve sin cambios la lista recibida. Debe exigir también que una reserva de otra persona, otro libro o otra franja siga siendo aceptable. El contrato de salida debe indicar qué claves devuelve el diccionario en ambos resultados.</p>
+<h3 id="investigue-sin-cambiar-el-producto">3. Investigue sin cambiar el producto</h3>
+<p>Cree <code>investigacion.md</code>. Registre evidencia local, con ruta, observación y consecuencia para el cambio:</p>
+<table>
+<thead>
+<tr>
+<th>Fuente local</th>
+<th>Observación verificable</th>
+<th>Consecuencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reservas.py</code></td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td><code>test_reservas.py</code></td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td><code>especificacion.md</code></td>
+<td>…</td>
+<td>…</td>
+</tr>
+</tbody>
+</table>
+<p>Añada un apartado <code>SUPUESTOS_Y_DUDAS:</code>. Declare, como mínimo, que las reservas son tuplas de tres valores y que el kata no tiene persistencia, concurrencia, notificaciones ni usuarios reales. Si una duda no puede resolverse con los tres archivos locales, márquela como riesgo; no invente una fuente ni consulte datos externos.</p>
+<h3 id="planifique-y-fije-el-límite-del-cambio">4. Planifique y fije el límite del cambio</h3>
+<p>Cree <code>plan.md</code> con estas secciones:</p>
+<pre class="text"><code>HIPOTESIS:
+PASO_1_PRUEBA_ROJA:
+PASO_2_IMPLEMENTACION_MINIMA:
+PASO_3_CONTROLES:
+ARCHIVOS_PERMITIDOS: reservas.py, test_reservas.py
+ARCHIVOS_DE_EVIDENCIA: especificacion.md, investigacion.md, plan.md, revision-ia.md, decision-humana.md
+NO_CAMBIAR: interfaz de la función, datos ficticios de entrada, dependencias, configuración de Git
+CRITERIO_DE_PARADA:</code></pre>
+<p>El plan sólo autoriza modificar <code>reservas.py</code> y <code>test_reservas.py</code>; los archivos de evidencia documentan el proceso. Una necesidad de cambiar otro archivo exige detenerse, actualizar especificación y plan, y obtener una nueva decisión humana antes de editarlo.</p>
+<p>Antes de implementar, compruebe que no hay cambios inesperados:</p>
+<pre class="sh"><code>git status --short
+git diff --check</code></pre>
+<h3 id="produzca-una-prueba-roja-red">5. Produzca una prueba roja (RED)</h3>
+<p>Añada a <code>ReservasTest</code> una prueba para una segunda reserva idéntica. Debe comprobar que el resultado tiene <code>estado == "rechazada_duplicada"</code> y que <code>reservas</code> permanece igual a la lista inicial. Ejecute:</p>
+<pre class="sh"><code>python3 -m unittest -v | tee evidencia-red.txt</code></pre>
+<p>La prueba nueva debe fallar con la línea base. Si pasa, la prueba no demuestra el requisito: corríjala antes de implementar. Conserve la salida, incluyendo el fallo esperado.</p>
+<h3 id="implemente-el-cambio-mínimo-green">6. Implemente el cambio mínimo (GREEN)</h3>
+<p>Modifique únicamente <code>reservas.py</code> para detectar una tupla idéntica ya presente. Cuando exista, devuelva exactamente:</p>
+<pre class="python"><code>{&quot;estado&quot;: &quot;rechazada_duplicada&quot;, &quot;reservas&quot;: reservas}</code></pre>
+<p>Cuando no exista, preserve el comportamiento de aceptación de la línea base. No cambie la firma de <code>reservar</code>, no agregue bibliotecas y no convierta el kata en una base de datos o servicio.</p>
+<p>Agregue dos pruebas de protección: una reserva del mismo libro y franja para otra persona, y una reserva de la misma persona y libro en otra franja. Ambas deben ser aceptadas. Ejecute los controles:</p>
+<pre class="sh"><code>python3 -m unittest -v | tee evidencia-green.txt
+python3 -m py_compile reservas.py test_reservas.py
+git diff --check
+git diff -- reservas.py test_reservas.py | tee diff-acotado.patch
+git diff --stat</code></pre>
+<p>Revise que el <em>diff</em> de producto sólo enumere <code>reservas.py</code> y <code>test_reservas.py</code>, y que <code>diff-acotado.patch</code> no incluya secretos, rutas personales ni cambios fuera del radio.</p>
+<h3 id="registre-la-crítica-de-revisión-asistida-por-ia">7. Registre la crítica de revisión asistida por IA</h3>
+<p>Cree <code>revision-ia.md</code> con la siguiente crítica fija. Es un <em>fixture</em> que representa una primera revisión de IA: no es autoridad para aceptar el cambio ni evidencia de que un modelo real revisó el código.</p>
+<pre class="md"><code>## Crítica de IA simulada
+
+- **Hallazgo alto:** si la implementación devuelve una lista nueva al rechazar, podría incumplir el contrato de conservar la lista recibida; revise identidad/contenido según la especificación.
+- **Hallazgo medio:** una comparación de tuplas completas protege la regla actual, pero el kata no modela concurrencia ni persistencia; no afirme que resuelve esos problemas.
+- **Hallazgo bajo:** verifique que las tres pruebas de aceptación cubren duplicado, otra persona y otra franja.
+
+## Verificación humana de la crítica
+HALLAZGO_ALTO: aceptado / descartado, con evidencia:
+HALLAZGO_MEDIO: aceptado / fuera de alcance, con evidencia:
+HALLAZGO_BAJO: aceptado / descartado, con evidencia:
+LIMITES_DE_LA_REVISION_IA:
+USO_REAL_DE_IA: no usado en este kata / herramienta, propósito y verificación:</code></pre>
+<p>Contraste cada hallazgo con <code>especificacion.md</code>, pruebas y <em>diff</em>. No cambie el alcance para cubrir concurrencia o persistencia: regístrelas como límites fuera de alcance.</p>
+<h3 id="tome-la-decisión-humana-de-integración">8. Tome la decisión humana de integración</h3>
+<p>Cree <code>decision-humana.md</code> con estas etiquetas:</p>
+<pre class="text"><code>DECISION: integrar / devolver_para_correccion
+RESPONSABLE_HUMANO:
+CRITERIOS_REVISADOS:
+EVIDENCIA_DE_PRUEBAS:
+EVIDENCIA_DE_DIFF_ACOTADO:
+RESPUESTA_A_REVISION_IA:
+RIESGOS_RESIDUALES:
+RAZONAMIENTO_DE_LA_DECISION:</code></pre>
+<p>La persona responsable decide después de leer la especificación, la investigación, el plan, las salidas de prueba y la crítica. Si decide <code>devolver_para_correccion</code>, describa el defecto y repita desde el paso correspondiente. Si decide <code>integrar</code>, cree un commit local:</p>
+<pre class="sh"><code>git add reservas.py test_reservas.py especificacion.md investigacion.md plan.md revision-ia.md decision-humana.md
+git commit -m &quot;feat: rechazar reservas duplicadas&quot;
+git status --short</code></pre>
+<p>No haga <code>push</code>, no abra una solicitud remota y no sustituya la decisión humana por una salida de IA.</p>
+<h2 id="evidencia-esperada">Evidencia esperada</h2>
+<ul>
+<li>Kata local con <code>reservas.py</code> y <code>test_reservas.py</code> sin dependencias externas.</li>
+<li><code>especificacion.md</code>, <code>investigacion.md</code> y <code>plan.md</code> que conecten necesidad, evidencia local, límite y estrategia de prueba.</li>
+<li><code>evidencia-linea-base.txt</code>, <code>evidencia-red.txt</code> y <code>evidencia-green.txt</code>, mostrando respectivamente línea base verde, fallo esperado y suite verde.</li>
+<li><code>diff-acotado.patch</code> y salida de <code>git diff --stat</code> que permitan auditar el radio de producto.</li>
+<li><code>revision-ia.md</code> con crítica simulada, contraste humano y declaración honesta de uso de IA.</li>
+<li><code>decision-humana.md</code> con aceptación o devolución justificada y riesgos residuales.</li>
+</ul>
+<h2 id="criterios-de-aceptación">Criterios de aceptación</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />La especificación contiene objetivo, dos criterios observables, caso borde, no objetivo, contrato, riesgo, prueba y radio explícito.</label></li>
+<li><label><input type="checkbox" />La investigación cita sólo los tres archivos locales y distingue observación de supuesto o duda.</label></li>
+<li><label><input type="checkbox" />La prueba duplicada falló antes de la implementación y pasó después de ella.</label></li>
+<li><label><input type="checkbox" />La suite verde incluye duplicado rechazado, primera reserva aceptada, otra persona aceptada y otra franja aceptada.</label></li>
+<li><label><input type="checkbox" /><code>python3 -m py_compile reservas.py test_reservas.py</code> y <code>git diff --check</code> terminan sin error.</label></li>
+<li><label><input type="checkbox" />El cambio de producto está limitado a <code>reservas.py</code> y <code>test_reservas.py</code>; no incorpora dependencias, red, credenciales, datos reales ni cambios de interfaz.</label></li>
+<li><label><input type="checkbox" />La crítica de IA simulada fue contrastada; la decisión de integrar o devolver está atribuida a una persona y no a la IA.</label></li>
+<li><label><input type="checkbox" />La decisión reconoce que concurrencia, persistencia y notificaciones están fuera de este kata.</label></li>
+</ul>
+<h2 id="reflexión">Reflexión</h2>
+<ol type="1">
+<li>¿Qué diferencia práctica produjo investigar el código local antes de pedir o aplicar una modificación?</li>
+<li>¿Qué habría permitido detectar el <em>diff</em> acotado que una suite verde no detecta?</li>
+<li>¿Por qué una crítica de IA, aun cuando parece razonable, necesita contraste con contrato, pruebas y alcance?</li>
+<li>Si el requisito cambiara a impedir duplicados concurrentes, ¿qué nueva especificación, evidencia y decisión arquitectónica serían necesarias antes de editar?</li>
+</ol>
+<h2 id="rúbrica-20-puntos">Rúbrica (20 puntos)</h2>
+<table>
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 40%" />
+<col style="width: 30%" />
+</colgroup>
+<thead>
+<tr>
+<th>Criterio</th>
+<th style="text-align: right;">Puntos</th>
+<th>Evidencia de logro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Especificación e investigación trazables</td>
+<td style="text-align: right;">4</td>
+<td>Criterios observables, no objetivo, fuentes locales y supuestos explícitos</td>
+</tr>
+<tr>
+<td>Plan y radio de cambio gobernados</td>
+<td style="text-align: right;">3</td>
+<td>Pasos verificables, lista permitida y condición de parada</td>
+</tr>
+<tr>
+<td>Pruebas RED/GREEN y controles automatizados</td>
+<td style="text-align: right;">5</td>
+<td>Fallo esperado, suite verde, compilación y <code>diff --check</code> sin error</td>
+</tr>
+<tr>
+<td>Implementación mínima y <em>diff</em> acotado</td>
+<td style="text-align: right;">3</td>
+<td>Sólo dos archivos de producto, contrato preservado y casos alternos cubiertos</td>
+</tr>
+<tr>
+<td>Crítica de IA, decisión humana y reflexión profesional</td>
+<td style="text-align: right;">5</td>
+<td>Contraste explícito, responsable, riesgos residuales y razonamiento defendible</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Nivel de aprobación:</strong> 14/20, con obligatorio en los criterios de pruebas, límite de cambio y decisión humana. No aprueba una entrega con evidencia inventada, una prueba roja ausente o un cambio fuera de radio sin una nueva autorización documentada.</p>
+<h2 id="cobertura-s20s21">Cobertura S20–S21</h2>
+<ul>
+<li><strong>S20:</strong> evalúa la etapa de construcción/calidad del SDLC agéntico desde las responsabilidades de desarrollo, QA, arquitectura y revisión humana. Aplica ABP mediante un incremento pequeño que conserva trazabilidad de requisito a evidencia; usa preparación invertida para estudiar M08 antes de la práctica y revisión crítica para contrastar la salida asistida por IA.</li>
+<li><strong>S21:</strong> ejecuta el marco curricular en M08 y Sprint 4, con RA4: especificación, investigación, plan, cambio verificable, controles automatizados, crítica de IA acotada y decisión humana. Produce artefactos reproducibles, criterios de aceptación y rúbrica evaluable sin servicios externos.</li>
+</ul>
+<button class="leido-btn" type="button" data-leido-id="clase/08-sdd/ejercicio-sdd-de-punta-a-punta.html">Marcar como leída</button><div class="paginacion"><a href="evaluacion.html"><span class="et">← Anterior</span>Evaluación M08 · SDD y desarrollo asistido por IA</a><a class="sig" href="specification-driven-development.html"><span class="et">Siguiente →</span>Specification-Driven Development</a></div></article></div></main>
+<footer class="pie">
+  <div class="pie-in">
+    <div class="pie-col">
+      <strong>Academia de Arquitectura de Software e IA</strong>
+      <p>Material derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">Alexey-Popov/awesome-ai-architect</a>, bajo licencia MIT. Traducciones parciales y material pedagógico propio en español (es-EC).</p>
+    </div>
+    <div class="pie-col">
+      <strong>Licencia</strong>
+      <p><a href="../../LICENSE">MIT — aviso de copyright original</a> · <a href="../../NOAI-ADDENDUM.md">NOAI Addendum</a></p>
+    </div>
+    <div class="pie-col">
+      <strong>Tu progreso</strong>
+      <p><span id="pie-progreso">0</span> de <span id="pie-total">0</span> lecciones marcadas como leídas. Se guarda solo en tu navegador.</p>
+      <button class="enlace-btn" id="btn-reset" type="button">Reiniciar progreso</button>
+    </div>
+  </div>
+</footer>
+<div class="modal" id="modal-buscar" hidden>
+  <div class="modal-fondo" data-cierra></div>
+  <div class="modal-caja" role="dialog" aria-modal="true" aria-label="Buscar">
+    <div class="modal-campo">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.35-4.35"/></svg>
+      <input type="search" id="input-buscar" placeholder="Buscar en Academia de Arquitectura de Software e IA..." autocomplete="off" spellcheck="false">
+      <kbd>ESC</kbd>
+    </div>
+    <ul class="modal-res" id="resultados" role="listbox"></ul>
+    <div class="modal-pie">↑↓ navegar · ⏎ abrir · esc cerrar</div>
+  </div>
+</div>
+<script>window.__BASE__="../../"; window.__TOTAL__=121; window.__LECCIONES__=["clase/00-panorama/indice.html", "clase/00-panorama/evaluacion.html", "clase/00-panorama/indice--raiz.html", "clase/00-panorama/ai-agents.html", "clase/00-panorama/NOAI-ADDENDUM.html", "clase/01-fundamentos/indice.html", "clase/01-fundamentos/evaluacion.html", "clase/01-fundamentos/actividad-discovery-agentico.html", "clase/01-fundamentos/solution-architecture-fundamentals.html", "clase/01-fundamentos/requirements-analysis.html", "clase/01-fundamentos/business-architecture.html", "clase/01-fundamentos/estimation-techniques.html", "clase/01-fundamentos/presales-architecture.html", "clase/01-fundamentos/architecture-modeling.html", "clase/01-fundamentos/technical-architecture.html", "clase/01-fundamentos/architecture-tools-practices.html", "clase/01-fundamentos/architecture-governance.html", "clase/01-fundamentos/architecture-assessment-maturity.html", "clase/02-patrones/indice.html", "clase/02-patrones/evaluacion.html", "clase/02-patrones/taller-decisiones-agenticas.html", "clase/02-patrones/architectural-patterns-styles.html", "clase/02-patrones/clean-architecture.html", "clase/02-patrones/quality-attributes.html", "clase/02-patrones/architecture-decision-records.html", "clase/02-patrones/ai-architecture-patterns.html", "clase/02-patrones/ai-workflow-automation.html", "clase/03-system-design/indice.html", "clase/03-system-design/evaluacion.html", "clase/03-system-design/laboratorio-fallos-de-herramientas.html", "clase/03-system-design/agent-and-tool-gateways.html", "clase/03-system-design/agent-loop-and-harness.html", "clase/03-system-design/agent-memory-architecture.html", "clase/03-system-design/ai-cost-and-token-economics.html", "clase/03-system-design/ai-request-path-and-gateways.html", "clase/03-system-design/authn-authz-for-ai.html", "clase/03-system-design/background-jobs-and-durable-workflows.html", "clase/03-system-design/caching-for-ai.html", "clase/03-system-design/context-engineering-as-architecture.html", "clase/03-system-design/data-movement-and-lifecycle.html", "clase/03-system-design/distributed-systems-foundations.html", "clase/03-system-design/eval-recipes-and-llm-judge.html", "clase/03-system-design/event-driven-ai-pipelines.html", "clase/03-system-design/idempotency-retries-delivery.html", "clase/03-system-design/kv-cache-and-memory-cost.html", "clase/03-system-design/llm-efficiency-techniques.html", "clase/03-system-design/model-customization-decision.html", "clase/03-system-design/multi-agent-and-agent-protocols.html", "clase/03-system-design/multi-region-and-ha.html", "clase/03-system-design/multi-tenancy-for-ai.html", "clase/03-system-design/prompt-and-semantic-caching.html", "clase/03-system-design/rate-limiting-and-throughput.html", "clase/03-system-design/realtime-and-multimodal-ai-architecture.html", "clase/03-system-design/reliability-and-failure-design.html", "clase/03-system-design/skills-mcp-rag-capability-layers.html", "clase/03-system-design/speculative-decoding-and-serving-engines.html", "clase/03-system-design/state-and-service-boundaries.html", "clase/03-system-design/sync-async-streaming-apis.html", "clase/04-fundamentos-ia/indice.html", "clase/04-fundamentos-ia/evaluacion.html", "clase/04-fundamentos-ia/ficha-sistema-ia-y-evaluacion.html", "clase/05-rag/indice.html", "clase/05-rag/evaluacion.html", "clase/05-rag/laboratorio-rag-local.html", "clase/05-rag/advanced-rag.html", "clase/05-rag/vector-stores-and-embeddings.html", "clase/05-rag/data-lakes-and-marts.html", "clase/05-rag/databases-for-ai.html", "clase/05-rag/genetic-memory.html", "clase/05-rag/data-scraping.html", "clase/06-agentes/indice.html", "clase/06-agentes/evaluacion.html", "clase/06-agentes/taller-agente-acotado.html", "clase/06-agentes/ai-agents.html", "clase/06-agentes/orchestration-frameworks.html", "clase/07-skills-mcp/indice.html", "clase/07-skills-mcp/evaluacion.html", "clase/07-skills-mcp/laboratorio-mcp-local-seguro.html", "clase/07-skills-mcp/model-context-protocol.html", "clase/07-skills-mcp/agentic-systems-architecture.html", "clase/07-skills-mcp/SKILL.html", "clase/07-skills-mcp/map-format.html", "clase/07-skills-mcp/SKILL--skills-save-project-memory.html", "clase/07-skills-mcp/project-memory-template.html", "clase/08-sdd/indice.html", "clase/08-sdd/evaluacion.html", "clase/08-sdd/ejercicio-sdd-de-punta-a-punta.html", "clase/08-sdd/specification-driven-development.html", "clase/08-sdd/ai-coding-foundations.html", "clase/08-sdd/context-model-prompt.html", "clase/08-sdd/ai-pr-review-automation.html", "clase/08-sdd/legacy-codebase.html", "clase/08-sdd/secure-model-selection-and-skills.html", "clase/08-sdd/multi-agent-coding-workflows.html", "clase/09-infraestructura/indice.html", "clase/09-infraestructura/evaluacion.html", "clase/09-infraestructura/plan-entrega-operable.html", "clase/09-infraestructura/cloud-infrastructure.html", "clase/09-infraestructura/inference-infrastructure.html", "clase/09-infraestructura/serving-and-scaling.html", "clase/09-infraestructura/cloud-for-ai.html", "clase/09-infraestructura/multi-cloud.html", "clase/09-infraestructura/on-device-vs-vm.html", "clase/09-infraestructura/model-routing.html", "clase/09-infraestructura/multi-llm.html", "clase/10-seguridad/indice.html", "clase/10-seguridad/evaluacion.html", "clase/10-seguridad/paquete-aseguramiento-agentico.html", "clase/10-seguridad/guardrails.html", "clase/10-seguridad/safety-and-security.html", "clase/10-seguridad/security-compliance.html", "clase/10-seguridad/red-teaming.html", "clase/10-seguridad/evaluation-and-observability.html", "clase/10-seguridad/observability.html", "clase/11-proyecto/indice.html", "clase/11-proyecto/evaluacion.html", "clase/11-proyecto/plantilla-capstone-sdlc-agentico.html", "clase/11-proyecto/career.html", "clase/11-proyecto/certifications.html", "clase/11-proyecto/courses.html", "clase/11-proyecto/interview-prep.html"];</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
