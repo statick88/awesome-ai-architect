@@ -8,3 +8,10 @@ Entrega tus respuestas, la tabla del laboratorio y el ADR. No uses datos reales.
 4. **Reflexión (10 puntos).** Identifica una limitación de tu evidencia y una prueba concreta para reducirla.
 
 Total: **100 puntos**. Se evalúa el razonamiento y el respaldo, no la elección de un proveedor.
+
+## Autoevaluación antes de entregar
+
+- Respondí cada apartado y respeté su puntaje.
+- Justifiqué mis decisiones con evidencia del caso o del laboratorio.
+- Diferencié lo que comprobé de lo que todavía debo validar.
+- Mantuve el ejercicio local, ficticio y sin datos personales ni credenciales.

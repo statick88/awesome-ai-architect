@@ -35,7 +35,7 @@ En una ruta interprovincial, que un bus no responda por radio no demuestra que n
 - **Deadline y timeout:** el plazo total limita la espera; cada llamada recibe un límite menor.
 - **Degradación:** ante un fallo, informar estado pendiente o reintentar de forma segura puede ser preferible a bloquear todo.
 
-## 7. Diagrama de arquitectura con fondo blanco
+## 7. Diagrama de arquitectura
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'background':'#ffffff','primaryColor':'#eef2ff','primaryTextColor':'#172554','primaryBorderColor':'#334155','lineColor':'#334155'}}}%%
@@ -108,7 +108,7 @@ PY
 
 ## 14. Evaluación formativa
 
-Completa la [evaluación M03](evaluacion.md), de **100 puntos**, después del laboratorio. La guía con rúbrica y soluciones está separada en [guia-docente.md](guia-docente.md).
+Completa la [evaluación M03](evaluacion.md), de **100 puntos**, después del laboratorio. Usa los criterios visibles en esta evaluación para revisar tu trabajo antes de entregarlo; explica tus decisiones y conserva la evidencia que las respalda.
 
 ## 15. Reflexión crítica
 

@@ -35,7 +35,7 @@ Antes de abrir una nueva ventanilla, una cooperativa define qué trámite atende
 - **ASR:** requisito que afecta decisiones amplias, por ejemplo seguridad, disponibilidad o rendimiento; merece análisis y trazabilidad explícitos.
 - **Escenario de calidad:** `fuente + estímulo + entorno + artefacto + respuesta + medida`. Ejemplo: «Cuando un socio autenticado consulta bajo carga normal, el servicio de estado responde en máximo 2 segundos en 95 de cada 100 solicitudes de prueba».
 
-## 7. Diagrama de arquitectura con fondo blanco
+## 7. Diagrama de arquitectura
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'background': '#ffffff', 'primaryColor': '#eef2ff', 'primaryTextColor': '#172554', 'primaryBorderColor': '#334155', 'lineColor': '#334155'}}}%%
@@ -117,7 +117,7 @@ PY
 
 ## 14. Evaluación formativa
 
-Resuelve la [evaluación M01](evaluacion.md) después del laboratorio. Tiene escala de **100 puntos** y separa comprensión, aplicación, decisión y verificación. Las respuestas esperadas y la rúbrica docente están en [guia-docente.md](guia-docente.md), archivo distinto del material de estudiante.
+Resuelve la [evaluación M01](evaluacion.md) después del laboratorio. Tiene escala de **100 puntos** y separa comprensión, aplicación, decisión y verificación. Usa los criterios visibles en esta evaluación para revisar tu trabajo antes de entregarlo; explica tus decisiones y conserva la evidencia que las respalda.
 
 ## 15. Reflexión crítica
 

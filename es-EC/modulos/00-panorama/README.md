@@ -31,7 +31,7 @@ En una biblioteca, el catálogo indica dónde buscar; una persona bibliotecaria 
 - **Restricción:** consultar solo documentos autorizados; no modificar expedientes.
 - **Límite del sistema:** búsqueda y generación pueden proponer una respuesta; el servicio de tickets evalúa permisos y registra la operación. Un texto generado no es una autorización.
 
-## 7. Diagrama de arquitectura con fondo blanco
+## 7. Diagrama de arquitectura
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'background': '#ffffff', 'primaryColor': '#eef2ff', 'primaryTextColor': '#172554', 'lineColor': '#334155'}}}%%

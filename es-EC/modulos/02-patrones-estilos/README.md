@@ -36,7 +36,7 @@ Una feria tiene puestos con tareas claras. Un solo recinto con puestos bien señ
 - **Clean Architecture:** las dependencias apuntan hacia reglas de negocio e interfaces; infraestructura queda como detalle externo.
 - **ADR:** conserva contexto, alternativa, decisión, consecuencias y condición de revisión.
 
-## 7. Diagrama de arquitectura con fondo blanco
+## 7. Diagrama de arquitectura
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'background':'#ffffff','primaryColor':'#eef2ff','primaryTextColor':'#172554','primaryBorderColor':'#334155','lineColor':'#334155'}}}%%
@@ -108,7 +108,7 @@ PY
 
 ## 14. Evaluación formativa
 
-Resuelve la [evaluación M02](evaluacion.md), de **100 puntos**, tras el laboratorio. La rúbrica y soluciones están separadas en [guia-docente.md](guia-docente.md).
+Resuelve la [evaluación M02](evaluacion.md), de **100 puntos**, tras el laboratorio. Usa los criterios visibles en esta evaluación para revisar tu trabajo antes de entregarlo; explica tus decisiones y conserva la evidencia que las respalda.
 
 ## 15. Reflexión crítica
 
