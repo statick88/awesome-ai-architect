@@ -35,7 +35,7 @@ Una bibliotecaria no responde una norma de memoria: localiza la versión vigente
 - **Evaluación:** casos con respuesta esperada, fuente esperada y casos donde se debe abstener.
 - **Retención:** define qué conservar, revisar o eliminar; evita conocimiento obsoleto y acumulación innecesaria.
 
-## 7. Diagrama de arquitectura con fondo blanco
+## 7. Diagrama de arquitectura
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'background':'#ffffff','primaryColor':'#eef2ff','primaryTextColor':'#172554','primaryBorderColor':'#334155','lineColor':'#334155'}}}%%
@@ -109,7 +109,7 @@ PY
 
 ## 14. Evaluación formativa
 
-Completa la [evaluación M05](evaluacion.md), de **100 puntos**, después del laboratorio. La rúbrica y soluciones están separadas en [guia-docente.md](guia-docente.md).
+Completa la [evaluación M05](evaluacion.md), de **100 puntos**, después del laboratorio. Usa los criterios visibles en esta evaluación para revisar tu trabajo antes de entregarlo; explica tus decisiones y conserva la evidencia que las respalda.
 
 ## 15. Reflexión crítica
 

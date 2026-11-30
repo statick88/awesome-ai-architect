@@ -35,7 +35,7 @@ Para reparar una bicicleta, una persona mecánica necesita el modelo, la falla y
 - **Menor privilegio:** la herramienta recibe solo recursos y operaciones necesarios, preferentemente lectura.
 - **Memoria de proyecto:** conserva hechos verificados y decisiones compactas; no secretos, suposiciones ni transcripciones.
 
-## 7. Diagrama de arquitectura con fondo blanco
+## 7. Diagrama de arquitectura
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'background':'#ffffff','primaryColor':'#eef2ff','primaryTextColor':'#172554','primaryBorderColor':'#334155','lineColor':'#334155'}}}%%
@@ -109,7 +109,7 @@ PY
 
 ## 14. Evaluación formativa
 
-Completa la [evaluación M07](evaluacion.md), de **100 puntos**. La rúbrica y soluciones están separadas en [guia-docente.md](guia-docente.md).
+Completa la [evaluación M07](evaluacion.md), de **100 puntos**. Usa los criterios visibles en esta evaluación para revisar tu trabajo antes de entregarlo; explica tus decisiones y conserva la evidencia que las respalda.
 
 ## 15. Reflexión crítica
 

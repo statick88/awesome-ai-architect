@@ -35,7 +35,7 @@ Una persona tutora puede sugerir qué tema estudiar a partir de ejercicios anter
 - **Humano en el circuito:** una persona revisa, confirma o rechaza cuando el impacto lo exige.
 - **Límite de acción:** una respuesta puede informar; un cambio de expediente requiere autorización y controles independientes.
 
-## 7. Diagrama de arquitectura con fondo blanco
+## 7. Diagrama de arquitectura
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'background':'#ffffff','primaryColor':'#eef2ff','primaryTextColor':'#172554','primaryBorderColor':'#334155','lineColor':'#334155'}}}%%
@@ -109,7 +109,7 @@ PY
 
 ## 14. Evaluación formativa
 
-Resuelve la [evaluación M04](evaluacion.md), de **100 puntos**, al terminar el laboratorio. La rúbrica y soluciones se encuentran separadas en [guia-docente.md](guia-docente.md).
+Resuelve la [evaluación M04](evaluacion.md), de **100 puntos**, al terminar el laboratorio. Usa los criterios visibles en esta evaluación para revisar tu trabajo antes de entregarlo; explica tus decisiones y conserva la evidencia que las respalda.
 
 ## 15. Reflexión crítica
 

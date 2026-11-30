@@ -35,7 +35,7 @@ Un asistente de ventanilla puede ordenar solicitudes y preparar un borrador, per
 - **Orquestación:** coordina pasos, plazos y recuperación; puede ser un flujo sencillo, no necesariamente un framework.
 - **Multiagente:** separa responsabilidades cuando sus contextos, políticas o criterios son distintos y el costo de coordinación se justifica.
 
-## 7. Diagrama de arquitectura con fondo blanco
+## 7. Diagrama de arquitectura
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'background':'#ffffff','primaryColor':'#eef2ff','primaryTextColor':'#172554','primaryBorderColor':'#334155','lineColor':'#334155'}}}%%
@@ -109,7 +109,7 @@ PY
 
 ## 14. Evaluación formativa
 
-Resuelve la [evaluación M06](evaluacion.md), de **100 puntos**. La guía separada con rúbrica y soluciones está en [guia-docente.md](guia-docente.md).
+Resuelve la [evaluación M06](evaluacion.md), de **100 puntos**. Usa los criterios visibles en esta evaluación para revisar tu trabajo antes de entregarlo; explica tus decisiones y conserva la evidencia que las respalda.
 
 ## 15. Reflexión crítica
 
