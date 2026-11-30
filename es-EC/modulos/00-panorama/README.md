@@ -1,6 +1,6 @@
 # Módulo 00 · Panorama general
 
-> **Material pedagógico propio.** Unidad introductoria de la academia; no es una traducción del repositorio de referencia.
+> **Unidad de inicio.** Aquí identificarás cómo recorrer el curso, practicar con casos ficticios y registrar decisiones con evidencia.
 
 ## 1. Pregunta introductoria
 

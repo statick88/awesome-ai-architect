@@ -529,9 +529,8 @@ def escribir_home(plan, total, total_original, claves_leccion):
         '<section class="hero"><div class="hero-in">'
         '<span class="eyebrow">es-EC · 12 módulos · %d lecciones</span>' % total
         + '<h1>Arquitectura de software <em>e IA</em>, en español</h1>'
-        + '<p>Academia personalizada construida sobre <strong>awesome-ai-architect</strong>: '
-          'material pedagógico propio en español junto con lecturas originales y traducciones parciales disponibles, con '
-          'seguimiento de lectura que se guarda en tu navegador.</p>'
+        + '<p>Aprende a diseñar, evaluar y justificar decisiones de arquitectura de software e IA. '
+          'Recorre 12 módulos con lecturas, laboratorios, evaluaciones y seguimiento de lectura guardado en tu navegador.</p>'
         + '<div class="hero-cta">'
         + '<a class="btn" href="clase/00-panorama/index.html">Empezar por el módulo 00</a>'
         + '<a class="btn btn-fantasma" href="#temario">Ver el temario</a>'
@@ -564,7 +563,7 @@ def escribir_home(plan, total, total_original, claves_leccion):
         + '</div></div></section>'
 
         + '<section class="seccion" id="repositorio"><div class="envoltura">'
-        + '<h2>Repositorio y licencia</h2>'
+        + '<h2>Créditos y licencia</h2>'
         + '<p>Contenido derivado de <a href="https://github.com/Alexey-Popov/awesome-ai-architect">'
           'Alexey-Popov/awesome-ai-architect</a> (MIT). Esta traducción y el material '
           'pedagógico propio en español (es-EC) se distribuyen bajo la misma licencia. '
