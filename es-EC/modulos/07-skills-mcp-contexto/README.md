@@ -4,7 +4,7 @@
 >
 > **Cobertura declarada:** presenta selección mínima de contexto, *skills* reutilizables y MCP como interoperabilidad controlada. Se orienta por [`model-context-protocol.md`](../../../ai-for-software-engineering-skills/model-context-protocol.md), [`agentic-systems-architecture.md`](../../../ai-for-software-engineering-skills/agentic-systems-architecture.md), [`SKILL.md`](../../../skills/map-legacy-codebase/SKILL.md), [`map-format.md`](../../../skills/map-legacy-codebase/references/map-format.md), [`SKILL.md`](../../../skills/save-project-memory/SKILL.md) y [`project-memory-template.md`](../../../skills/save-project-memory/assets/project-memory-template.md). No configura servidores MCP, credenciales, almacenamiento de memorias ni acceso a sistemas externos; son temas posteriores sujetos a política.
 
-## 1. Pregunta introductoria
+## 1. Pregunta
 
 Antes de pedir a una herramienta de IA que cambie un sistema de pagos ficticio, ¿qué archivos, reglas y pruebas debe conocer; y qué información debe quedar fuera?
 

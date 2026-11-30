@@ -4,7 +4,7 @@
 >
 > **Cobertura declarada:** introduce ciclos de agente, herramientas, estado, aprobación y orquestación a partir de [`ai-agents.md`](../../../ai-architecture-topics/ai-agents.md) y [`orchestration-frameworks.md`](../../../ai-architecture-topics/orchestration-frameworks.md). No implementa ReAct, frameworks, APIs, automatización de acciones, ni protocolos multiagente; esas áreas requieren unidades posteriores. Un sistema con varios agentes no se declara necesario ni más seguro por defecto.
 
-## 1. Pregunta introductoria
+## 1. Pregunta
 
 Una mesa de ayuda ficticia de una universidad recibe solicitudes repetitivas y algunas excepcionales. ¿Qué tarea puede proponer un agente, cuál debe aprobar una persona y cuándo basta un flujo determinista?
 

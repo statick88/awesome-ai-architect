@@ -1,12 +1,12 @@
 # Módulo 02 · Patrones y estilos arquitectónicos
 
-> **Material pedagógico propio.** Unidad panorámica de profundización (Etapas B y C), escrita originalmente para esta academia; no es una traducción ni declara cubrir los seis documentos asignados a M02.
+> **Material pedagógico propio.** Unidad panorámica de profundización (Etapas B y C), escrita originalmente para este curso; no es una traducción ni declara cubrir los seis documentos asignados a M02.
 >
 > **Trazabilidad.** Orientada por [`architectural-patterns-styles.md`](../../../solution-architecture/architectural-patterns-styles.md), [`clean-architecture.md`](../../../solution-architecture/clean-architecture.md), [`quality-attributes.md`](../../../solution-architecture/quality-attributes.md), [`architecture-decision-records.md`](../../../solution-architecture/architecture-decision-records.md), [`ai-architecture-patterns.md`](../../../ai-architecture-topics/ai-architecture-patterns.md) y [`ai-workflow-automation.md`](../../../ai-architecture-topics/ai-workflow-automation.md). Las unidades posteriores tratan su cobertura detallada.
 
 > **Sobre el audio de repaso (5:20).** El monolito modular es un punto de partida para la tienda ficticia del episodio, no una recomendación universal. Una llamada síncrona puede ser adecuada si se necesita una respuesta inmediata y la dependencia cumple el presupuesto de latencia. La mensajería asíncrona desacopla los tiempos, pero obliga a decidir cómo gestionar duplicados, pérdida, orden y trazabilidad. Usa el laboratorio para comparar las opciones con evidencia. El audio se generó con NotebookLM.
 
-## 1. Pregunta introductoria
+## 1. Pregunta
 
 Una tienda ficticia que entrega productos entre Quito y Guayaquil necesita confirmar pedidos y avisar a bodega. ¿Conviene separar servicios, publicar eventos o conservar una aplicación modular única?
 

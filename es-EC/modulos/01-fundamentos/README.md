@@ -4,7 +4,7 @@
 >
 > **Trazabilidad transparente.** Esta unidad se orienta principalmente por [`solution-architecture-fundamentals.md`](../../../solution-architecture/solution-architecture-fundamentals.md) y [`requirements-analysis.md`](../../../solution-architecture/requirements-analysis.md). El alcance completo de M01 también asigna `business-architecture.md`, `estimation-techniques.md`, `presales-architecture.md`, `architecture-modeling.md`, `technical-architecture.md`, `architecture-tools-practices.md`, `architecture-governance.md` y `architecture-assessment-maturity.md`; se trabajarán en unidades posteriores, no se declaran cubiertos aquí.
 
-## 1. Pregunta introductoria
+## 1. Pregunta
 
 Una cooperativa ficticia de ahorro en Cuenca quiere que sus socios consulten el estado de una solicitud. ¿Cómo decidirías qué construir antes de escoger una base de datos, un framework o un servicio de IA?
 

@@ -4,7 +4,7 @@
 >
 > **Trazabilidad transparente.** La lectura de entrada asignada es [`ai-architecture-patterns.md`](../../../ai-architecture-topics/ai-architecture-patterns.md), que presenta RAG, agentes, tuberías y orquestación como patrones. Esta unidad añade una explicación inicial separada para no presentar esos patrones como fundamentos ya cubiertos por una fuente original.
 
-## 1. Pregunta introductoria
+## 1. Pregunta
 
 Un portal ficticio de orientación universitaria debe responder preguntas frecuentes. ¿Qué parte del problema requiere reglas explícitas, qué parte podría usar un modelo y qué afirmación debe quedar respaldada por una fuente?
 

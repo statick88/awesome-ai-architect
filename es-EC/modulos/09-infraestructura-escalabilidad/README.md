@@ -2,7 +2,7 @@
 
 > **Material pedagógico propio (es-EC).** Unidad panorámica introductoria de las etapas A/C; no es traducción de los ocho documentos asignados. Presenta decisiones iniciales y remite a las lecturas fuente para profundizar. No declara precios, rendimiento ni compatibilidad de proveedores: estos deben medirse en el contexto real.
 
-## 1. Pregunta introductoria
+## 1. Pregunta
 
 Un portal ficticio de matrícula concentra solicitudes al iniciar el semestre. ¿Qué evidencia permitiría decidir entre mantener una instancia sencilla, usar un servicio administrado o diseñar escalamiento, sin comprar capacidad por intuición?
 

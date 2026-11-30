@@ -4,7 +4,7 @@
 >
 > **Cobertura declarada:** introduce decisiones de RAG (*retrieval-augmented generation*, generación aumentada por recuperación), procedencia y retención. Se orienta por [`advanced-rag.md`](../../../ai-architecture-topics/advanced-rag.md), [`vector-stores-and-embeddings.md`](../../../ai-architecture-topics/vector-stores-and-embeddings.md), [`data-lakes-and-marts.md`](../../../ai-architecture-topics/data-lakes-and-marts.md), [`databases-for-ai.md`](../../../ai-architecture-topics/databases-for-ai.md), [`genetic-memory.md`](../../../ai-architecture-topics/genetic-memory.md) y [`data-scraping.md`](../../../ai-architecture-topics/data-scraping.md). No cubre su implementación, comparativas de proveedores, GraphRAG, feature stores ni extracción web; requieren unidades posteriores y autorización específica.
 
-## 1. Pregunta introductoria
+## 1. Pregunta
 
 Una universidad ficticia de Loja quiere responder preguntas sobre becas usando documentos aprobados. ¿Cuándo basta una búsqueda con enlaces y cuándo se justifica añadir RAG?
 

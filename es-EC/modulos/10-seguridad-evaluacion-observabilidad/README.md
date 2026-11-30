@@ -2,7 +2,7 @@
 
 > **Material pedagógico propio (es-EC).** Unidad panorámica introductoria de las etapas A/C; no es traducción de los seis documentos asignados. La cobertura es deliberadamente inicial: presenta controles defensivos, evaluación y observabilidad, y no enseña explotación, evasión ni flujos ofensivos.
 
-## 1. Pregunta introductoria
+## 1. Pregunta
 
 Un asistente ficticio responde sobre trámites universitarios. ¿Cómo decidirías que una respuesta es suficientemente respaldada, qué eventos mínimos registrarías y cuándo la derivarías a una persona?
 

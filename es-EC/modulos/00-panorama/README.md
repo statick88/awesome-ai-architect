@@ -2,7 +2,7 @@
 
 > **Unidad de inicio.** Aquí identificarás cómo recorrer el curso, practicar con casos ficticios y registrar decisiones con evidencia.
 
-## 1. Pregunta introductoria
+## 1. Pregunta
 
 Si un estudiante pregunta cómo solicitar un certificado, ¿necesita una respuesta generada por IA o basta con encontrar el procedimiento correcto? ¿Qué cambiaría si además pudiera iniciar el trámite desde la misma interfaz?
 

@@ -2,7 +2,7 @@
 
 > **Material pedagógico propio (es-EC).** Unidad panorámica de cierre y capstone de las etapas A/C; no es traducción de los cuatro documentos asignados. Integra evidencias producidas en M01–M10. Las fuentes de carrera y preparación profesional son lecturas de apoyo, no sustituyen un proyecto técnico ni prometen resultados laborales.
 
-## 1. Pregunta introductoria
+## 1. Pregunta
 
 ¿Cómo demostrarías que una propuesta para orientar trámites universitarios ficticios resuelve un problema acotado, es operable y segura, sin afirmar que funciona en producción ni usar datos de personas?
 

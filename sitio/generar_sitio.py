@@ -197,7 +197,7 @@ def extraer_indice(html):
 # --------------------------------------------------------------------------
 
 def argumentos(argv=None):
-    parser = argparse.ArgumentParser(description="Genera el sitio estático de la academia.")
+    parser = argparse.ArgumentParser(description="Genera el sitio estático del curso.")
     parser.add_argument(
         "--output", default=os.path.join(REPO, "docs"),
         help="Directorio nuevo para la salida estática (por defecto: <fork>/docs).",
@@ -541,8 +541,7 @@ def escribir_home(plan, total, total_original, claves_leccion):
         + '</div></section>'
 
         + '<section class="seccion" id="temario"><div class="envoltura">'
-        + '<h2>Temario</h2><p>Los nombres de módulo son los del brief original; '
-          'cada tarjeta abre sus rutas de estudio. Las %d lecturas originales no se declaran como traducción completa.</p>' % total_original
+        + '<h2>Temario</h2>'
         + '<div class="modulos">%s</div></div></section>' % "".join(tarjetas)
 
         + '<section class="seccion" id="como"><div class="envoltura">'
@@ -582,7 +581,7 @@ def escribir_home(plan, total, total_original, claves_leccion):
         "@context": "https://schema.org",
         "@type": "Course",
         "name": plantillas.SITE_NAME,
-        "description": "Academia personalizada de arquitectura de software e IA en español (es-EC), con 12 módulos, %d rutas de estudio y %d lecturas del repositorio original." % (total, total_original),
+        "description": "Curso de arquitectura de software e IA en español (es-EC), con 12 módulos, %d rutas de estudio y %d lecturas del repositorio original." % (total, total_original),
         "inLanguage": "es-EC",
         "isAccessibleForFree": True,
         "provider": {"@type": "Organization",

@@ -4,7 +4,7 @@
 >
 > **Cobertura declarada:** introduce una cadena especificación → plan → cambio → prueba → revisión, basada en [`specification-driven-development.md`](../../../ai-for-software-engineering-skills/specification-driven-development.md), [`ai-coding-foundations.md`](../../../ai-for-software-engineering-skills/ai-coding-foundations.md), [`context-model-prompt.md`](../../../ai-for-software-engineering-skills/context-model-prompt.md), [`ai-pr-review-automation.md`](../../../ai-for-software-engineering-skills/ai-pr-review-automation.md), [`legacy-codebase.md`](../../../ai-for-software-engineering-skills/legacy-codebase.md), [`secure-model-selection-and-skills.md`](../../../ai-for-software-engineering-skills/secure-model-selection-and-skills.md) y [`multi-agent-coding-workflows.md`](../../../ai-for-software-engineering-skills/multi-agent-coding-workflows.md). No configura agentes, CI, hooks, revisiones remotas ni selección de proveedores; esos temas quedan para unidades específicas.
 
-## 1. Pregunta introductoria
+## 1. Pregunta
 
 Un sistema ficticio de biblioteca debe impedir reservas duplicadas. ¿Cómo escribirías una especificación que permita a una persona o IA cambiar una regla sin adivinar qué más puede modificar?
 

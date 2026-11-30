@@ -4,7 +4,7 @@
 >
 > **Trazabilidad.** Introduce el módulo mediante [`distributed-systems-foundations.md`](../../../system-design/distributed-systems-foundations.md), [`state-and-service-boundaries.md`](../../../system-design/state-and-service-boundaries.md) y [`reliability-and-failure-design.md`](../../../system-design/reliability-and-failure-design.md). Los demás documentos asignados se reservan para unidades específicas.
 
-## 1. Pregunta introductoria
+## 1. Pregunta
 
 Durante la matrícula ficticia de una universidad, ¿qué debe ocurrir si el portal acepta una solicitud pero el servicio de confirmaciones tarda demasiado en responder?
 
