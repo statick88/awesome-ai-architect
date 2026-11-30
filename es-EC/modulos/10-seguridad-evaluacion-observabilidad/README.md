@@ -33,7 +33,7 @@ Una biblioteca no deja que cualquier persona cambie su catálogo: verifica el ro
 - **Señales:** métricas agregadas, logs con retención limitada y trazas; cada una responde preguntas distintas.
 - **Derivación segura:** ante política, evidencia o confianza insuficientes, no inventar ni ejecutar; explicar el límite y remitir al canal autorizado.
 
-## 7. Diagrama de arquitectura con fondo blanco
+## 7. Diagrama de arquitectura
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'background':'#ffffff','primaryColor':'#eef2ff','primaryTextColor':'#172554','primaryBorderColor':'#334155','lineColor':'#334155'}}}%%
@@ -108,7 +108,7 @@ PY
 
 ## 14. Evaluación formativa
 
-Resuelve la [evaluación M10](evaluacion.md), de **100 puntos**, después del laboratorio. La rúbrica y una solución orientativa están separadas en [guia-docente.md](guia-docente.md).
+Resuelve la [evaluación M10](evaluacion.md), de **100 puntos**, después del laboratorio. Usa los criterios visibles en esta evaluación para revisar tu trabajo antes de entregarlo; explica tus decisiones y conserva la evidencia que las respalda.
 
 ## 15. Reflexión crítica
 

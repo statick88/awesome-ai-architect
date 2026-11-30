@@ -36,7 +36,7 @@ Una receta para preparar pan indica resultado, ingredientes, restricciones y có
 - **Prueba y revisión:** evidencia reproducible y revisión humana del diff, riesgos y efectos.
 - **Asistencia de IA:** propuesta o ejecución permitida, siempre sujeta a contexto, controles y rendición de cuentas humana.
 
-## 7. Diagrama de arquitectura con fondo blanco
+## 7. Diagrama de arquitectura
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'background':'#ffffff','primaryColor':'#eef2ff','primaryTextColor':'#172554','primaryBorderColor':'#334155','lineColor':'#334155'}}}%%
@@ -107,7 +107,7 @@ PY
 
 ## 14. Evaluación formativa
 
-Resuelve la [evaluación M08](evaluacion.md), de **100 puntos**, tras el laboratorio. La rúbrica y las soluciones están separadas en [guia-docente.md](guia-docente.md).
+Resuelve la [evaluación M08](evaluacion.md), de **100 puntos**, tras el laboratorio. Usa los criterios visibles en la evaluación para revisar tu trabajo antes de entregarlo; explica tus decisiones y conserva la evidencia que las respalda.
 
 ## 15. Reflexión crítica
 

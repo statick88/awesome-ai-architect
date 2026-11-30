@@ -172,7 +172,7 @@ Cree `politica-retencion.md` con la siguiente política y asigne una fecha de re
 |---|---|---:|---|---|
 | `trazas.jsonl` minimizadas | reproducir la evaluación | 7 días | equipo evaluador local | eliminar de la práctica |
 | resultados agregados | comparar versiones | 30 días | equipo del proyecto | eliminar o agregar sin identificadores |
-| casos y manifiesto versionados | reproducibilidad pedagógica | mientras dure el curso | estudiantes y docente | revisar al cierre del curso |
+| casos y manifiesto versionados | reproducibilidad pedagógica | mientras dure el curso | equipo de estudiantes | revisar al cierre del curso |
 | aprobación ficticia | auditar el ejercicio | 7 días | revisor y equipo local | eliminar de la práctica |
 
 La política debe declarar: propósito, propietario, fecha de revisión, ubicación local y que no se conservan solicitudes ni respuestas completas. Si el caso requiere una investigación real, no copie datos: detenga la prueba y use el canal institucional autorizado.

@@ -162,10 +162,6 @@ DIRECTORIOS = {}
 def reescribir(html, logical, pagina_salida, mapa_paginas, rotos):
     global MAPA_PAGINA_ACTUAL
     MAPA_PAGINA_ACTUAL = pagina_salida
-    # Tutor guides are intentionally excluded from the student-facing build.
-    html = re.sub(r'<a href="[^"]*guia-docente\.md">.*?</a>',
-                  'material docente no publicado en el sitio estudiantil', html, flags=re.S)
-
     def en_href(m):
         nuevo, ok = resolver_href(m.group(1), logical, mapa_paginas)
         if not ok:

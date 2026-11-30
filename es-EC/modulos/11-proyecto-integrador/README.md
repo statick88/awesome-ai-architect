@@ -33,7 +33,7 @@ Para diseñar una ruta entre Quito y Cuenca no basta dibujar el camino: hay que 
 - **Evidencia:** casos de evaluación, mediciones o verificaciones que corresponden a una afirmación concreta.
 - **Operación:** responsabilidad, señal, umbral y respuesta documentada para el sistema propuesto.
 
-## 7. Diagrama de arquitectura con fondo blanco
+## 7. Diagrama de arquitectura
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'background':'#ffffff','primaryColor':'#eef2ff','primaryTextColor':'#172554','primaryBorderColor':'#334155','lineColor':'#334155'}}}%%
@@ -81,7 +81,7 @@ Compara una búsqueda documentada con RAG solo si la síntesis añade valor veri
 Elabora el capstone reproducible en un directorio vacío con estos archivos: `problema.md`, `arquitectura.md`, `ADR-001.md`, `plan-operacion.md` y `evidencia.md`. Usa un caso ficticio y no incluyas datos personales ni credenciales.
 
 - `problema.md`: `NECESIDAD:`, `ALCANCE:`, `EXCLUSION:` y `EXITO:`.
-- `arquitectura.md`: un diagrama Mermaid de fondo blanco y `DATOS_AUTORIZADOS:`.
+- `arquitectura.md`: un diagrama Mermaid y `DATOS_AUTORIZADOS:`.
 - `ADR-001.md`: `CONTEXTO:`, `DECISION:`, `ALTERNATIVA:`, `CONSECUENCIA:` y `REVISION:`.
 - `plan-operacion.md`: `RIESGO:`, `CONTROL:`, `SENAL:`, `UMBRAL:` y `RESPONSABLE:`.
 - `evidencia.md`: `CASOS:`, `RESULTADO_ESPERADO:` y `LIMITACION:`.
@@ -122,7 +122,7 @@ PY
 
 ## 14. Evaluación formativa
 
-Entrega el capstone y resuelve la [evaluación M11](evaluacion.md), de **100 puntos**. La solución orientativa y la rúbrica permanecen separadas en [guia-docente.md](guia-docente.md).
+Entrega el capstone y resuelve la [evaluación M11](evaluacion.md), de **100 puntos**. Usa los criterios visibles en esta evaluación para revisar tu trabajo antes de entregarlo; explica tus decisiones y conserva la evidencia que las respalda.
 
 ## 15. Reflexión crítica
 
