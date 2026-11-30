@@ -15,6 +15,51 @@
       "archivo": "notebooklm/audio/m02-patrones-estilos.m4a",
       "titulo": "Audio en español",
       "descripcion": "Escucha los patrones y estilos antes o después de leer la unidad."
+    },
+    "modulos/03-system-design/README.md": {
+      "archivo": "notebooklm/audio/m03-system-design.m4a",
+      "titulo": "Audio en español",
+      "descripcion": "Escucha el repaso de System Design antes o después de leer la unidad."
+    },
+    "modulos/04-fundamentos-ia/README.md": {
+      "archivo": "notebooklm/audio/m04-fundamentos-ia.m4a",
+      "titulo": "Audio en español",
+      "descripcion": "Escucha los fundamentos de IA antes o después de leer la unidad."
+    },
+    "modulos/05-rag-conocimiento/README.md": {
+      "archivo": "notebooklm/audio/m05-rag.m4a",
+      "titulo": "Audio en español",
+      "descripcion": "Escucha el repaso de RAG antes o después de leer la unidad."
+    },
+    "modulos/06-agentes-multiagente/README.md": {
+      "archivo": "notebooklm/audio/m06-agentes.m4a",
+      "titulo": "Audio en español",
+      "descripcion": "Escucha el repaso de agentes antes o después de leer la unidad."
+    },
+    "modulos/07-skills-mcp-contexto/README.md": {
+      "archivo": "notebooklm/audio/m07-skills-mcp-contexto.m4a",
+      "titulo": "Audio en español",
+      "descripcion": "Escucha el repaso de skills, MCP y contexto antes o después de leer la unidad."
+    },
+    "modulos/08-sdd-desarrollo-ia/README.md": {
+      "archivo": "notebooklm/audio/m08-sdd.m4a",
+      "titulo": "Audio en español",
+      "descripcion": "Escucha el repaso de SDD antes o después de leer la unidad."
+    },
+    "modulos/09-infraestructura-escalabilidad/README.md": {
+      "archivo": "notebooklm/audio/m09-infraestructura.m4a",
+      "titulo": "Audio en español",
+      "descripcion": "Escucha el repaso de infraestructura antes o después de leer la unidad."
+    },
+    "modulos/10-seguridad-evaluacion-observabilidad/README.md": {
+      "archivo": "notebooklm/audio/m10-seguridad-evaluacion-observabilidad.m4a",
+      "titulo": "Audio en español",
+      "descripcion": "Escucha el repaso de seguridad, evaluación y observabilidad antes o después de leer la unidad."
+    },
+    "modulos/11-proyecto-integrador/README.md": {
+      "archivo": "notebooklm/audio/m11-proyecto-integrador.m4a",
+      "titulo": "Audio en español",
+      "descripcion": "Escucha el repaso integrador antes o después de leer la unidad."
     }
   },
   "unidades_autor": {
