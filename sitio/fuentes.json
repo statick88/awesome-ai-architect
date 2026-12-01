@@ -79,11 +79,11 @@
   "modulo": [
     { "id": "M00", "slug": "00-panorama", "icono": "🗺️",
       "nombre": "Panorama general",
-      "desc": "Puerta de entrada: visión general de los dominios del repositorio.",
+      "desc": "Principios y dominios de la arquitectura de software e IA.",
       "files": ["README.md", "ai-agents.md", "NOAI-ADDENDUM.md"] },
     { "id": "M01", "slug": "01-fundamentos", "icono": "🏛️",
       "nombre": "Fundamentos de arquitectura de software",
-      "desc": "Base común: requisitos, modelado, gobierno y madurez arquitectónica.",
+      "desc": "Requisitos, modelado, gobierno y madurez arquitectónica.",
       "files": ["solution-architecture/solution-architecture-fundamentals.md", "solution-architecture/requirements-analysis.md", "solution-architecture/business-architecture.md", "solution-architecture/estimation-techniques.md", "solution-architecture/presales-architecture.md", "solution-architecture/architecture-modeling.md", "solution-architecture/technical-architecture.md", "solution-architecture/architecture-tools-practices.md", "solution-architecture/architecture-governance.md", "solution-architecture/architecture-assessment-maturity.md"] },
     { "id": "M02", "slug": "02-patrones", "icono": "🧩",
       "nombre": "Patrones y estilos arquitectónicos",
@@ -91,11 +91,11 @@
       "files": ["solution-architecture/architectural-patterns-styles.md", "solution-architecture/clean-architecture.md", "solution-architecture/quality-attributes.md", "solution-architecture/architecture-decision-records.md", "ai-architecture-topics/ai-architecture-patterns.md", "ai-architecture-topics/ai-workflow-automation.md"] },
     { "id": "M03", "slug": "03-system-design", "icono": "🌐",
       "nombre": "System Design y sistemas distribuidos",
-      "desc": "El módulo más extenso: diseño de sistemas, fiabilidad y escalabilidad.",
+      "desc": "Diseño de sistemas distribuidos, fiabilidad y escalabilidad.",
       "dir": "system-design" },
     { "id": "M04", "slug": "04-fundamentos-ia", "icono": "🤖",
       "nombre": "Fundamentos de inteligencia artificial",
-      "desc": "Módulo puente con material propio: el repositorio no tiene documento fuente de fundamentos de IA.",
+      "desc": "Datos, modelos, evaluación y supervisión humana.",
       "files": [] },
     { "id": "M05", "slug": "05-rag", "icono": "📚",
       "nombre": "RAG y gestión del conocimiento",
@@ -123,7 +123,7 @@
       "files": ["ai-architecture-topics/guardrails.md", "ai-architecture-topics/safety-and-security.md", "ai-architecture-topics/security-compliance.md", "ai-architecture-topics/red-teaming.md", "ai-architecture-topics/evaluation-and-observability.md", "ai-architecture-topics/observability.md"] },
     { "id": "M11", "slug": "11-proyecto", "icono": "🎓",
       "nombre": "Proyecto integrador",
-      "desc": "Cierre del curso: carrera, certificaciones, cursos y preparación de entrevistas.",
+      "desc": "Evidencias técnicas, carrera y preparación profesional.",
       "files": ["career.md", "certifications.md", "courses.md", "interview-prep.md"] }
   ]
 }
