@@ -37,7 +37,7 @@
 <p>Decouple producers from AI consumers with events, so ingestion, embedding, enrichment, and inference scale and fail independently.</p>
 </blockquote>
 <figure>
-<img src="../../img/system-design/event-driven-ai-pipelines.png" alt="event driven ai pipelines" />
+<img src="../../img/system-design/event-driven-ai-pipelines.png" alt="event driven ai pipelines" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">event driven ai pipelines</figcaption>
 </figure>
 <h2 id="tldr">TL;DR</h2>
@@ -62,7 +62,7 @@
 <p>Event systems bring their own hazards: <strong>ordering</strong> (only guaranteed within a partition), <strong>duplicates</strong>, <strong>schema evolution</strong>, <strong>poison messages</strong>, and <strong>consumer lag</strong>. Use <strong>partition keys</strong> (tenant or document ID) for ordering, the <strong>outbox pattern</strong> so state changes and events don’t diverge, <strong>schema registries</strong> and versioned events, and monitor <strong>lag</strong> as a first-class health signal. For large payloads, use the <strong>claim-check</strong> pattern: put the document in object storage, and send only a reference in the event.</p>
 <h2 id="diagram">Diagram</h2>
 <figure>
-<img src="../../img/diagrams/system-design/event-driven-ai-pipelines.png" alt="Event-Driven AI Pipelines" />
+<img src="../../img/diagrams/system-design/event-driven-ai-pipelines.png" alt="Event-Driven AI Pipelines" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">Event-Driven AI Pipelines</figcaption>
 </figure>
 <h2 id="key-concepts">Key Concepts</h2>

@@ -7,7 +7,7 @@ summary: "Aprenda a almacenar, buscar y recuperar conocimiento de IA mediante ba
 
 > Cree sistemas de IA que puedan encontrar y usar información relevante rápidamente mediante búsquedas inteligentes.
 
-![ai architect vector stores and embeddings](/img/vector-stores-and-embeddings.png)
+![Almacenes de vectores y embeddings](/img/vector-stores-and-embeddings.png)
 
 ## TL;DR
 - Los **embeddings** son como asignar a cada fragmento de texto un código numérico especial que representa su significado.
@@ -32,7 +32,7 @@ La **segmentación** divide documentos grandes en piezas más pequeñas porque l
 Los **metadatos (metadata)** añaden contexto a cada fragmento: de dónde proviene, cuándo se creó y qué tipo de contenido es. Esto ayuda a filtrar y organizar los resultados de búsqueda.
 
 ## Diagrama
-![Vector Stores and Embeddings](/img/diagrams/vector-stores-and-embeddings.png)
+![Diagrama de almacenes de vectores y embeddings](/img/diagrams/vector-stores-and-embeddings.png)
 
 ## Conceptos clave
 - **Modelo de embeddings (Embedding Model)**: IA que convierte texto en números (vectores) que representan significado.

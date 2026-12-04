@@ -39,6 +39,22 @@ class ValidacionEstricaTests(unittest.TestCase):
         self.assertTrue(valido)
         self.assertEqual(href, "../../CONTRIBUTING.md")
 
+    def test_difiere_carga_y_decodificacion_de_imagenes_de_contenido(self):
+        html = generar_sitio.post_proceso('<p><img src="img/diagrama.png" alt="Diagrama"></p>')
+
+        self.assertEqual(
+            html,
+            '<p><img src="img/diagrama.png" alt="Diagrama" loading="lazy" decoding="async"></p>',
+        )
+
+    def test_conserva_sintaxis_valida_en_imagenes_autocerradas(self):
+        html = generar_sitio.post_proceso('<p><img src="img/diagrama.svg" alt="Diagrama" /></p>')
+
+        self.assertEqual(
+            html,
+            '<p><img src="img/diagrama.svg" alt="Diagrama" loading="lazy" decoding="async" /></p>',
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

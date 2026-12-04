@@ -37,7 +37,7 @@
 <p>Make sure every model call, retrieval, and tool action runs as the right identity with the least privilege - so an agent can never do more than the human it acts for.</p>
 </blockquote>
 <figure>
-<img src="../../img/system-design/authn-authz-for-ai.png" alt="authn and authz for ai" />
+<img src="../../img/system-design/authn-authz-for-ai.png" alt="authn and authz for ai" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">authn and authz for ai</figcaption>
 </figure>
 <h2 id="tldr">TL;DR</h2>
@@ -61,7 +61,7 @@
 <p><strong>Authorization</strong> has to be fine-grained because AI touches unstructured data. Role-based checks are not enough when a vector search could surface any chunk. Use <strong>relationship-based (ReBAC)</strong> or <strong>attribute/policy-based (ABAC)</strong> engines to answer “can this user read this document?” and enforce it as a <strong>pre-filter</strong> on retrieval. For risky actions (payments, deletes, external emails) add <strong>human approval</strong> and <strong>step-up authentication</strong>. Prompts are not a security boundary: enforce policy in code outside the model.</p>
 <h2 id="diagram">Diagram</h2>
 <figure>
-<img src="../../img/diagrams/system-design/authn-authz-for-ai.png" alt="AuthN and AuthZ for AI" />
+<img src="../../img/diagrams/system-design/authn-authz-for-ai.png" alt="AuthN and AuthZ for AI" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">AuthN and AuthZ for AI</figcaption>
 </figure>
 <h2 id="key-concepts">Key Concepts</h2>

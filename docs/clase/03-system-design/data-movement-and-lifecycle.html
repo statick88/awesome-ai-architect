@@ -37,7 +37,7 @@
 <p>Treat data as something that flows through stages - ingest, serve, evolve, delete - so your AI answers stay fresh, traceable, and removable on demand.</p>
 </blockquote>
 <figure>
-<img src="../../img/system-design/data-movement-and-lifecycle.png" alt="data movement and lifecycle" />
+<img src="../../img/system-design/data-movement-and-lifecycle.png" alt="data movement and lifecycle" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">data movement and lifecycle</figcaption>
 </figure>
 <h2 id="tldr">TL;DR</h2>
@@ -61,7 +61,7 @@
 <p><strong>Evolve</strong> covers three kinds of change: <strong>content drift</strong> (documents updated), <strong>schema drift</strong> (new fields or formats), and <strong>model drift</strong> (a new embedding model invalidates every vector). Use <strong>versioned indexes with blue-green swaps</strong> instead of in-place mutation. <strong>Delete</strong> is the hardest: privacy requests, retention limits, and revoked consent must propagate through derived data. This works only if lineage links every derivative back to its source, and if <strong>tombstones</strong> flow through the same pipeline as inserts. Data that went into a fine-tuned model cannot be easily removed, so decide up front what may enter training.</p>
 <h2 id="diagram">Diagram</h2>
 <figure>
-<img src="../../img/diagrams/system-design/data-movement-and-lifecycle.png" alt="Data Movement and Lifecycle" />
+<img src="../../img/diagrams/system-design/data-movement-and-lifecycle.png" alt="Data Movement and Lifecycle" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">Data Movement and Lifecycle</figcaption>
 </figure>
 <h2 id="key-concepts">Key Concepts</h2>

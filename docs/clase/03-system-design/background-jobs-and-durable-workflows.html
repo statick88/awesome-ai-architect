@@ -37,7 +37,7 @@
 <p>Make long-running agents and AI pipelines survive crashes, deploys, rate limits, and week-long waits - and resume exactly where they stopped.</p>
 </blockquote>
 <figure>
-<img src="../../img/system-design/background-jobs-and-durable-workflows.png" alt="background jobs and durable workflows" />
+<img src="../../img/system-design/background-jobs-and-durable-workflows.png" alt="background jobs and durable workflows" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">background jobs and durable workflows</figcaption>
 </figure>
 <h2 id="tldr">TL;DR</h2>
@@ -62,7 +62,7 @@
 <p>Durable workflows also enable patterns hard to build otherwise: <strong>sagas</strong> with compensations for multi-step actions, <strong>fan-out/fan-in</strong> for parallel chunk processing, <strong>long timers</strong> (“remind in 3 days”), and <strong>human-in-the-loop</strong> approvals where the workflow sleeps without holding a thread or GPU. Track every run with a <strong>run ID, step logs, token usage, and cost</strong> for debugging and audit. Use bounded concurrency to remain within <a href="rate-limiting-and-throughput.html">model rate limits</a>.</p>
 <h2 id="diagram">Diagram</h2>
 <figure>
-<img src="../../img/diagrams/system-design/background-jobs-and-durable-workflows.png" alt="Background Jobs &amp; Durable Workflows" />
+<img src="../../img/diagrams/system-design/background-jobs-and-durable-workflows.png" alt="Background Jobs &amp; Durable Workflows" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">Background Jobs &amp; Durable Workflows</figcaption>
 </figure>
 <h2 id="key-concepts">Key Concepts</h2>

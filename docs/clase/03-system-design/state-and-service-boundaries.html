@@ -37,7 +37,7 @@
 <p>Keep the model stateless, put state in the right place, and draw boundaries around capabilities - so agents scale, recover, and evolve without a distributed tangle.</p>
 </blockquote>
 <figure>
-<img src="../../img/system-design/state-and-service-boundaries.png" alt="state and service boundaries" />
+<img src="../../img/system-design/state-and-service-boundaries.png" alt="state and service boundaries" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">state and service boundaries</figcaption>
 </figure>
 <h2 id="tldr">TL;DR</h2>
@@ -61,7 +61,7 @@
 <p>On <strong>boundaries</strong>, align them with change rate, scaling profile, and trust. GPU-bound inference, I/O-bound tool calls, and CPU-bound parsing scale differently; untrusted tool execution needs sandboxing and its own permissions. Yet each network hop adds latency, failure modes, and versioning pain, so favor <strong>modules with strict interfaces inside one deployable</strong> first. Split a service out when it has a clear owner, a distinct scaling or security need, and a stable contract (for example, a tool server speaking MCP). Let <strong>systems of record own business data</strong>; agents propose changes through APIs with idempotency keys.</p>
 <h2 id="diagram">Diagram</h2>
 <figure>
-<img src="../../img/diagrams/system-design/state-and-service-boundaries.png" alt="State and Service Boundaries" />
+<img src="../../img/diagrams/system-design/state-and-service-boundaries.png" alt="State and Service Boundaries" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">State and Service Boundaries</figcaption>
 </figure>
 <h2 id="key-concepts">Key Concepts</h2>

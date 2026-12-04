@@ -37,7 +37,7 @@
 <p>Serve many customers from one AI platform without leaking their data, blowing one tenant’s budget on another’s traffic, or letting one team slow everyone down.</p>
 </blockquote>
 <figure>
-<img src="../../img/system-design/multi-tenancy-for-ai.png" alt="multi tenancy for ai" />
+<img src="../../img/system-design/multi-tenancy-for-ai.png" alt="multi tenancy for ai" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">multi tenancy for ai</figcaption>
 </figure>
 <h2 id="tldr">TL;DR</h2>
@@ -62,7 +62,7 @@
 <p><strong>Fairness and cost</strong> matter as much as security. Apply <a href="rate-limiting-and-throughput.html">per-tenant rate limits</a>, concurrency bulkheads, and weighted fair queuing so a heavy tenant can’t starve others. Tag every request with tenant, model, tokens, and latency for <strong>chargeback and showback</strong>, and let enterprise tenants bring their own keys (BYOK/BYOM) or dedicated capacity when they need guarantees.</p>
 <h2 id="diagram">Diagram</h2>
 <figure>
-<img src="../../img/diagrams/system-design/multi-tenancy-for-ai.png" alt="Multi-Tenancy for AI" />
+<img src="../../img/diagrams/system-design/multi-tenancy-for-ai.png" alt="Multi-Tenancy for AI" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">Multi-Tenancy for AI</figcaption>
 </figure>
 <h2 id="key-concepts">Key Concepts</h2>

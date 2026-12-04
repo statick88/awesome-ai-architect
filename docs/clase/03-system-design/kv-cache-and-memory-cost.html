@@ -37,7 +37,7 @@
 <p>Understand the KV cache as a capacity constraint: it decides how many users, how much context, and how many dollars per token your GPUs can really serve.</p>
 </blockquote>
 <figure>
-<img src="../../img/system-design/kv-cache-and-memory-cost.png" alt="kv cache and memory cost" />
+<img src="../../img/system-design/kv-cache-and-memory-cost.png" alt="kv cache and memory cost" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">kv cache and memory cost</figcaption>
 </figure>
 <h2 id="tldr">TL;DR</h2>
@@ -62,7 +62,7 @@
 <p>Architects have four lever families. <strong>Reduce size per token</strong>: models using multi-query or grouped-query attention, latent attention, or sliding windows; <strong>KV quantization</strong> to 8- or 4-bit. <strong>Manage memory better</strong>: <strong>PagedAttention</strong> allocates cache in blocks, eliminating fragmentation so more sequences fit. <strong>Reuse</strong>: prefix caching shares KV across requests with a common start. <strong>Tier it</strong>: offload cold KV to CPU memory, local SSD, or a shared store, and move it between prefill and decode machines in <strong>disaggregated serving</strong>. Each lever has tradeoffs: quantization may reduce quality, offload adds latency, and eviction forces recomputation (a latency spike). Treat <strong>KV capacity as a first-class SLO input</strong> alongside tokens per second.</p>
 <h2 id="diagram">Diagram</h2>
 <figure>
-<img src="../../img/diagrams/system-design/kv-cache-and-memory-cost.png" alt="KV Cache and Memory Cost" />
+<img src="../../img/diagrams/system-design/kv-cache-and-memory-cost.png" alt="KV Cache and Memory Cost" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">KV Cache and Memory Cost</figcaption>
 </figure>
 <h2 id="key-concepts">Key Concepts</h2>

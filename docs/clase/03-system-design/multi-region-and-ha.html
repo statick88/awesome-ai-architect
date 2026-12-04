@@ -37,7 +37,7 @@
 <p>Keep AI features online and compliant across regions even when GPUs are scarce, a provider region degrades, or data is not allowed to leave its home jurisdiction.</p>
 </blockquote>
 <figure>
-<img src="../../img/system-design/multi-region-and-ha.png" alt="multi region and ha" />
+<img src="../../img/system-design/multi-region-and-ha.png" alt="multi region and ha" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">multi region and ha</figcaption>
 </figure>
 <h2 id="tldr">TL;DR</h2>
@@ -61,7 +61,7 @@
 <p>Plan <strong>degradation tiers</strong> rather than binary failover: full model in home region, then the same model in a compliant secondary region, then a smaller or cheaper model, then cached or retrieval-only answers, then a graceful “feature unavailable” message. Stateful pieces need their own plan: <strong>vector indexes, session state, and caches</strong> must be replicated or rebuildable, and replication must itself respect residency rules.</p>
 <h2 id="diagram">Diagram</h2>
 <figure>
-<img src="../../img/diagrams/system-design/multi-region-and-ha.png" alt="Multi Region and HA" />
+<img src="../../img/diagrams/system-design/multi-region-and-ha.png" alt="Multi Region and HA" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">Multi Region and HA</figcaption>
 </figure>
 <h2 id="key-concepts">Key Concepts</h2>

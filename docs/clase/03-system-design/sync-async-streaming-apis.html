@@ -37,7 +37,7 @@
 <p>Match the API style to how long the AI work takes and how the user experiences waiting.</p>
 </blockquote>
 <figure>
-<img src="../../img/system-design/sync-async-streaming-apis.png" alt="sync async streaming apis" />
+<img src="../../img/system-design/sync-async-streaming-apis.png" alt="sync async streaming apis" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">sync async streaming apis</figcaption>
 </figure>
 <h2 id="tldr">TL;DR</h2>
@@ -62,7 +62,7 @@
 <p><strong>Webhooks</strong> invert the flow, but make you responsible for security and reliability: <strong>sign</strong> payloads, verify timestamps against replay, deliver <strong>at-least-once</strong> with retries, and include event IDs so consumers can deduplicate (see <a href="idempotency-retries-delivery.html">Idempotency, Retries &amp; Delivery</a>). Always provide a polling endpoint as a safety net for missed webhooks.</p>
 <h2 id="diagram">Diagram</h2>
 <figure>
-<img src="../../img/diagrams/system-design/sync-async-streaming-apis.png" alt="Sync, Async &amp; Streaming APIs" />
+<img src="../../img/diagrams/system-design/sync-async-streaming-apis.png" alt="Sync, Async &amp; Streaming APIs" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">Sync, Async &amp; Streaming APIs</figcaption>
 </figure>
 <h2 id="key-concepts">Key Concepts</h2>

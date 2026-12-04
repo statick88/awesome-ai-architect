@@ -37,7 +37,7 @@
 <p>Keep your AI product useful when models are slow, providers go down, and tools misbehave - by designing for failure instead of hoping it won’t happen.</p>
 </blockquote>
 <figure>
-<img src="../../img/system-design/reliability-and-failure-design.png" alt="reliability and failure design" />
+<img src="../../img/system-design/reliability-and-failure-design.png" alt="reliability and failure design" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">reliability and failure design</figcaption>
 </figure>
 <h2 id="tldr">TL;DR</h2>
@@ -62,7 +62,7 @@
 <p><strong>Graceful degradation</strong> is the payoff. Define what “reduced but useful” looks like: route to a cheaper model, skip reranking, drop optional tools, return retrieved snippets without synthesis, or serve a cached answer with a freshness note. Avoid fallbacks that are rarely exercised - they hide bugs until the worst moment, so test them with chaos drills and regular traffic percentages.</p>
 <h2 id="diagram">Diagram</h2>
 <figure>
-<img src="../../img/diagrams/system-design/reliability-and-failure-design.png" alt="Reliability &amp; Failure Design" />
+<img src="../../img/diagrams/system-design/reliability-and-failure-design.png" alt="Reliability &amp; Failure Design" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">Reliability &amp; Failure Design</figcaption>
 </figure>
 <h2 id="key-concepts">Key Concepts</h2>

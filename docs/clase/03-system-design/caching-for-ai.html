@@ -37,7 +37,7 @@
 <p>Cut latency and token spend by reusing work at every layer - from GPU attention state to final answers - without serving wrong or leaked results.</p>
 </blockquote>
 <figure>
-<img src="../../img/system-design/caching-for-ai.png" alt="caching for ai" />
+<img src="../../img/system-design/caching-for-ai.png" alt="caching for ai" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">caching for ai</figcaption>
 </figure>
 <h2 id="tldr">TL;DR</h2>
@@ -62,7 +62,7 @@
 <p>Caching creates classic problems: <strong>stale data</strong>, <strong>stampedes</strong> when a hot key expires and many requests recompute it, and <strong>correctness risk</strong> for non-deterministic generations. Only cache responses where reuse is acceptable (temperature 0, no personalization, no time-sensitive facts), and always scope keys by <strong>tenant, user permissions, prompt version, and model version</strong>.</p>
 <h2 id="diagram">Diagram</h2>
 <figure>
-<img src="../../img/diagrams/system-design/caching-for-ai.png" alt="Caching for AI" />
+<img src="../../img/diagrams/system-design/caching-for-ai.png" alt="Caching for AI" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">Caching for AI</figcaption>
 </figure>
 <h2 id="key-concepts">Key Concepts</h2>

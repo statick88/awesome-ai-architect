@@ -37,7 +37,7 @@
 <p>Retry LLM calls and agent tools aggressively without double-charging, double-sending, or double-acting.</p>
 </blockquote>
 <figure>
-<img src="../../img/system-design/idempotency-retries-delivery.png" alt="idempotency retries delivery" />
+<img src="../../img/system-design/idempotency-retries-delivery.png" alt="idempotency retries delivery" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">idempotency retries delivery</figcaption>
 </figure>
 <h2 id="tldr">TL;DR</h2>
@@ -62,7 +62,7 @@
 <p>For messaging, <strong>delivery semantics</strong> define what the broker promises. At-least-once is the practical default; your consumers must therefore be <strong>idempotent</strong>, usually via a dedupe table keyed by message ID or by writing results with upserts. Combine with the <strong>outbox pattern</strong> so the database update and the event publish cannot diverge.</p>
 <h2 id="diagram">Diagram</h2>
 <figure>
-<img src="../../img/diagrams/system-design/idempotency-retries-delivery.png" alt="Idempotency, Retries &amp; Delivery" />
+<img src="../../img/diagrams/system-design/idempotency-retries-delivery.png" alt="Idempotency, Retries &amp; Delivery" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">Idempotency, Retries &amp; Delivery</figcaption>
 </figure>
 <h2 id="key-concepts">Key Concepts</h2>

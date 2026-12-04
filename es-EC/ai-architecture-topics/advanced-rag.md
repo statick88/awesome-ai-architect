@@ -7,7 +7,7 @@ summary: "Mejora la precisión de la generación aumentada por recuperación con
 
 > Cree sistemas RAG que vayan más allá de la búsqueda vectorial básica mediante pipelines de recuperación, rerankers y generación iterativa.
 
-![Advanced RAG](/img/advanced-rag-patterns.png)
+![Patrones de RAG avanzado](/img/advanced-rag-patterns.png)
 
 ## TL;DR
 - La **recuperación híbrida (hybrid retrieval)** combina búsqueda vectorial (semántica) con búsqueda por palabras clave (coincidencias exactas) para lograr una precisión entre 15 y 25 % mejor.
@@ -28,7 +28,7 @@ summary: "Mejora la precisión de la generación aumentada por recuperación con
 Un RAG básico recupera unos pocos documentos y los entrega a un modelo. El RAG avanzado añade pasos adicionales de recuperación, reordena los resultados y usa transformaciones de consulta para encontrar un contexto mejor. Al encadenar recuperación y generación, el sistema puede investigar temas, seguir citas o resumir corpus grandes.
 
 ## Diagrama
-![Advanced RAG Flow](/img/diagrams/advanced-rag-flow.svg)
+![Flujo de RAG avanzado](/img/diagrams/advanced-rag-flow.svg)
 
 ## Conceptos clave
 - **Expansión de consultas (Query Expansion)**: reformula la pregunta con sinónimos o prompts de seguimiento.

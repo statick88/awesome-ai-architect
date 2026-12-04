@@ -37,7 +37,7 @@
 <p>Generate tokens faster with draft-and-verify, then choose the serving engine whose strengths match your models, hardware, and traffic.</p>
 </blockquote>
 <figure>
-<img src="../../img/system-design/speculative-decoding-and-serving-engines.png" alt="speculative decoding and serving engines" />
+<img src="../../img/system-design/speculative-decoding-and-serving-engines.png" alt="speculative decoding and serving engines" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">speculative decoding and serving engines</figcaption>
 </figure>
 <h2 id="tldr">TL;DR</h2>
@@ -61,7 +61,7 @@
 <p><strong>Serving engines</strong> package these ideas along with continuous batching, paged KV cache, quantization, parallelism, and APIs. <strong>vLLM</strong> offers broad model support and a strong open ecosystem; <strong>SGLang</strong> emphasizes prefix reuse and structured generation; <strong>TensorRT-LLM</strong> extracts maximum performance on NVIDIA hardware with a heavier build step; <strong>Hugging Face TGI</strong> integrates tightly with the Hub; <strong>llama.cpp</strong> and Ollama target CPUs, laptops, and edge devices; <strong>NVIDIA Dynamo</strong> and <strong>llm-d</strong> orchestrate disaggregated, multi-node serving. Choose by <strong>hardware, model family, latency SLO, feature needs, and team skills</strong>; plan to re-benchmark often because engines change quickly.</p>
 <h2 id="diagram">Diagram</h2>
 <figure>
-<img src="../../img/diagrams/system-design/speculative-decoding-and-serving-engines.png" alt="Speculative Decoding and Serving Engines" />
+<img src="../../img/diagrams/system-design/speculative-decoding-and-serving-engines.png" alt="Speculative Decoding and Serving Engines" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">Speculative Decoding and Serving Engines</figcaption>
 </figure>
 <h2 id="key-concepts">Key Concepts</h2>

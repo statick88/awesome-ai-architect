@@ -116,7 +116,16 @@ def post_proceso(html):
 
     html = re.sub(r'<pre><code class="language-([^"]+)">', datalang, html)
     html = html.replace("<pre><code>", '<pre><code>')
-    return html
+
+    def imagen_diferida(m):
+        etiqueta = m.group(0)
+        if re.search(r'\bloading=', etiqueta):
+            return etiqueta
+        if etiqueta.endswith("/>"):
+            return etiqueta[:-2].rstrip() + ' loading="lazy" decoding="async" />'
+        return etiqueta[:-1] + ' loading="lazy" decoding="async">'
+
+    return re.sub(r'<img\b[^>]*>', imagen_diferida, html)
 
 
 # --------------------------------------------------------------------------

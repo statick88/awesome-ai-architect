@@ -37,7 +37,7 @@
 <p>Put one governed gate between agents and the tools they use, so every action is authenticated, authorized, limited, and logged - no matter which agent or framework asks.</p>
 </blockquote>
 <figure>
-<img src="../../img/system-design/agent-and-tool-gateways.png" alt="agent and tool gateways" />
+<img src="../../img/system-design/agent-and-tool-gateways.png" alt="agent and tool gateways" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">agent and tool gateways</figcaption>
 </figure>
 <h2 id="tldr">TL;DR</h2>
@@ -61,7 +61,7 @@
 <p>It also solves <strong>discovery and sprawl</strong>: a registry of approved tools with owners, versions, and risk tiers, so agents see a curated catalog instead of the whole internet. Keep the gateway <strong>thin and fast</strong> - heavy reasoning belongs in the agent. Watch for a new single point of failure: deploy it redundantly and decide fail-closed for writes and fail-open (or degrade) for low-risk reads. A sibling <strong>model gateway</strong> handles LLM traffic; the two often share a platform but have different policies.</p>
 <h2 id="diagram">Diagram</h2>
 <figure>
-<img src="../../img/diagrams/system-design/agent-and-tool-gateways.png" alt="Agent and Tool Gateways" />
+<img src="../../img/diagrams/system-design/agent-and-tool-gateways.png" alt="Agent and Tool Gateways" loading="lazy" decoding="async" />
 <figcaption aria-hidden="true">Agent and Tool Gateways</figcaption>
 </figure>
 <h2 id="key-concepts">Key Concepts</h2>
